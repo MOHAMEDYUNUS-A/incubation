@@ -1,19 +1,49 @@
 {
   "hero": {
     "images": [
+      "/images/ciic/hero-image-3.jpeg",
+      "/images/incubation/main-hero-section.jpeg",
       "/images/incubation/incubation-centre.jpeg"
     ],
     "rotatingTexts": [
+      "CIIC Co-Incubation",
       "Deep-Tech Startups",
       "Student Innovators",
       "Hardware Prototypes",
       "TANSEED Seed Grants",
       "Engineering Ventures"
     ],
-    "badge": "StartupTN Pre-Incubation Centre · MAMCET Siruganur",
-    "narrative": "MASTeR Incubation Foundation (MIF) empowers student creators, engineering researchers, and regional founders with 6,000+ sq. ft. of prototyping bays, patent filing mentorship, and direct access to TANSEED and MSME seed grants."
+    "badge": "StartupTN Pre-Incubation Centre · Co-Incubation Partner: CIIC",
+    "narrative": "MASTeR Incubation Foundation (MIF), MAMCET, is delighted to announce our Co-Incubation Agreement with Crescent Innovation Incubation Council (CIIC) — building partnerships, creating opportunities, and empowering aspiring entrepreneurs."
   },
   "gallery": [
+    {
+      "id": "g-ciic-signing",
+      "title": "MIF & CIIC Co-Incubation Agreement Signing",
+      "category": "events",
+      "categoryLabel": "Partnership Signing",
+      "image": "/images/ciic/sign-document-ciic-and-mif.jpeg",
+      "caption": "Delighted to announce the signing of a Co-Incubation Agreement with Crescent Innovation Incubation Council (CIIC) at MAMCET.",
+      "location": "MIF & CIIC Strategic Partnership Ceremony"
+    },
+    {
+      "id": "g-ciic-delegation",
+      "title": "MIF & CIIC Leadership Collaboration Exchange",
+      "category": "events",
+      "categoryLabel": "Ecosystem Collaboration",
+      "image": "/images/ciic/ciic-images.jpeg",
+      "caption": "Strengthening innovation and entrepreneurship ecosystem through knowledge exchange, access to new opportunities, and stronger industry connections.",
+      "location": "CIIC Innovation Ecosystem"
+    },
+    {
+      "id": "g-ciic-mou",
+      "title": "Co-Incubation Agreement Exchange",
+      "category": "events",
+      "categoryLabel": "MoU Exchange",
+      "image": "/images/ciic/ciic-mou.jpeg",
+      "caption": "Formal exchange of the milestone Co-Incubation Agreement between MASTeR Incubation Foundation and Crescent Innovation Incubation Council.",
+      "location": "Partner Incubation Center"
+    },
     {
       "id": "g1",
       "title": "MASTeR Incubation Centre Facility",

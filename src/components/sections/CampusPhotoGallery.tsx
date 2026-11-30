@@ -16,6 +16,33 @@ export interface GalleryPhoto {
 
 const DEFAULT_GALLERY_PHOTOS: GalleryPhoto[] = [
   {
+    id: "g-ciic-signing",
+    title: "MIF & CIIC Co-Incubation Agreement Signing",
+    category: "events",
+    categoryLabel: "Partnership Signing",
+    image: "/images/ciic/sign-document-ciic-and-mif.jpeg",
+    caption: "Signing of the Co-Incubation Agreement between MASTeR Incubation Foundation (MIF) and Crescent Innovation Incubation Council (CIIC).",
+    location: "MIF & CIIC Strategic Partnership Ceremony",
+  },
+  {
+    id: "g-ciic-delegation",
+    title: "MIF & CIIC Leadership Collaboration Exchange",
+    category: "events",
+    categoryLabel: "Ecosystem Collaboration",
+    image: "/images/ciic/ciic-images.jpeg",
+    caption: "Strengthening our innovation and entrepreneurship ecosystem through knowledge exchange and stronger industry connections.",
+    location: "CIIC Innovation Ecosystem",
+  },
+  {
+    id: "g-ciic-mou",
+    title: "MIF & CIIC Co-Incubation MoU Exchange",
+    category: "events",
+    categoryLabel: "MoU Exchange",
+    image: "/images/ciic/ciic-mou.jpeg",
+    caption: "Formal exchange of the Co-Incubation Agreement, marking an important step towards building a thriving startup ecosystem.",
+    location: "Co-Incubation Partner Secretariat",
+  },
+  {
     id: "g1",
     title: "MASTeR Incubation Centre Facility",
     category: "facilities",
