@@ -239,8 +239,8 @@ export default function StartupPassportViewPage({
                 className="w-7 h-7 sm:w-8 sm:h-8 object-contain shrink-0 drop-shadow-xs"
               />
               <div>
-                <span className="text-[11px] sm:text-xs font-black text-[#0f2c59] tracking-tight uppercase">
-                  MASTeR Incubation Foundation
+                <span className="text-[11px] sm:text-xs font-black text-[#0f2c59] tracking-tight">
+                  MAST<span className="text-[#772b38]">e</span>R Incubation Foundation
                 </span>
                 <span className="text-[10px] text-slate-400 font-medium hidden sm:inline ml-2">
                   · MAMCET · StartupTN Pre-Incubation Centre

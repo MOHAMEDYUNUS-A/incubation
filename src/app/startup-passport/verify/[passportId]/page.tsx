@@ -246,7 +246,7 @@ export default function StartupPassportVerifyPage({
             </div>
 
             <h1 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight font-display">
-              MASTeR Incubation Foundation
+              MAST<span className="text-[#772b38]">e</span>R Incubation Foundation
             </h1>
             <p className="text-sm font-bold text-[#0f2c59]">
               M.A.M. College of Engineering & Technology (MAMCET)

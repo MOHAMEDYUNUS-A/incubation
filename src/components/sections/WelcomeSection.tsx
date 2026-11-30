@@ -148,9 +148,11 @@ export default function WelcomeSection() {
         {/* Prestigious, Minimalist Welcome Content (Unwanted Badges Removed) */}
         <div className="max-w-4xl mx-auto text-center space-y-6 mb-16">
           <RevealLeft>
-            <h2 className="text-3xl sm:text-5xl md:text-6xl font-black text-slate-900 tracking-tight font-display uppercase leading-tight">
-              WELCOME TO <br />
-              <span className="text-[#0f2c59]">MASTeR INCUBATION FOUNDATION</span>
+            <h2 className="text-3xl sm:text-5xl md:text-6xl font-black text-slate-900 tracking-tight font-display leading-tight">
+              <span className="block uppercase text-slate-900">WELCOME TO</span>
+              <span className="text-[#0f2c59] block">
+                MAST<span className="text-[#772b38]">e</span>R INCUBATION FOUNDATION
+              </span>
             </h2>
 
             <p className="text-xl sm:text-2xl font-bold text-[#dc2626] font-display mt-2">
@@ -161,7 +163,9 @@ export default function WelcomeSection() {
           <RevealRight>
             <div className="space-y-4 max-w-3xl mx-auto text-base sm:text-lg text-slate-700 leading-relaxed font-normal">
               <p>
-                <strong className="text-slate-900 font-bold">MASTeR Incubation Foundation (MIF)</strong> is an institutional technology business incubator incorporated as a <strong className="text-slate-900 font-bold">Section 8 Not-For-Profit Company</strong>, based on the <strong className="text-slate-900 font-bold">M.A.M. College of Engineering and Technology (MAMCET)</strong> campus in Siruganur, Tiruchirappalli.
+                <strong className="text-slate-900 font-bold">
+                  MAST<span className="text-[#772b38]">e</span>R Incubation Foundation (MIF)
+                </strong> is an institutional technology business incubator incorporated as a <strong className="text-slate-900 font-bold">Section 8 Not-For-Profit Company</strong>, based on the <strong className="text-slate-900 font-bold">M.A.M. College of Engineering and Technology (MAMCET)</strong> campus in Siruganur, Tiruchirappalli.
               </p>
               <p>
                 Recognised by <strong className="text-blue-800 font-bold">StartupTN</strong> as an official Pre-Incubation Centre and the Ministry of MSME as an approved <strong className="text-slate-900 font-bold">Host Institution (HI)</strong>, MIF empowers student innovators, research faculty, and regional founders to build, protect, and scale deep-tech solutions through structured grant readiness and expert industrial mentorship.
