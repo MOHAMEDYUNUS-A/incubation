@@ -30,11 +30,14 @@ export default function MentorsEcosystem() {
                         <img
                           src={mentor.image}
                           alt={mentor.name}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                         />
                       </div>
 
                       <h3 className="text-lg font-bold text-slate-900 mb-0.5 font-display">{mentor.name}</h3>
+                      {mentor.qualifications && (
+                        <div className="text-[11px] font-bold text-slate-500 mb-0.5">{mentor.qualifications}</div>
+                      )}
                       <div className="text-sm font-semibold text-blue-700 mb-1">{mentor.role}</div>
                       <div className="text-xs text-slate-500 mb-4">{mentor.organization}</div>
 

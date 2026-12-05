@@ -46,6 +46,7 @@ export interface StartupShowcaseItem {
 export interface MentorProfileItem {
   id: string;
   name: string;
+  qualifications?: string;
   role: string;
   organization: string;
   expertise: string[];
@@ -404,8 +405,68 @@ export const STARTUP_SHOWCASE: StartupShowcaseItem[] = [
   },
 ];
 
-// Mentors Directory (Verified Institutional Mentors & Foundation Advisory)
+// Mentors Directory (Ordered Leadership Patrons, Academic Executives & Foundation Mentors)
 export const MENTORS_LIST: MentorProfileItem[] = [
+  {
+    id: "m_maluk",
+    name: "Dr. M. A. Maluk Mohamed",
+    qualifications: "M.E., Ph.D., M.I.S.T.E., M.I.E.",
+    role: "Chairman",
+    organization: "MASTeR Group of Institutions",
+    category: "Incubation & Grants",
+    expertise: ["Institutional Strategy", "Higher Education Entrepreneurship", "Venture Governance", "R&D Commercialization"],
+    bio: "Visionary Chairman steering institutional innovation, technological research infrastructure, and strategic venture governance across MASTeR Group of Institutions and Tamil Nadu.",
+    linkedIn: "https://in.linkedin.com/in/master-incubation-foundation-02301b446",
+    image: "/images/mentors/maluk-mohamed.png",
+  },
+  {
+    id: "m_fathima",
+    name: "Mrs. Fathima Bathool Maluk",
+    qualifications: "M.B.A., SMP (IIMA), WEP (ISB)",
+    role: "Secretary & CEO",
+    organization: "MASTeR Group of Institutions",
+    category: "Seed Funding",
+    expertise: ["Venture Scaling", "Seed Funding Syndication", "Corporate MoUs", "Industry Partnerships"],
+    bio: "Drives strategic leadership, institutional venture scaling, seed funding syndication (TANSEED & MSME), accelerator programs, and enterprise investor partnerships.",
+    linkedIn: "https://in.linkedin.com/in/master-incubation-foundation-02301b446",
+    image: "/images/mentors/fathima-bathool-maluk.png",
+  },
+  {
+    id: "m_susan",
+    name: "Dr. X. Susan Christina",
+    qualifications: "M.E., Ph.D.",
+    role: "Principal, MAMCET",
+    organization: "M.A.M. College of Engineering and Technology (MAMCET)",
+    category: "AI & Deep-Tech",
+    expertise: ["Institutional Strategy", "Research Commercialization", "Engineering Accreditation", "Academic Mentorship"],
+    bio: "Principal of MAMCET and Director of MASTeR Incubation Foundation, championing interdisciplinary engineering research, faculty-student innovation, and laboratory provisioning.",
+    linkedIn: "https://in.linkedin.com/in/master-incubation-foundation-02301b446",
+    image: "/images/mentors/susan-christina.png",
+  },
+  {
+    id: "m_muruganantham",
+    name: "Dr. B. Muruganantham",
+    qualifications: "M.E., Ph.D.",
+    role: "Registrar",
+    organization: "MASTeR Group of Institutions",
+    category: "Incubation & Grants",
+    expertise: ["Statutory Governance", "Academic Integration", "MSME & Policy Frameworks", "Innovation Compliance"],
+    bio: "Registrar of MASTeR Group of Institutions overseeing statutory governance, regulatory approvals, academic innovation credit integration, and research coordination.",
+    linkedIn: "https://in.linkedin.com/in/master-incubation-foundation-02301b446",
+    image: "/images/mentors/muruganantham.png",
+  },
+  {
+    id: "m_rajasekaran",
+    name: "Dr. S. Rajasekaran",
+    qualifications: "M.E., Ph.D.",
+    role: "Dean",
+    organization: "MASTeR Group of Institutions",
+    category: "Hardware & IoT",
+    expertise: ["Venture Acceleration", "Seed Grants (TANSEED/MSME)", "Product Engineering", "Industry Alliances"],
+    bio: "Dean of MASTeR Group of Institutions mentoring founders on deep-tech prototype realization, TANSEED & MSME grant strategy, and commercial industry deployments.",
+    linkedIn: "https://in.linkedin.com/in/master-incubation-foundation-02301b446",
+    image: "/images/mentors/rajasekaran.png",
+  },
   {
     id: "m_santhosh",
     name: "Mr. M. Santhosh Kumar",
@@ -427,28 +488,6 @@ export const MENTORS_LIST: MentorProfileItem[] = [
     bio: "Coordinating interdisciplinary research commercialization, maker lab activities, multi-layer PCB design, and institutional hackathons.",
     linkedIn: "https://in.linkedin.com/in/master-incubation-foundation-02301b446",
     image: "/images/incubation/incubation-coordinator-hemalatha.jpeg",
-  },
-  {
-    id: "m_maluk",
-    name: "Dr. M.A. Maluk Mohamed",
-    role: "Chairman & Senior Advisory Council",
-    organization: "MASTeR Group of Institutions",
-    category: "Incubation Governance",
-    expertise: ["Institutional Strategy", "Higher Education Entrepreneurship", "Venture Governance"],
-    bio: "Pioneering institutional innovation and technology transfer ecosystems across MAMCET and regional engineering institutions in Tamil Nadu.",
-    linkedIn: "https://in.linkedin.com/in/master-incubation-foundation-02301b446",
-    image: "/logos/official-mif-logo.png",
-  },
-  {
-    id: "m_fathima",
-    name: "Mrs. Fathima Bathool Maluk",
-    role: "Secretary & Chief Executive Officer",
-    organization: "MASTeR Group of Institutions & MIF",
-    category: "Venture Acceleration",
-    expertise: ["Venture Scaling", "Seed Funding Syndication", "Corporate MoUs", "Industry Partnerships"],
-    bio: "Drives venture scaling, seed funding syndication (TANSEED & MSME), accelerator programs, and enterprise investor partnerships for resident startups.",
-    linkedIn: "https://in.linkedin.com/in/master-incubation-foundation-02301b446",
-    image: "/logos/official-mif-logo.png",
   },
   {
     id: "m_lilly",

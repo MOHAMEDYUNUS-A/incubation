@@ -39,24 +39,24 @@ const EXECUTIVE_DIRECTORS: LeaderProfile[] = [
     role: "Principal & Director, MASTeR Incubation Foundation",
     affiliation: "M.A.M. College of Engineering and Technology (MAMCET) & MIF",
     bio: "Principal of MAMCET and Director of MASTeR Incubation Foundation. Spearheads institutional strategy, academic research commercialization, advanced laboratory provisioning, and high-impact ecosystem alliances.",
-    image: "/images/leadership/susan-christina.jpg",
-    tags: ["Director MIF", "Principal MAMCET", "Institutional Strategy", "Research Commercialization"],
+    image: "/images/mentors/susan-christina.png",
+    tags: ["M.E., Ph.D.", "Principal MAMCET", "Director MIF", "Research Commercialization"],
   },
   {
     name: "Dr. B. Muruganantham",
     role: "Registrar & Assistant Director, MASTeR Incubation Foundation",
-    affiliation: "M.A.M. College of Engineering and Technology (MAMCET) & MIF",
-    bio: "Registrar of MAMCET and Assistant Director of MASTeR Incubation Foundation. Oversees statutory governance, regulatory approvals, academic credit integration, and interdisciplinary engineering research coordination.",
-    image: "/images/leadership/muruganantham.jpg",
-    tags: ["Assistant Director MIF", "Registrar MAMCET", "Regulatory Governance", "Academic Integration"],
+    affiliation: "MASTeR Group of Institutions & MAMCET",
+    bio: "Registrar and Assistant Director of MASTeR Incubation Foundation. Oversees statutory governance, regulatory approvals, academic credit integration, and interdisciplinary engineering research coordination.",
+    image: "/images/mentors/muruganantham.png",
+    tags: ["M.E., Ph.D.", "Registrar", "Assistant Director MIF", "Regulatory Governance"],
   },
   {
     name: "Dr. S. Rajasekaran",
     role: "Dean, MASTeR Group of Institutions & CEO, MASTeR Incubation Foundation",
     affiliation: "Dean, MASTeR Group of Institutions & CEO, MIF",
     bio: "Dean of MASTeR Group of Institutions and Chief Executive Officer of MASTeR Incubation Foundation. Drives venture scaling, seed funding syndication (TANSEED / MSME), accelerator programs, and enterprise investor partnerships.",
-    image: "/images/leadership/rajasekaran.jpg",
-    tags: ["CEO MIF", "Dean MASTeR Group", "Venture Acceleration", "Seed Grants (TANSEED/MSME)"],
+    image: "/images/mentors/rajasekaran.png",
+    tags: ["M.E., Ph.D.", "Dean MASTeR Group", "CEO MIF", "Seed Grants (TANSEED/MSME)"],
   },
 ];
 
@@ -87,16 +87,20 @@ const OPERATIONS_TEAM: LeaderProfile[] = [
 // 3. Institutional Trustees & Founding Patrons
 const TRUSTEE_PATRONS = [
   {
-    name: "Dr. M.A. Maluk Mohamed",
-    role: "Chairman & Managing Trustee",
-    affiliation: "MASTeR Group of Educational Institutions",
-    badge: "Founding Trustee",
+    name: "Dr. M. A. Maluk Mohamed",
+    qualifications: "M.E., Ph.D., M.I.S.T.E., M.I.E.",
+    role: "Chairman",
+    affiliation: "MASTeR Group of Institutions",
+    badge: "Chairman",
+    image: "/images/mentors/maluk-mohamed.png",
   },
   {
     name: "Mrs. Fathima Bathool Maluk",
+    qualifications: "M.B.A., SMP (IIMA), WEP (ISB)",
     role: "Secretary & CEO",
-    affiliation: "MASTeR Group of Educational Institutions",
-    badge: "Managing Secretary",
+    affiliation: "MASTeR Group of Institutions",
+    badge: "Secretary & CEO",
+    image: "/images/mentors/fathima-bathool-maluk.png",
   },
 ];
 
@@ -240,7 +244,7 @@ export default function LeadershipPage() {
                       <img
                         src={leader.image}
                         alt={leader.name}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                        className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/30 to-transparent" />
                       <div className="absolute bottom-4 left-5 right-5 text-white z-10">
@@ -394,20 +398,31 @@ export default function LeadershipPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {TRUSTEE_PATRONS.map((patron, idx) => (
               <FadeUp key={idx} delay={0.08 * idx}>
-                <div className="p-7 sm:p-8 rounded-3xl bg-slate-50 border border-slate-200/90 hover:border-[#772b38]/40 hover:shadow-lg transition-all duration-300 flex flex-col justify-between group">
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between">
+                <div className="p-6 sm:p-8 rounded-3xl bg-slate-50 border border-slate-200/90 hover:border-[#772b38]/40 hover:shadow-lg transition-all duration-300 flex flex-col sm:flex-row items-center sm:items-start gap-6 group">
+                  <div className="w-28 h-32 rounded-2xl overflow-hidden border border-slate-200 bg-white shadow-sm shrink-0">
+                    <img
+                      src={patron.image}
+                      alt={patron.name}
+                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                    />
+                  </div>
+                  <div className="space-y-2 flex-1 text-center sm:text-left">
+                    <div className="flex items-center justify-center sm:justify-between gap-2">
                       <span className="text-xs font-mono font-bold text-[#772b38] uppercase tracking-wider px-3 py-1 rounded-full bg-rose-50 border border-rose-200/60">
                         {patron.badge}
                       </span>
-                      <Building2 className="w-5 h-5 text-slate-400 group-hover:text-[#772b38] transition-colors" />
+                      <Building2 className="w-4 h-4 text-slate-400 group-hover:text-[#772b38] transition-colors hidden sm:inline" />
                     </div>
 
                     <h3 className="text-xl sm:text-2xl font-bold text-slate-900 font-display group-hover:text-[#0f2c59] transition-colors">
                       {patron.name}
                     </h3>
 
-                    <div className="text-sm font-semibold text-blue-900">
+                    <div className="text-xs font-bold text-[#0f2c59]">
+                      {patron.qualifications}
+                    </div>
+
+                    <div className="text-sm font-semibold text-[#772b38]">
                       {patron.role}
                     </div>
 
