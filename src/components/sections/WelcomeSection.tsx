@@ -107,51 +107,13 @@ export default function WelcomeSection() {
           </div>
         </div>
 
-        {/* ================= Strategic Co-Incubation Feature Spotlight ================= */}
-        <div className="w-full max-w-6xl mx-auto mb-14">
-          <div className="rounded-3xl bg-gradient-to-r from-[#0f2c59] via-[#153a6f] to-[#772b38] text-white p-5 sm:p-7 md:p-8 shadow-xl border border-white/15 relative overflow-hidden group">
-            <div className="absolute top-0 right-0 w-80 h-80 bg-white/5 rounded-bl-full pointer-events-none" />
-            <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-6">
-              <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4 sm:gap-5 text-center sm:text-left">
-                <div className="w-18 h-18 sm:w-22 sm:h-22 rounded-2xl bg-white p-2 shadow-lg shrink-0 flex items-center justify-center border border-white/70">
-                  <img
-                    src="/logos/ciic-logo.jpeg"
-                    alt="Crescent Innovation Incubation Council (CIIC)"
-                    className="w-full h-full object-contain"
-                  />
-                </div>
-                <div className="space-y-1.5">
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-[#ff8097] text-xs font-black uppercase tracking-wider">
-                    <span>🤝 Co-Incubation Agreement Signed</span>
-                  </div>
-                  <h3 className="text-xl sm:text-2xl md:text-3xl font-black text-white font-display tracking-tight">
-                    Building Partnerships. Creating Opportunities!
-                  </h3>
-                  <p className="text-xs sm:text-sm text-slate-200 max-w-2xl font-normal leading-relaxed">
-                    MASTeR Incubation Foundation (MIF), M.A.M. College of Engineering and Technology, has signed a milestone Co-Incubation Agreement with Crescent Innovation Incubation Council (CIIC) to accelerate startup scaling, knowledge exchange, and industrial connections.
-                  </p>
-                </div>
-              </div>
-
-              <div className="shrink-0 flex items-center w-full lg:w-auto justify-center">
-                <Link href="/about#ciic-partnership" className="w-full sm:w-auto">
-                  <button className="w-full bg-white hover:bg-slate-100 text-[#0f2c59] font-extrabold text-xs sm:text-sm px-6 py-3 rounded-xl shadow-lg hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer">
-                    <span>Explore Agreement</span>
-                    <ArrowRight className="w-4 h-4 text-[#772b38]" />
-                  </button>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-
         {/* Prestigious, Minimalist Welcome Content (Unwanted Badges Removed) */}
         <div className="max-w-4xl mx-auto text-center space-y-6 mb-16">
           <RevealLeft>
             <h2 className="text-3xl sm:text-5xl md:text-6xl font-black text-slate-900 tracking-tight font-display leading-tight">
               <span className="block uppercase text-slate-900">WELCOME TO</span>
               <span className="text-[#0f2c59] block">
-                MAST<span className="text-[#772b38]">e</span>R INCUBATION FOUNDATION
+                MAST<span className="text-[#772b38] lowercase">e</span>R INCUBATION FOUNDATION
               </span>
             </h2>
 

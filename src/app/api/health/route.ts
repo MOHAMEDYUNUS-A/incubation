@@ -6,7 +6,7 @@ export async function GET() {
       status: "healthy",
       timestamp: new Date().toISOString(),
       uptime: process.uptime(),
-      platform: "MASTER Incubation Foundation Web Platform",
+      platform: "MASTeR Incubation Foundation Web Platform",
     },
     {
       status: 200,
