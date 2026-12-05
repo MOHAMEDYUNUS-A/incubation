@@ -39,7 +39,7 @@ const EXECUTIVE_DIRECTORS: LeaderProfile[] = [
     role: "Principal & Director, MASTeR Incubation Foundation",
     affiliation: "M.A.M. College of Engineering and Technology (MAMCET) & MIF",
     bio: "Principal of MAMCET and Director of MASTeR Incubation Foundation. Spearheads institutional strategy, academic research commercialization, advanced laboratory provisioning, and high-impact ecosystem alliances.",
-    image: "/images/mentors/susan-christina.png",
+    image: "/images/mentors/susan-christina.jpg",
     tags: ["M.E., Ph.D.", "Principal MAMCET", "Director MIF", "Research Commercialization"],
   },
   {
@@ -47,7 +47,7 @@ const EXECUTIVE_DIRECTORS: LeaderProfile[] = [
     role: "Registrar & Assistant Director, MASTeR Incubation Foundation",
     affiliation: "MASTeR Group of Institutions & MAMCET",
     bio: "Registrar and Assistant Director of MASTeR Incubation Foundation. Oversees statutory governance, regulatory approvals, academic credit integration, and interdisciplinary engineering research coordination.",
-    image: "/images/mentors/muruganantham.png",
+    image: "/images/mentors/muruganantham.jpg",
     tags: ["M.E., Ph.D.", "Registrar", "Assistant Director MIF", "Regulatory Governance"],
   },
   {
@@ -55,7 +55,7 @@ const EXECUTIVE_DIRECTORS: LeaderProfile[] = [
     role: "Dean, MASTeR Group of Institutions & CEO, MASTeR Incubation Foundation",
     affiliation: "Dean, MASTeR Group of Institutions & CEO, MIF",
     bio: "Dean of MASTeR Group of Institutions and Chief Executive Officer of MASTeR Incubation Foundation. Drives venture scaling, seed funding syndication (TANSEED / MSME), accelerator programs, and enterprise investor partnerships.",
-    image: "/images/mentors/rajasekaran.png",
+    image: "/images/mentors/rajasekaran.jpg",
     tags: ["M.E., Ph.D.", "Dean MASTeR Group", "CEO MIF", "Seed Grants (TANSEED/MSME)"],
   },
 ];
@@ -92,7 +92,7 @@ const TRUSTEE_PATRONS = [
     role: "Chairman",
     affiliation: "MASTeR Group of Institutions",
     badge: "Chairman",
-    image: "/images/mentors/maluk-mohamed.png",
+    image: "/images/mentors/maluk-mohamed.jpg",
   },
   {
     name: "Mrs. Fathima Bathool Maluk",
@@ -100,7 +100,7 @@ const TRUSTEE_PATRONS = [
     role: "Secretary & CEO",
     affiliation: "MASTeR Group of Institutions",
     badge: "Secretary & CEO",
-    image: "/images/mentors/fathima-bathool-maluk.png",
+    image: "/images/mentors/fathima-bathool-maluk.jpg",
   },
 ];
 
@@ -182,7 +182,7 @@ export default function LeadershipPage() {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#061224] via-slate-950/40 to-transparent" />
-                  
+
                   {/* Floating Top Badge */}
                   <div className="absolute top-4 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-950/80 backdrop-blur-md border border-white/20 text-[11px] font-bold text-white">
                     <MapPin className="w-3 h-3 text-[#ff8097]" />

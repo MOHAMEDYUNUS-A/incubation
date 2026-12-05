@@ -154,10 +154,10 @@ export default function Hero({ onOpenAI }: { onOpenAI?: () => void }) {
               <AnimatePresence mode="wait">
                 <motion.span
                   key={currentSlideIndex}
-                  initial={{ y: 20, opacity: 0, filter: "blur(4px)" }}
-                  animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
-                  exit={{ y: -20, opacity: 0, filter: "blur(4px)" }}
-                  transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                  initial={{ y: 18, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={{ y: -18, opacity: 0 }}
+                  transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
                   className="block text-[#ff758f] font-black sm:whitespace-nowrap [text-shadow:_0_2px_14px_rgba(0,0,0,0.95),_0_4px_24px_rgba(0,0,0,0.85)]"
                 >
                   {activeSlide.rotatingFocus}

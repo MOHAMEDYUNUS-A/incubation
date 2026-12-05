@@ -32,17 +32,22 @@ export default function RunningCount({
       return 1 - Math.pow(1 - t, 3);
     };
 
+    let lastShown = -1;
     const updateCount = (timestamp: number) => {
       if (!startTime) startTime = timestamp;
       const elapsed = timestamp - startTime;
       const progress = Math.min(elapsed / duration, 1);
       const easedProgress = easeOutCubic(progress);
+      const nextVal = Math.floor(easedProgress * to);
 
-      setCount(Math.floor(easedProgress * to));
+      if (nextVal !== lastShown) {
+        lastShown = nextVal;
+        setCount(nextVal);
+      }
 
       if (progress < 1) {
         animationFrame = requestAnimationFrame(updateCount);
-      } else {
+      } else if (lastShown !== to) {
         setCount(to);
       }
     };

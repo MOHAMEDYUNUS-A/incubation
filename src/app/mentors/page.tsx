@@ -452,6 +452,8 @@ export default function MentorsPage() {
                       <img
                         src={mentor.image}
                         alt={mentor.name}
+                        loading={idx === 0 ? "eager" : "lazy"}
+                        decoding="async"
                         className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700 ease-out"
                         onError={(e) => {
                           (e.target as HTMLImageElement).src = "/logos/official-mif-logo.png";
@@ -713,6 +715,8 @@ export default function MentorsPage() {
                     <img
                       src={member.image}
                       alt={member.name}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700 ease-out"
                       onError={(e) => {
                         (e.target as HTMLImageElement).src = "/logos/official-mif-logo.png";

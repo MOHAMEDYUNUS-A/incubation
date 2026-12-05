@@ -114,8 +114,8 @@ export default function Facilities() {
   return (
     <section id="facilities" className="py-16 sm:py-24 bg-slate-50 relative overflow-hidden">
       {/* Ambient Executive Gradient Accents */}
-      <div className="absolute -top-20 right-0 w-[480px] h-[480px] bg-gradient-to-br from-blue-200/45 via-sky-100/30 to-transparent rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 -left-20 w-[480px] h-[480px] bg-gradient-to-tr from-rose-200/35 via-amber-100/20 to-transparent rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -top-20 right-0 w-[480px] h-[480px] bg-[radial-gradient(circle,rgba(191,219,254,0.45),transparent_70%)] rounded-full pointer-events-none" />
+      <div className="absolute bottom-0 -left-20 w-[480px] h-[480px] bg-[radial-gradient(circle,rgba(254,205,211,0.35),transparent_70%)] rounded-full pointer-events-none" />
 
       <div className="container max-w-7xl mx-auto px-4 sm:px-6 relative z-10 space-y-12">
         {/* Executive Header & Animated Filter Controls */}
@@ -204,6 +204,8 @@ export default function Facilities() {
                               key={currentSrc}
                               src={currentSrc}
                               alt={fac.name}
+                              loading="lazy"
+                              decoding="async"
                               initial={{ opacity: 0.3, scale: 1.03 }}
                               animate={{ opacity: 1, scale: 1 }}
                               exit={{ opacity: 0.3 }}

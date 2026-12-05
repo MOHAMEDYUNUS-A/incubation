@@ -58,14 +58,14 @@ export default function WelcomeSection() {
     <section className="py-20 sm:py-28 bg-white relative overflow-hidden">
       {/* Subtle Ambient Background Gradients */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full pointer-events-none overflow-hidden">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-100/40 rounded-full blur-3xl -z-10" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-red-100/30 rounded-full blur-3xl -z-10" />
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[radial-gradient(circle,rgba(219,234,254,0.6),transparent_70%)] -z-10" />
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[radial-gradient(circle,rgba(254,226,226,0.45),transparent_70%)] -z-10" />
       </div>
 
       <div className="container max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
         {/* ================= Accredited Institutional Logos Strip ================= */}
         <div className="flex justify-center mb-14">
-          <div className="w-full max-w-6xl px-4 sm:px-8 py-4 sm:py-5 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col lg:flex-row items-center justify-between gap-4 sm:gap-6 overflow-hidden">
+          <div className="w-full max-w-6xl px-4 sm:px-8 py-4 sm:py-5 rounded-2xl bg-white border border-slate-200/90 shadow-xs hover:shadow-md transition-all flex flex-col lg:flex-row items-center justify-between gap-4 sm:gap-6 overflow-hidden">
             <div className="flex items-center justify-center lg:justify-start w-full lg:w-auto gap-2 shrink-0">
               <span className="text-[11px] sm:text-xs font-black text-[#0f2c59] uppercase tracking-wider whitespace-nowrap">
                 Accredited Institutional Partners:
@@ -75,7 +75,7 @@ export default function WelcomeSection() {
             {/* Mobile Running Marquee View (sm:hidden) */}
             <div className="sm:hidden w-full overflow-hidden relative py-1">
               <div className="flex items-center gap-6 w-max animate-marquee-ltr">
-                {[...ACCREDITED_LOGOS, ...ACCREDITED_LOGOS, ...ACCREDITED_LOGOS].map((logo, idx) => (
+                {[...ACCREDITED_LOGOS, ...ACCREDITED_LOGOS].map((logo, idx) => (
                   <div
                     key={idx}
                     className={`shrink-0 flex items-center ${logo.isFeaturedPartner ? "px-3" : "px-2"}`}

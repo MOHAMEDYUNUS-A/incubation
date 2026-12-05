@@ -185,13 +185,13 @@ export default function GsapScrollProvider({ children }: { children: React.React
       headingElements.forEach((el) => {
         gsap.fromTo(
           el,
-          { opacity: 0, y: 32, letterSpacing: "-0.02em" },
+          { opacity: 0, y: 24 },
           {
             opacity: 1,
             y: 0,
-            letterSpacing: "normal",
-            duration: 0.6,
-            ease: "power3.out",
+            duration: 0.5,
+            ease: "power2.out",
+            clearProps: "transform",
             scrollTrigger: {
               trigger: el,
               start: "top 90%",
@@ -208,13 +208,13 @@ export default function GsapScrollProvider({ children }: { children: React.React
       imageReveals.forEach((el) => {
         gsap.fromTo(
           el,
-          { opacity: 0, scale: 1.08, filter: "brightness(90%)" },
+          { opacity: 0, scale: 1.04 },
           {
             opacity: 1,
             scale: 1,
-            filter: "brightness(100%)",
-            duration: 0.7,
+            duration: 0.55,
             ease: "power2.out",
+            clearProps: "transform",
             scrollTrigger: {
               trigger: el,
               start: "top 88%",
@@ -225,10 +225,13 @@ export default function GsapScrollProvider({ children }: { children: React.React
       });
     });
 
-    // Refresh triggers on layout changes
-    ScrollTrigger.refresh();
+    // Defer ScrollTrigger refresh slightly to avoid blocking React hydration commit
+    const rafId = requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
 
     return () => {
+      cancelAnimationFrame(rafId);
       ctx.revert();
     };
   }, [pathname]);

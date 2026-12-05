@@ -140,14 +140,13 @@ export default function DisruptiveEpicenter() {
             </div>
           </RevealLeft>
 
-          {/* Right Column: 3D Rolling Glassmorphism Box */}
+          {/* Right Column: Interactive Executive Journey Card */}
           <RevealRight className="lg:col-span-5">
-            <div className="relative perspective-1000">
-              {/* 3D Animated Rolling Glass Box */}
-              <div className="animate-roll-3d hover:[animation-play-state:paused] p-7 sm:p-9 rounded-3xl bg-white/75 backdrop-blur-2xl border border-white/80 shadow-[0_30px_70px_rgba(15,44,89,0.18)] ring-1 ring-white/60 relative transition-all duration-300 preserve-3d overflow-hidden">
-                {/* Internal Ambient Glass Light Flare */}
-                <div className="absolute -top-10 -right-10 w-36 h-36 bg-gradient-to-br from-blue-400/20 via-red-400/20 to-transparent rounded-full blur-2xl pointer-events-none" />
-                <div className="absolute -bottom-10 -left-10 w-36 h-36 bg-gradient-to-tr from-red-500/15 via-blue-300/15 to-transparent rounded-full blur-2xl pointer-events-none" />
+            <div className="relative">
+              <div className="p-7 sm:p-9 rounded-3xl bg-white/95 border border-slate-200/90 shadow-[0_24px_56px_rgba(15,44,89,0.12)] hover:shadow-[0_28px_64px_rgba(15,44,89,0.18)] hover:-translate-y-1 relative transition-all duration-300 overflow-hidden">
+                {/* Internal Subtle Radial Accent */}
+                <div className="absolute -top-10 -right-10 w-36 h-36 bg-gradient-to-br from-blue-400/15 via-rose-400/15 to-transparent rounded-full pointer-events-none" />
+                <div className="absolute -bottom-10 -left-10 w-36 h-36 bg-gradient-to-tr from-rose-500/10 via-blue-300/10 to-transparent rounded-full pointer-events-none" />
 
                 {/* Header */}
                 <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display mb-1 relative z-10">
@@ -161,7 +160,7 @@ export default function DisruptiveEpicenter() {
                   </div>
                 </div>
 
-                {/* 8 Persona Pills with Glass Styling */}
+                {/* 8 Persona Pills */}
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-6 relative z-10">
                   {PERSONAS.map((p) => {
                     const Icon = p.icon;
@@ -171,9 +170,9 @@ export default function DisruptiveEpicenter() {
                       <button
                         key={p.id}
                         onClick={() => setSelectedPersona(p)}
-                        className={`p-3 rounded-2xl border text-xs font-bold flex flex-col items-center justify-center gap-2 transition-all duration-200 ${isSelected
-                          ? "bg-[#772b38] border-[#772b38] text-white shadow-md shadow-[#772b38]/30 scale-105"
-                          : "bg-white/60 backdrop-blur-md border-white/80 text-slate-700 hover:bg-white hover:border-slate-300 hover:shadow-2xs"
+                        className={`p-3 rounded-2xl border text-xs font-bold flex flex-col items-center justify-center gap-2 transition-all duration-200 cursor-pointer ${isSelected
+                          ? "bg-[#772b38] border-[#772b38] text-white shadow-md shadow-[#772b38]/25 scale-[1.03]"
+                          : "bg-slate-50 border-slate-200/90 text-slate-700 hover:bg-white hover:border-[#0f2c59]/30 hover:shadow-2xs"
                           }`}
                       >
                         <Icon className={`w-4 h-4 ${isSelected ? "text-white" : "text-[#0f2c59]"}`} />
@@ -184,7 +183,7 @@ export default function DisruptiveEpicenter() {
                 </div>
 
                 {/* Dynamic Tailored Guidance Box */}
-                <div className="p-4 rounded-2xl bg-white/60 backdrop-blur-md border border-white/80 shadow-2xs mb-6 relative z-10">
+                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 shadow-2xs mb-6 relative z-10">
                   <div className="text-[10px] font-mono text-slate-500 uppercase tracking-widest mb-1.5 font-bold">
                     I&apos;M LOOKING FOR...
                   </div>

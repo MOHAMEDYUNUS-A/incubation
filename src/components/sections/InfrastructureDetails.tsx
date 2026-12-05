@@ -10,7 +10,7 @@ export default function InfrastructureDetails() {
   return (
     <section className="py-20 sm:py-28 bg-white relative overflow-hidden">
       {/* Background Ambience */}
-      <div className="absolute top-1/2 left-0 w-80 h-80 bg-red-100/30 rounded-full blur-3xl pointer-events-none -translate-y-1/2" />
+      <div className="absolute top-1/2 left-0 w-80 h-80 bg-[radial-gradient(circle,rgba(254,226,226,0.5),transparent_70%)] pointer-events-none -translate-y-1/2" />
 
       <div className="container max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
@@ -23,6 +23,8 @@ export default function InfrastructureDetails() {
                   <img
                     src="/images/incubation/infrastructure.jpeg"
                     alt="MAMCET State-of-the-Art Prototyping Infrastructure & Incubation Centre"
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
                   {/* High Contrast Gradient Overlay for 100% Crisp Legibility */}

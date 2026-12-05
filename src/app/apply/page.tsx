@@ -431,6 +431,8 @@ export default function ApplyPage() {
                 <img
                   src={item.img}
                   alt={item.label}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover brightness-100 contrast-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent flex items-end p-3">
@@ -452,6 +454,8 @@ export default function ApplyPage() {
                 <img
                   src={item.img}
                   alt={item.label}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover brightness-100 contrast-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent flex items-end p-3">
@@ -473,6 +477,8 @@ export default function ApplyPage() {
                 <img
                   src={item.img}
                   alt={item.label}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover brightness-100 contrast-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent flex items-end p-3">
@@ -497,7 +503,7 @@ export default function ApplyPage() {
         {/* Section Masthead */}
         <FadeUp className="text-center max-w-3xl mx-auto mb-10 space-y-4">
           {/* Institutional Accreditation Pill */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 backdrop-blur-md shadow-sm">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/90 border border-white/25 shadow-sm">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             <span className="text-xs font-bold text-white tracking-wide">
               StartupTN Recognized Pre-Incubation Centre · Ministry of MSME Host Institution (HI)
@@ -534,19 +540,19 @@ export default function ApplyPage() {
 
           {/* 4 Pillars Trust Metrics Bar */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 border-t border-white/20 text-left">
-            <div className="p-3.5 rounded-2xl bg-slate-950/75 border border-white/20 backdrop-blur-xl shadow-lg">
+            <div className="p-3.5 rounded-2xl bg-slate-950/92 border border-white/20 shadow-lg">
               <span className="text-base sm:text-lg font-black text-[#ff8097] block font-display">Up to ₹15L</span>
               <span className="text-[11px] text-slate-200 font-medium leading-tight block">MSME & TANSEED Grants</span>
             </div>
-            <div className="p-3.5 rounded-2xl bg-slate-950/75 border border-white/20 backdrop-blur-xl shadow-lg">
+            <div className="p-3.5 rounded-2xl bg-slate-950/92 border border-white/20 shadow-lg">
               <span className="text-base sm:text-lg font-black text-cyan-300 block font-display">4,000 Sq.Ft.</span>
               <span className="text-[11px] text-slate-200 font-medium leading-tight block">Hardware Prototyping Labs</span>
             </div>
-            <div className="p-3.5 rounded-2xl bg-slate-950/75 border border-white/20 backdrop-blur-xl shadow-lg">
+            <div className="p-3.5 rounded-2xl bg-slate-950/92 border border-white/20 shadow-lg">
               <span className="text-base sm:text-lg font-black text-emerald-300 block font-display">15+ Desks</span>
               <span className="text-[11px] text-slate-200 font-medium leading-tight block">24/7 Dedicated Coworking</span>
             </div>
-            <div className="p-3.5 rounded-2xl bg-slate-950/75 border border-white/20 backdrop-blur-xl shadow-lg">
+            <div className="p-3.5 rounded-2xl bg-slate-950/92 border border-white/20 shadow-lg">
               <span className="text-base sm:text-lg font-black text-amber-300 block font-display">5 Working Days</span>
               <span className="text-[11px] text-slate-200 font-medium leading-tight block">Expedited Screening SLA</span>
             </div>
@@ -624,7 +630,7 @@ export default function ApplyPage() {
                ========================================================================= */}
             <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-32">
               {/* Feature 1: Interactive Sector Track Advisor */}
-              <div className="p-5 sm:p-6 rounded-3xl bg-slate-950/80 backdrop-blur-xl border border-white/25 shadow-2xl space-y-4">
+              <div className="p-5 sm:p-6 rounded-3xl bg-slate-950/92 border border-white/25 shadow-2xl space-y-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Cpu className="w-4 h-4 text-[#ff8097]" />
@@ -698,7 +704,7 @@ export default function ApplyPage() {
               </div>
 
               {/* Feature 2: Real-time Application Strength Checklist */}
-              <div className="p-5 sm:p-6 rounded-3xl bg-slate-950/80 backdrop-blur-xl border border-white/25 shadow-2xl space-y-4">
+              <div className="p-5 sm:p-6 rounded-3xl bg-slate-950/92 border border-white/25 shadow-2xl space-y-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Sparkles className="w-4 h-4 text-amber-300" />
@@ -797,7 +803,7 @@ export default function ApplyPage() {
               </div>
 
               {/* Feature 3: Institutional Assurances */}
-              <div className="p-4 sm:p-5 rounded-2xl bg-slate-950/80 backdrop-blur-xl border border-white/25 shadow-xl text-xs !text-slate-100 space-y-2">
+              <div className="p-4 sm:p-5 rounded-2xl bg-slate-950/92 border border-white/25 shadow-xl text-xs !text-slate-100 space-y-2">
                 <div className="flex items-center gap-2 text-white font-bold">
                   <ShieldCheck className="w-4 h-4 text-emerald-400" />
                   <span>Institutional Protections:</span>
@@ -1414,7 +1420,7 @@ export default function ApplyPage() {
               {/* =========================================================================
                   APPLICATION FAQ ACCORDION
                  ========================================================================= */}
-              <div className="p-6 sm:p-8 rounded-3xl bg-slate-950/80 backdrop-blur-xl border border-white/25 shadow-2xl space-y-4">
+              <div className="p-6 sm:p-8 rounded-3xl bg-slate-950/92 border border-white/25 shadow-2xl space-y-4">
                 <div className="flex items-center gap-2">
                   <HelpCircle className="w-5 h-5 text-[#ff8097]" />
                   <h3 className="text-lg font-bold text-white font-display">

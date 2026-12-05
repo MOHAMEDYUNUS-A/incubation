@@ -52,13 +52,11 @@ export default function HomePage() {
             ? {
                 scale: 1,
                 opacity: 1,
-                filter: "blur(0px)",
-                transition: { duration: 0.75, ease: [0.16, 1, 0.3, 1] },
+                transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] },
               }
             : {
-                scale: 0.96,
-                opacity: 0.85,
-                filter: "blur(2px)",
+                scale: 0.98,
+                opacity: 0.9,
               }
         }
         className="flex flex-col min-h-screen origin-center"

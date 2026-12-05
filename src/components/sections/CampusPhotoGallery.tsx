@@ -279,7 +279,7 @@ export default function CampusPhotoGallery() {
 
           {/* Row 1: Flowing Left to Right */}
           <div className="flex w-max gap-6 animate-marquee-ltr hover:[animation-play-state:paused]">
-            {[...row1, ...row1, ...row1].map((photo, idx) => (
+            {[...row1, ...row1].map((photo, idx) => (
               <div
                 key={`r1-${idx}`}
                 onClick={() => setSelectedPhoto(photo)}
@@ -290,6 +290,7 @@ export default function CampusPhotoGallery() {
                   alt={photo.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
             ))}
@@ -297,7 +298,7 @@ export default function CampusPhotoGallery() {
 
           {/* Row 2: Flowing Left to Right at Gentle Pace */}
           <div className="flex w-max gap-6 animate-marquee-ltr-slow hover:[animation-play-state:paused]">
-            {[...row2, ...row2, ...row2].map((photo, idx) => (
+            {[...row2, ...row2].map((photo, idx) => (
               <div
                 key={`r2-${idx}`}
                 onClick={() => setSelectedPhoto(photo)}
@@ -308,6 +309,7 @@ export default function CampusPhotoGallery() {
                   alt={photo.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
             ))}

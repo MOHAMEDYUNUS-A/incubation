@@ -61,26 +61,44 @@ const STAKEHOLDERS = [
 ];
 
 export default function JoinUsEcosystem() {
+  const sectionRef = React.useRef<HTMLElement>(null);
   const videoRef = React.useRef<HTMLVideoElement>(null);
 
   React.useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.play().catch(() => { });
+    const el = sectionRef.current;
+    const vid = videoRef.current;
+    if (!el || !vid || typeof IntersectionObserver === "undefined") return;
+
+    const conn = (navigator as unknown as { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    if (conn?.saveData || conn?.effectiveType === "2g" || conn?.effectiveType === "slow-2g") {
+      return;
     }
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          vid.play().catch(() => {});
+        } else {
+          vid.pause();
+        }
+      },
+      { threshold: 0.1 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
 
   return (
-    <section id="join-us" className="relative overflow-hidden bg-slate-950 py-20 sm:py-28 border-y border-slate-800/40">
-      {/* Background Video with Clean, Vivid Visibility */}
+    <section ref={sectionRef} id="join-us" className="relative overflow-hidden bg-slate-950 py-20 sm:py-28 border-y border-slate-800/40">
+      {/* Background Video with Viewport-Aware Playback */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         <video
           ref={videoRef}
-          autoPlay
           loop
           muted
           playsInline
-          preload="auto"
-          className="w-full h-full object-cover opacity-95 filter brightness-105 contrast-105"
+          preload="none"
+          className="w-full h-full object-cover opacity-90"
         >
           <source src="/videos/join-us.mp4" type="video/mp4" />
           <source src="/videos/join-us-bg.mp4" type="video/mp4" />
@@ -112,7 +130,7 @@ export default function JoinUsEcosystem() {
             return (
               <Wrapper key={st.role} delay={(idx % 4) * 0.08}>
                 <XYZCard depth={8}>
-                  <div className="h-full p-6 sm:p-7 rounded-3xl bg-slate-950/85 backdrop-blur-xl border border-slate-700/80 hover:border-[#772b38] shadow-2xl hover:shadow-[#772b38]/30 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
+                  <div className="h-full p-6 sm:p-7 rounded-3xl bg-slate-950/90 border border-slate-700/80 hover:border-[#772b38] shadow-2xl hover:shadow-[#772b38]/30 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group">
                     <div>
                       <div className="flex items-center justify-between mb-4">
                         <h3 className="text-xl sm:text-2xl font-bold text-white font-display group-hover:text-rose-200 transition-colors">

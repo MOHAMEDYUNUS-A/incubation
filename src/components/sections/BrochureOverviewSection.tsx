@@ -20,13 +20,13 @@ const BROCHURE_PAGES = [
   {
     id: 1,
     label: "Page 1 · Overview & Services",
-    image: "/images/brochure-page-1.png",
+    image: "/images/brochure-page-1.jpg",
     alt: "MASTeR Incubation Foundation Official Brochure Page 1 — Overview, Services and Contacts",
   },
   {
     id: 2,
     label: "Page 2 · Strengths & Focus Areas",
-    image: "/images/brochure-page-2.png",
+    image: "/images/brochure-page-2.jpg",
     alt: "MASTeR Incubation Foundation Official Brochure Page 2 — About Us, Strengths and Focus Areas",
   },
 ];
@@ -50,8 +50,8 @@ export default function BrochureOverviewSection() {
       className="py-20 sm:py-28 bg-white relative overflow-hidden border-t border-slate-200/80"
     >
       {/* Subtle Ambient Background Accents */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-blue-100/35 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-rose-100/30 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-0 right-0 w-96 h-96 bg-[radial-gradient(circle,rgba(219,234,254,0.45),transparent_70%)] rounded-full pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-96 h-96 bg-[radial-gradient(circle,rgba(255,228,230,0.35),transparent_70%)] rounded-full pointer-events-none" />
 
       <div className="container max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
         <div className="rounded-3xl bg-gradient-to-br from-slate-50 via-white to-blue-50/40 border border-slate-200/90 shadow-xl p-6 sm:p-10 lg:p-12">

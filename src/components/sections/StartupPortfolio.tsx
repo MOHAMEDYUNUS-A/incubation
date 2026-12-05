@@ -121,8 +121,8 @@ export default function StartupPortfolio() {
       className="py-12 sm:py-16 lg:py-20 bg-slate-50 relative overflow-hidden"
     >
       {/* Subtle Ambient Background Accents */}
-      <div className="absolute -top-24 right-0 w-[460px] h-[460px] bg-gradient-to-br from-blue-200/40 via-sky-100/25 to-transparent rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 -left-24 w-[460px] h-[460px] bg-gradient-to-tr from-rose-200/35 via-amber-100/20 to-transparent rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -top-24 right-0 w-[460px] h-[460px] bg-[radial-gradient(circle,rgba(191,219,254,0.4),transparent_70%)] rounded-full pointer-events-none" />
+      <div className="absolute bottom-0 -left-24 w-[460px] h-[460px] bg-[radial-gradient(circle,rgba(254,205,211,0.35),transparent_70%)] rounded-full pointer-events-none" />
 
       <div className="container max-w-7xl mx-auto px-4 sm:px-6 relative z-10 space-y-10">
         {/* Clean Editorial Header */}

@@ -11,8 +11,8 @@ export default function ApplicationCTA() {
       <div className="container max-w-5xl mx-auto px-4 sm:px-6 relative z-10 text-center">
         <div className="p-8 sm:p-14 rounded-3xl bg-white border border-slate-200/80 shadow-xl shadow-slate-200/50 relative overflow-hidden text-center">
           {/* Subtle Accent Glows */}
-          <div className="absolute -top-24 -right-24 w-80 h-80 bg-[#772b38]/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute -top-24 -right-24 w-80 h-80 bg-[radial-gradient(circle,rgba(119,43,56,0.12),transparent_70%)] pointer-events-none" />
+          <div className="absolute -bottom-24 -left-24 w-80 h-80 bg-[radial-gradient(circle,rgba(37,99,235,0.12),transparent_70%)] pointer-events-none" />
 
           <div className="relative z-10 max-w-3xl mx-auto">
             <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 mb-5 font-display tracking-tight leading-tight">

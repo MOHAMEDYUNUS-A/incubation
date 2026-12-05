@@ -417,7 +417,7 @@ export const MENTORS_LIST: MentorProfileItem[] = [
     expertise: ["Institutional Strategy", "Higher Education Entrepreneurship", "Venture Governance", "R&D Commercialization"],
     bio: "Visionary Chairman steering institutional innovation, technological research infrastructure, and strategic venture governance across MASTeR Group of Institutions and Tamil Nadu.",
     linkedIn: "https://in.linkedin.com/in/master-incubation-foundation-02301b446",
-    image: "/images/mentors/maluk-mohamed.png",
+    image: "/images/mentors/maluk-mohamed.jpg",
   },
   {
     id: "m_fathima",
@@ -429,7 +429,7 @@ export const MENTORS_LIST: MentorProfileItem[] = [
     expertise: ["Venture Scaling", "Seed Funding Syndication", "Corporate MoUs", "Industry Partnerships"],
     bio: "Drives strategic leadership, institutional venture scaling, seed funding syndication (TANSEED & MSME), accelerator programs, and enterprise investor partnerships.",
     linkedIn: "https://in.linkedin.com/in/master-incubation-foundation-02301b446",
-    image: "/images/mentors/fathima-bathool-maluk.png",
+    image: "/images/mentors/fathima-bathool-maluk.jpg",
   },
   {
     id: "m_susan",
@@ -441,7 +441,7 @@ export const MENTORS_LIST: MentorProfileItem[] = [
     expertise: ["Institutional Strategy", "Research Commercialization", "Engineering Accreditation", "Academic Mentorship"],
     bio: "Principal of MAMCET and Director of MASTeR Incubation Foundation, championing interdisciplinary engineering research, faculty-student innovation, and laboratory provisioning.",
     linkedIn: "https://in.linkedin.com/in/master-incubation-foundation-02301b446",
-    image: "/images/mentors/susan-christina.png",
+    image: "/images/mentors/susan-christina.jpg",
   },
   {
     id: "m_muruganantham",
@@ -453,7 +453,7 @@ export const MENTORS_LIST: MentorProfileItem[] = [
     expertise: ["Statutory Governance", "Academic Integration", "MSME & Policy Frameworks", "Innovation Compliance"],
     bio: "Registrar of MASTeR Group of Institutions overseeing statutory governance, regulatory approvals, academic innovation credit integration, and research coordination.",
     linkedIn: "https://in.linkedin.com/in/master-incubation-foundation-02301b446",
-    image: "/images/mentors/muruganantham.png",
+    image: "/images/mentors/muruganantham.jpg",
   },
   {
     id: "m_rajasekaran",
@@ -465,7 +465,7 @@ export const MENTORS_LIST: MentorProfileItem[] = [
     expertise: ["Venture Acceleration", "Seed Grants (TANSEED/MSME)", "Product Engineering", "Industry Alliances"],
     bio: "Dean of MASTeR Group of Institutions mentoring founders on deep-tech prototype realization, TANSEED & MSME grant strategy, and commercial industry deployments.",
     linkedIn: "https://in.linkedin.com/in/master-incubation-foundation-02301b446",
-    image: "/images/mentors/rajasekaran.png",
+    image: "/images/mentors/rajasekaran.jpg",
   },
   {
     id: "m_santhosh",

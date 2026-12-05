@@ -95,16 +95,44 @@ const RUNNING_IMPACT_METRICS: ImpactItem[] = [
 ];
 
 export default function EcosystemImpact() {
+  const sectionRef = React.useRef<HTMLElement>(null);
+  const videoRef = React.useRef<HTMLVideoElement>(null);
+
+  React.useEffect(() => {
+    const el = sectionRef.current;
+    const vid = videoRef.current;
+    if (!el || !vid || typeof IntersectionObserver === "undefined") return;
+
+    const conn = (navigator as unknown as { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    if (conn?.saveData || conn?.effectiveType === "2g" || conn?.effectiveType === "slow-2g") {
+      return;
+    }
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          vid.play().catch(() => {});
+        } else {
+          vid.pause();
+        }
+      },
+      { threshold: 0.1 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
-    <section className="relative overflow-hidden bg-slate-950 py-20 sm:py-28 border-y border-slate-800/40">
-      {/* Background Video with Clear Cinematic Visibility */}
+    <section ref={sectionRef} className="relative overflow-hidden bg-slate-950 py-20 sm:py-28 border-y border-slate-800/40">
+      {/* Background Video with Viewport-Aware Playback (zero offscreen decoding or initial network block) */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         <video
-          autoPlay
+          ref={videoRef}
           loop
           muted
           playsInline
-          className="w-full h-full object-cover opacity-95 filter brightness-105 contrast-105"
+          preload="none"
+          className="w-full h-full object-cover opacity-90"
         >
           <source src="/videos/impact-bg-video.mp4" type="video/mp4" />
         </video>
@@ -135,7 +163,7 @@ export default function EcosystemImpact() {
             return (
               <Wrapper key={m.label} delay={(idx % 4) * 0.08}>
                 <XYZCard depth={8}>
-                  <div className="p-7 sm:p-8 rounded-3xl bg-white/95 backdrop-blur-xl border border-slate-200/90 shadow-md hover:shadow-2xl hover:border-[#772b38] hover:bg-white hover:-translate-y-1.5 transition-all duration-300 relative group flex flex-col justify-between h-full">
+                  <div className="p-7 sm:p-8 rounded-3xl bg-white/95 border border-slate-200/90 shadow-md hover:shadow-2xl hover:border-[#772b38] hover:bg-white hover:-translate-y-1.5 transition-all duration-300 relative group flex flex-col justify-between h-full">
                     {/* Top Corner Secondary Accent Notch */}
                     <div className="absolute top-0 right-0 w-8 h-8 overflow-hidden rounded-tr-3xl pointer-events-none">
                       <div className="absolute transform rotate-45 bg-[#772b38] w-12 h-2.5 -top-1 -right-4" />
