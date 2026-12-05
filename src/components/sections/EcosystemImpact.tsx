@@ -69,7 +69,7 @@ const RUNNING_IMPACT_METRICS: ImpactItem[] = [
     color: "text-amber-600 bg-amber-50 border-amber-200",
   },
   {
-    count: 15,
+    count: 3,
     suffix: "+",
     label: "StartupTN Initiatives",
     sub: "Active linkages with StartupTN hubs, TANSEED & EDII-TN grants",
@@ -85,7 +85,7 @@ const RUNNING_IMPACT_METRICS: ImpactItem[] = [
     color: "text-rose-600 bg-rose-50 border-rose-200",
   },
   {
-    count: 10,
+    count: 5,
     suffix: "+",
     label: "Commercial Products Launched",
     sub: "Market-ready hardware & software solutions deployed commercially",

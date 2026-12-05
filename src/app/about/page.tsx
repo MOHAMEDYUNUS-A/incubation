@@ -257,9 +257,9 @@ export default function AboutPage() {
               <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-white/10">
                 <div className="flex items-center gap-4 sm:gap-6">
                   {/* MIF Official Crest */}
-                  <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white p-2.5 shadow-xl flex items-center justify-center shrink-0">
+                  <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white p-2 shadow-xl flex items-center justify-center shrink-0">
                     <img
-                      src="/logos/official-mif-logo-full.png"
+                      src="/logos/official-mif-logo.png"
                       alt="MASTeR Incubation Foundation (MIF) Logo"
                       className="w-full h-full object-contain"
                     />
@@ -298,23 +298,23 @@ export default function AboutPage() {
                     <span className="text-[#ff8097]">Creating Opportunities!</span>
                   </h2>
 
-                  <div className="space-y-4 text-slate-200 text-sm sm:text-base leading-relaxed font-normal">
-                    <p className="text-white text-base sm:text-lg font-medium leading-relaxed">
+                  <div className="space-y-4 text-slate-100 text-sm sm:text-base leading-relaxed font-normal">
+                    <p className="!text-white text-base sm:text-lg font-medium leading-relaxed">
                       <strong>MASTeR Incubation Foundation (MIF)</strong>, M.A.M. College of Engineering and Technology, is delighted to announce the signing of a <strong>Co-Incubation Agreement</strong> with <strong>Crescent Innovation Incubation Council (CIIC)</strong>.
                     </p>
 
-                    <p>
+                    <p className="!text-slate-100 leading-relaxed">
                       This collaboration marks an important step towards strengthening our innovation and entrepreneurship ecosystem through knowledge exchange, access to new opportunities, and stronger industry connections.
                     </p>
 
-                    <p>
+                    <p className="!text-slate-100 leading-relaxed">
                       Together, we look forward to exploring new possibilities, nurturing innovative ideas, empowering aspiring entrepreneurs, and building a thriving startup ecosystem.
                     </p>
                   </div>
 
                   {/* Slogan Banner */}
                   <div className="p-4 sm:p-5 rounded-2xl bg-white/10 border border-[#ff8097]/40 backdrop-blur-md">
-                    <p className="text-base sm:text-lg font-black text-white tracking-wide flex items-center gap-2 font-display">
+                    <p className="text-base sm:text-lg font-black !text-white tracking-wide flex items-center gap-2 font-display">
                       <span>New Partnerships. New Possibilities. Let&apos;s Grow Together! 🚀</span>
                     </p>
                   </div>
@@ -390,32 +390,32 @@ export default function AboutPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-white/10">
                 <div className="p-4 rounded-2xl bg-white/5 border border-white/10">
                   <div className="text-[#ff8097] text-xs font-bold uppercase tracking-wider mb-1">Pillar 1</div>
-                  <h4 className="text-sm font-bold text-white mb-1">Knowledge Exchange</h4>
-                  <p className="text-xs text-slate-300">
+                  <h4 className="text-sm font-bold !text-white mb-1">Knowledge Exchange</h4>
+                  <p className="text-xs !text-slate-200">
                     Cross-institutional technical masterclasses, joint hackathons, and shared domain research.
                   </p>
                 </div>
 
                 <div className="p-4 rounded-2xl bg-white/5 border border-white/10">
                   <div className="text-cyan-400 text-xs font-bold uppercase tracking-wider mb-1">Pillar 2</div>
-                  <h4 className="text-sm font-bold text-white mb-1">New Opportunities</h4>
-                  <p className="text-xs text-slate-300">
+                  <h4 className="text-sm font-bold !text-white mb-1">New Opportunities</h4>
+                  <p className="text-xs !text-slate-200">
                     Reciprocal incubation desk access, shared makerspaces, and expanded founder bandwidth.
                   </p>
                 </div>
 
                 <div className="p-4 rounded-2xl bg-white/5 border border-white/10">
                   <div className="text-emerald-400 text-xs font-bold uppercase tracking-wider mb-1">Pillar 3</div>
-                  <h4 className="text-sm font-bold text-white mb-1">Industry Connections</h4>
-                  <p className="text-xs text-slate-300">
+                  <h4 className="text-sm font-bold !text-white mb-1">Industry Connections</h4>
+                  <p className="text-xs !text-slate-200">
                     Direct access to corporate enterprise partners, investor roundtables, and funding syndicates.
                   </p>
                 </div>
 
                 <div className="p-4 rounded-2xl bg-white/5 border border-white/10">
                   <div className="text-amber-400 text-xs font-bold uppercase tracking-wider mb-1">Pillar 4</div>
-                  <h4 className="text-sm font-bold text-white mb-1">Startup Ecosystem</h4>
-                  <p className="text-xs text-slate-300">
+                  <h4 className="text-sm font-bold !text-white mb-1">Startup Ecosystem</h4>
+                  <p className="text-xs !text-slate-200">
                     Joint acceleration pipelines nurturing deep-tech and student ventures toward commercialization.
                   </p>
                 </div>

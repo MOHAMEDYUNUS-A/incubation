@@ -22,12 +22,6 @@ import {
 
 const ACCREDITED_LOGOS = [
   {
-    name: "M.A.M. College of Engineering & Technology (MAMCET)",
-    src: "/logos/mamcet-logo.png",
-    height: "h-9 sm:h-12 md:h-14",
-    isFeaturedPartner: false,
-  },
-  {
     name: "Crescent Innovation Incubation Council (CIIC)",
     src: "/logos/crescent-innovation-council-logo.png",
     height: "h-12 sm:h-16 md:h-[76px]",
@@ -48,6 +42,12 @@ const ACCREDITED_LOGOS = [
   {
     name: "National Board of Accreditation (NBA)",
     src: "/logos/nba-logo.png",
+    height: "h-9 sm:h-12 md:h-14",
+    isFeaturedPartner: false,
+  },
+  {
+    name: "M.A.M. College of Engineering & Technology (MAMCET)",
+    src: "/logos/mamcet-logo.png",
     height: "h-9 sm:h-12 md:h-14",
     isFeaturedPartner: false,
   },

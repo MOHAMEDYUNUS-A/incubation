@@ -141,29 +141,6 @@ export default function Hero({ onOpenAI }: { onOpenAI?: () => void }) {
       {/* Main Foreground Content: Synchronously Transitions with the Active Slide */}
       <div className="relative z-10 container max-w-7xl mx-auto px-4 sm:px-6 my-auto">
         <div className="max-w-xl lg:max-w-2xl xl:max-w-3xl text-white">
-          {/* Milestone Partnership Live Announcement Ribbon */}
-          <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.04 }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#772b38]/90 via-[#0f2c59]/90 to-[#772b38]/90 border border-[#ff8097]/40 backdrop-blur-md shadow-lg shadow-black/40 mb-3 max-w-full"
-          >
-            <span className="flex h-2 w-2 relative shrink-0">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ff8097] opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#ff8097]" />
-            </span>
-            <span className="text-[11px] sm:text-xs font-bold text-white tracking-wide truncate">
-              🤝 Milestone: Co-Incubation Agreement Signed with CIIC
-            </span>
-            <Link
-              href="/about#ciic-partnership"
-              className="text-[11px] sm:text-xs font-black text-[#ff8097] hover:text-white underline underline-offset-2 shrink-0 ml-1 inline-flex items-center gap-1"
-            >
-              <span>Explore</span>
-              <ArrowRight className="w-3 h-3" />
-            </Link>
-          </motion.div>
-
           {/* Visionary Headline: Clean 4-Line Stack with Uniform Spacing and Font-Only Text Shadow */}
           <motion.h1
             initial={{ opacity: 0, y: 14 }}
