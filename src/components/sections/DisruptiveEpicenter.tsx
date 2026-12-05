@@ -125,8 +125,8 @@ export default function DisruptiveEpicenter() {
               </Link>
 
               <a
-                href="/logos/master-incubation-logo.png"
-                download="MASTeR-Incubation-Foundation-Ecosystem.png"
+                href="/brochure/MASTeR-Incubation-Foundation-Brochure.pdf"
+                download="MASTeR-Incubation-Foundation-Brochure.pdf"
               >
                 <Button
                   size="lg"
@@ -134,7 +134,7 @@ export default function DisruptiveEpicenter() {
                   className="border-slate-300 hover:bg-slate-50 text-slate-800 font-bold text-sm px-7 h-12 rounded-xl shadow-2xs gap-2"
                 >
                   <Download className="w-4 h-4 text-slate-600" />
-                  <span>Download Overview</span>
+                  <span>Download Brochure</span>
                 </Button>
               </a>
             </div>

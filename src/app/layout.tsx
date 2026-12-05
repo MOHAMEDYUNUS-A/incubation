@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     template: "%s | MASTeR Incubation Foundation (MIF)",
   },
   description:
-    "Official Section 8 Technology Business Incubator and StartupTN Recognised Pre-Incubation Centre at M.A.M. College of Engineering and Technology (MAMCET), Siruganur, Tiruchirappalli. Empowering student & faculty ventures, IoT prototyping, TANSEED grants, and verifiable Startup Passports.",
+    "Official Section 8 Pre-Incubation Centre recognised by StartupTN and Ministry of MSME Approved Host Institution (HI) at M.A.M. College of Engineering and Technology (MAMCET), Siruganur, Tiruchirappalli. Empowering student & faculty ventures, IoT prototyping, TANSEED grants, and verifiable Startup Passports.",
   applicationName: "MASTeR Incubation Foundation",
   authors: [
     { name: "MASTeR Incubation Foundation", url: baseUrl },
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     "Pre-Incubation Centre Tiruchirappalli",
     "Siruganur Innovation Hub",
     "Tamil Nadu Startup Incubator",
-    "Technology Business Incubator Trichy",
+    "Pre-Incubation Centre Trichy",
     "MAMCET Siruganur",
     // Grants & Funding
     "TANSEED Seed Grant",

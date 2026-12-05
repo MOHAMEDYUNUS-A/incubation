@@ -12,6 +12,7 @@ import FocusAreas from "@/components/sections/FocusAreas";
 import CampusPhotoGallery from "@/components/sections/CampusPhotoGallery";
 import JoinUsEcosystem from "@/components/sections/JoinUsEcosystem";
 import EventsNews from "@/components/sections/EventsNews";
+import BrochureOverviewSection from "@/components/sections/BrochureOverviewSection";
 import ApplicationCTA from "@/components/sections/ApplicationCTA";
 
 export default function HomePage() {
@@ -89,7 +90,10 @@ export default function HomePage() {
         {/* 09. Upcoming Workshops, Bootcamps & News Events */}
         <EventsNews />
 
-        {/* 10. Final Application & Call to Action */}
+        {/* 10. Official Pre-Incubation Centre Overview & Downloadable PDF Brochure */}
+        <BrochureOverviewSection />
+
+        {/* 11. Final Application & Call to Action */}
         <ApplicationCTA />
       </motion.div>
     </>

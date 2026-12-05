@@ -150,7 +150,7 @@ export default function Navbar() {
 
             <div className="flex items-center gap-3">
               <span className="text-[10px] font-semibold text-cyan-300 hidden md:inline tracking-wide">
-                Recognised Technology Business Incubator · MAMCET Campus
+                StartupTN Recognised Pre-Incubation Centre · MAMCET Campus
               </span>
               <span className="h-3 w-px bg-slate-800 hidden md:inline" />
               <Link
@@ -192,7 +192,7 @@ export default function Navbar() {
                   Incubation Foundation
                 </span>
                 <span className="text-[9.5px] text-slate-500 font-medium tracking-normal hidden xl:inline mt-0.5 whitespace-nowrap">
-                  Technology Business Incubator · MAMCET Campus
+                  Pre-Incubation Centre · MAMCET Campus
                 </span>
               </div>
             </Link>

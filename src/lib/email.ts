@@ -120,7 +120,7 @@ export function getApplicationReceiptEmail(data: {
         MASTeR Incubation Foundation
       </h1>
       <p style="color: #94a3b8; font-size: 12px; margin: 4px 0 0 0;">
-        Technology Business Incubator · Section 8 Non-Profit
+        Pre-Incubation Centre · Section 8 Non-Profit
       </p>
     </div>
 

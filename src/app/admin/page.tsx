@@ -2130,7 +2130,7 @@ export default function AdminPage() {
                   {/* Narrative Subtitle */}
                   <p className="text-xs sm:text-sm text-slate-300 max-w-2xl mx-auto leading-relaxed line-clamp-2 sm:line-clamp-none">
                     {heroForm.narrative ||
-                      "MAMCET's ecosystem bridge empowering Tamil Nadu innovators from prototype validation to funding readiness."}
+                      "MAMCET's Pre-Incubation Centre empowering Tamil Nadu innovators from prototype validation to funding readiness."}
                   </p>
 
                   {/* Sample Mock CTA Buttons */}

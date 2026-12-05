@@ -31,11 +31,11 @@ import { FadeUp, RevealLeft, RevealRight, XYZCard } from "@/components/animation
 export const metadata = {
   title: "About Us | MASTeR Incubation Foundation (MIF)",
   description:
-    "Learn about the Section 8 not-for-profit company, StartupTN Pre-Incubation Centre accreditation, infrastructure facilities, and governance at MAMCET Siruganur, Trichy.",
+    "Learn about the Section 8 not-for-profit company, StartupTN Recognised Pre-Incubation Centre accreditation, Ministry of MSME Host Institution status, infrastructure facilities, and governance at MAMCET Siruganur, Trichy.",
   openGraph: {
     title: "About Us | MASTeR Incubation Foundation (MIF)",
     description:
-      "Premier Technology Business Incubator & StartupTN Pre-Incubation Centre at MAMCET Campus, Siruganur, Trichy.",
+      "Official StartupTN Recognised Pre-Incubation Centre & Ministry of MSME Approved Host Institution at MAMCET Campus, Siruganur, Trichy.",
     url: "https://master-incubation.vercel.app/about",
     siteName: "MASTeR Incubation Foundation",
     images: [
@@ -59,7 +59,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "About Us | MASTeR Incubation Foundation (MIF)",
     description:
-      "Premier Technology Business Incubator & StartupTN Pre-Incubation Centre at MAMCET Campus, Siruganur, Trichy.",
+      "Official StartupTN Recognised Pre-Incubation Centre & Ministry of MSME Approved Host Institution at MAMCET Campus, Siruganur, Trichy.",
     images: ["/images/incubation/incubation-centre.jpeg"],
   },
 };
@@ -77,8 +77,9 @@ export default function AboutPage() {
               About MAST<span className="text-[#772b38]">e</span>R Incubation Foundation
             </h1>
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed font-normal">
-              MASTeR Incubation Foundation (MIF) is the premier technology business incubator and official{" "}
-              <strong className="text-slate-900 font-semibold">StartupTN Recognized Pre-Incubation Centre</strong> established
+              MASTeR Incubation Foundation (MIF) is an official{" "}
+              <strong className="text-slate-900 font-semibold">StartupTN Recognized Pre-Incubation Centre</strong> and{" "}
+              <strong className="text-slate-900 font-semibold">Ministry of MSME Approved Host Institution (HI)</strong> established
               at <strong className="text-slate-900 font-semibold">M.A.M. College of Engineering and Technology (MAMCET)</strong>,
               Siruganur, Tiruchirappalli.
             </p>
@@ -256,7 +257,7 @@ export default function AboutPage() {
               <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-white/10">
                 <div className="flex items-center gap-4 sm:gap-6">
                   {/* MIF Official Crest */}
-                  <div className="w-18 h-18 sm:w-22 sm:h-22 rounded-2xl bg-white p-2.5 shadow-xl flex items-center justify-center shrink-0">
+                  <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-white p-2.5 shadow-xl flex items-center justify-center shrink-0">
                     <img
                       src="/logos/official-mif-logo-full.png"
                       alt="MASTeR Incubation Foundation (MIF) Logo"
@@ -270,9 +271,9 @@ export default function AboutPage() {
                   </div>
 
                   {/* CIIC Official Crest */}
-                  <div className="w-18 h-18 sm:w-22 sm:h-22 rounded-2xl bg-white p-2.5 shadow-xl flex items-center justify-center shrink-0">
+                  <div className="w-28 h-20 sm:w-36 sm:h-24 rounded-2xl bg-white p-2.5 shadow-xl flex items-center justify-center shrink-0">
                     <img
-                      src="/logos/ciic-logo.jpeg"
+                      src="/logos/ciic-logo-cropped.png"
                       alt="Crescent Innovation Incubation Council (CIIC) Logo"
                       className="w-full h-full object-contain"
                     />

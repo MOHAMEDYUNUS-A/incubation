@@ -55,13 +55,13 @@ export default function Footer() {
                   Incubation Foundation (MIF)
                 </span>
                 <span className="text-[11px] text-slate-400 font-medium tracking-normal mt-0.5">
-                  Technology Business Incubator · MAMCET Campus
+                  Pre-Incubation Centre · MAMCET Campus
                 </span>
               </div>
             </Link>
 
             <p className="text-xs text-slate-300 leading-relaxed pr-2">
-              An institutional technology business incubator incorporated as a <strong className="text-white">Section 8 Not-For-Profit Company</strong> at <strong className="text-white">M.A.M. College of Engineering & Technology (MAMCET)</strong>, Siruganur, Tiruchirappalli. Driving regional student innovation, deep-tech prototyping, and MSME venture incubation.
+              An official <strong className="text-white">Pre-Incubation Centre</strong> incorporated as a <strong className="text-white">Section 8 Not-For-Profit Company</strong> at <strong className="text-white">M.A.M. College of Engineering &amp; Technology (MAMCET)</strong>, Siruganur, Tiruchirappalli. Driving regional student innovation, deep-tech prototyping, and MSME venture support.
             </p>
 
             {/* Direct Social Links & QR Codes */}

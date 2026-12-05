@@ -32,7 +32,7 @@ export default function JsonLd() {
     },
     image: `${baseUrl}/images/mamcet-campus.png`,
     description:
-      "MASTeR Incubation Foundation (MIF) is a Section 8 non-profit technology business incubator and StartupTN Recognized Pre-Incubation Centre hosted at M.A.M. College of Engineering and Technology (MAMCET), Siruganur, Tiruchirappalli. It fosters deep-tech hardware, IoT, AI, clean energy, and agritech ventures with prototyping infrastructure, TANSEED grants, and digital Startup Passports.",
+      "MASTeR Incubation Foundation (MIF) is a Section 8 non-profit organisation, StartupTN Recognized Pre-Incubation Centre, and Ministry of MSME Approved Host Institution (HI) hosted at M.A.M. College of Engineering and Technology (MAMCET), Siruganur, Tiruchirappalli. It fosters deep-tech hardware, IoT, AI, clean energy, and agritech ventures with prototyping infrastructure, TANSEED grants, and digital Startup Passports.",
     foundingDate: "2024",
     parentOrganization: {
       "@type": "CollegeOrUniversity",
@@ -104,7 +104,7 @@ export default function JsonLd() {
     "@context": "https://schema.org",
     "@type": "GovernmentService",
     "@id": `${baseUrl}/#service`,
-    name: "Technology Business Pre-Incubation & Seed Acceleration",
+    name: "Pre-Incubation Centre & Seed Acceleration Services",
     serviceType: "Startup Incubation, Prototyping Lab Access, and Seed Grant Facilitation",
     provider: {
       "@id": `${baseUrl}/#organization`,
@@ -179,7 +179,7 @@ export default function JsonLd() {
         name: "What is MASTeR Incubation Foundation (MIF)?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "MASTeR Incubation Foundation (MIF) is a Section 8 non-profit technology business incubator and official StartupTN Recognized Pre-Incubation Centre located at M.A.M. College of Engineering and Technology (MAMCET) in Siruganur, Tiruchirappalli, Tamil Nadu. It provides state-of-the-art makerspaces, IoT and hardware prototyping labs, mentor networks, seed funding access, and verifiable Startup Passports to technology startups.",
+          text: "MASTeR Incubation Foundation (MIF) is a Section 8 non-profit organisation, official StartupTN Recognized Pre-Incubation Centre, and Ministry of MSME Approved Host Institution (HI) located at M.A.M. College of Engineering and Technology (MAMCET) in Siruganur, Tiruchirappalli, Tamil Nadu. It provides state-of-the-art makerspaces, IoT and hardware prototyping labs, mentor networks, seed funding access, and verifiable Startup Passports to technology startups.",
         },
       },
       {

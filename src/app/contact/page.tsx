@@ -213,7 +213,7 @@ export default function ContactPage() {
             Contact & Directions to Reach Us
           </h1>
           <p className="text-sm sm:text-base text-slate-600 mt-4 leading-relaxed font-normal">
-            Reach out to our incubation management team for cohort admissions, institutional partnerships, or plan your visit to our 4,000+ sq. ft. technology business incubator located right on the Chennai – Tiruchirappalli National Highway (NH 45).
+            Reach out to our management team for pre-incubation admissions, institutional partnerships, or plan your visit to our 4,000+ sq. ft. Pre-Incubation Centre located right on the Chennai – Tiruchirappalli National Highway (NH 45).
           </p>
         </FadeUp>
 
