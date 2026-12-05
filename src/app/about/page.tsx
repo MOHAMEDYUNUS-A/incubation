@@ -273,7 +273,7 @@ export default function AboutPage() {
                   {/* CIIC Official Crest */}
                   <div className="w-28 h-20 sm:w-36 sm:h-24 rounded-2xl bg-white p-2.5 shadow-xl flex items-center justify-center shrink-0">
                     <img
-                      src="/logos/ciic-logo-cropped.png"
+                      src="/logos/crescent-innovation-council-logo.png"
                       alt="Crescent Innovation Incubation Council (CIIC) Logo"
                       className="w-full h-full object-contain"
                     />

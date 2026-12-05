@@ -29,7 +29,7 @@ const ACCREDITED_LOGOS = [
   },
   {
     name: "Crescent Innovation Incubation Council (CIIC)",
-    src: "/logos/ciic-logo-cropped.png",
+    src: "/logos/crescent-innovation-council-logo.png",
     height: "h-12 sm:h-16 md:h-[76px]",
     isFeaturedPartner: true,
   },
