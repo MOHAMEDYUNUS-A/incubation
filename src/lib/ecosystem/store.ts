@@ -276,9 +276,14 @@ export function getMilestones(startupId: string): JourneyMilestone[] {
   return data.milestones.filter((m) => m.startupId === startupId);
 }
 
+const EXCLUDED_DEMO_MENTOR_IDS = new Set(["mentor_1", "mentor_2", "mentor_3"]);
+const EXCLUDED_DEMO_MENTOR_PATTERN = /annamalai|meera\s*krishnan|sundararajan/i;
+
 export function getMentors(): MentorProfile[] {
   const data = getEcosystemData();
-  return data.mentors;
+  return data.mentors.filter(
+    (m) => !EXCLUDED_DEMO_MENTOR_IDS.has(m.id) && !EXCLUDED_DEMO_MENTOR_PATTERN.test(m.name)
+  );
 }
 
 export function getMentoringSessions(startupId?: string): MentoringSession[] {

@@ -1,6 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion, AnimatePresence } from "framer-motion";
 import { FACILITIES_DATA, FacilityItem } from "@/lib/db/mockData";
 import {
@@ -52,11 +54,50 @@ export default function Facilities() {
     images: string[];
     index: number;
   } | null>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
 
   const visibleFacilities =
     activeFilter === "All"
       ? FACILITIES_DATA
       : FACILITIES_DATA.filter((item) => item.category === activeFilter);
+
+  // Bidirectional GSAP ScrollTrigger staggered entrance + scroll-up reverse choreography
+  useEffect(() => {
+    if (typeof window === "undefined" || !gridRef.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    gsap.registerPlugin(ScrollTrigger);
+
+    const ctx = gsap.context(() => {
+      const cards = gsap.utils.toArray<HTMLElement>("[data-facility-card]");
+      if (cards.length === 0) return;
+
+      gsap.fromTo(
+        cards,
+        { opacity: 0, y: 40, scale: 0.96 },
+        {
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          duration: 0.72,
+          stagger: 0.085,
+          ease: "power3.out",
+          force3D: true,
+          clearProps: "transform",
+          scrollTrigger: {
+            trigger: gridRef.current,
+            start: "top 86%",
+            end: "bottom 12%",
+            toggleActions: "play none none reverse",
+          },
+        }
+      );
+
+      ScrollTrigger.refresh();
+    }, gridRef);
+
+    return () => ctx.revert();
+  }, [activeFilter]);
 
   const getImagesFor = (fac: FacilityItem): string[] =>
     EXTRA_FACILITY_GALLERY[fac.id] || [fac.image];
@@ -72,9 +113,9 @@ export default function Facilities() {
 
   return (
     <section id="facilities" className="py-16 sm:py-24 bg-slate-50 relative overflow-hidden">
-      {/* Subtle Ambient Background Accents */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-blue-100/40 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-96 h-96 bg-rose-100/35 rounded-full blur-3xl pointer-events-none" />
+      {/* Ambient Executive Gradient Accents */}
+      <div className="absolute -top-20 right-0 w-[480px] h-[480px] bg-gradient-to-br from-blue-200/45 via-sky-100/30 to-transparent rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 -left-20 w-[480px] h-[480px] bg-gradient-to-tr from-rose-200/35 via-amber-100/20 to-transparent rounded-full blur-3xl pointer-events-none" />
 
       <div className="container max-w-7xl mx-auto px-4 sm:px-6 relative z-10 space-y-12">
         {/* Executive Header & Animated Filter Controls */}
@@ -120,9 +161,13 @@ export default function Facilities() {
         </div>
 
         {/* Animated Responsive Grid of Workspaces & Labs */}
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        <motion.div
+          ref={gridRef}
+          layout
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 lg:gap-8"
+        >
           <AnimatePresence mode="popLayout">
-            {visibleFacilities.map((fac, idx) => {
+            {visibleFacilities.map((fac) => {
               const images = getImagesFor(fac);
               const currentIdx = imageIndexes[fac.id] ?? 0;
               const currentSrc = images[currentIdx] || fac.image;
@@ -131,15 +176,15 @@ export default function Facilities() {
               return (
                 <motion.div
                   key={fac.id}
+                  data-facility-card
                   layout
-                  initial={{ opacity: 0, y: 24, scale: 0.97 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.35, delay: Math.min(idx * 0.05, 0.25), ease: [0.16, 1, 0.3, 1] }}
+                  exit={{ opacity: 0, scale: 0.94, transition: { duration: 0.2 } }}
                   className="h-full"
                 >
                   <XYZCard depth={8}>
-                    <div className="rounded-3xl border border-slate-200/90 bg-white overflow-hidden shadow-xs hover:shadow-2xl hover:border-[#0f2c59]/30 transition-all duration-300 group flex flex-col justify-between h-full">
+                    <div className="relative rounded-3xl border border-slate-200/90 bg-white overflow-hidden shadow-sm hover:shadow-2xl hover:border-[#0f2c59]/40 hover:-translate-y-1.5 transition-all duration-500 ease-out group flex flex-col justify-between h-full">
+                      {/* Animated Top Gradient Accent Line */}
+                      <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#0f2c59] via-[#772b38] to-[#0f2c59] opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20" />
                       <div>
                         {/* Interactive Photo Showcase */}
                         <div

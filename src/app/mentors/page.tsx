@@ -40,7 +40,17 @@ const REMOVED_MENTOR_NAME_KEYS = new Set([
   "sravimaran",
   "ravimaran",
   "masterincubationcorecommittee",
+  "drrannamalai",
+  "drsannamalai",
+  "annamalai",
+  "ermeerakrishnan",
+  "meerakrishnan",
+  "proftsundararajan",
+  "tsundararajan",
+  "sundararajan",
 ]);
+
+const REMOVED_MENTOR_PATTERN = /lilly\s*florence|ravimaran|core\s*committee|annamalai|meera\s*krishnan|sundararajan/i;
 
 const CORE_TEAM_NAME_KEYS = new Set([
   "mrmsanthoshkumar",
@@ -159,9 +169,13 @@ export default function MentorsPage() {
         mentor.id === "m_lilly" ||
         mentor.id === "m_ravimaran" ||
         mentor.id === "m_team" ||
+        mentor.id === "mentor_1" ||
+        mentor.id === "mentor_2" ||
+        mentor.id === "mentor_3" ||
         mentor.image.includes("team-of-incubation") ||
         CORE_TEAM_NAME_KEYS.has(normalizedKey) ||
-        REMOVED_MENTOR_NAME_KEYS.has(normalizedKey)
+        REMOVED_MENTOR_NAME_KEYS.has(normalizedKey) ||
+        REMOVED_MENTOR_PATTERN.test(mentor.name)
       ) {
         return false;
       }
@@ -645,7 +659,7 @@ export default function MentorsPage() {
       </section>
 
       {/* =========================================================================
-          OUR CORE TEAM (TWO SEPARATE GRADIENT CARDS FOR SANTHOSH & HEMALATHA)
+          OUR CORE TEAM (TWO SEPARATE FULL-WIDTH ALTERNATING GRADIENT CARDS)
          ========================================================================= */}
       <section className="relative py-16 sm:py-22 bg-gradient-to-b from-[#040e24] via-[#091e47] to-[#0d2a5c] border-t border-white/10 overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
@@ -663,110 +677,127 @@ export default function MentorsPage() {
             </p>
           </div>
 
-          <div
-            data-mentor-row
-            className="grid grid-cols-1 md:grid-cols-2 gap-7 lg:gap-10"
-          >
+          <div className="space-y-8 sm:space-y-10">
             {coreTeamMembers.map((member, idx) => {
-              const isLeftCard = idx % 2 === 0;
-              const panelSide = isLeftCard ? "left" : "right";
+              // Row 0 (Santhosh) -> Portrait Left (L->R), Content Right (R->L), Royal Sapphire Blue Gradient
+              // Row 1 (Hemalatha) -> Content Left (L->R), Portrait Right (R->L), Imperial Crimson-Indigo Gradient
+              const isPhotoLeft = idx % 2 === 0;
+              const portraitPanelSide = isPhotoLeft ? "left" : "right";
+              const contentPanelSide = isPhotoLeft ? "right" : "left";
 
-              const cardGradient = isLeftCard
-                ? "bg-gradient-to-b from-[#07193b] via-[#0d2d66] to-[#153f8a] border border-sky-400/25 shadow-[0_24px_60px_-15px_rgba(2,10,30,0.85)] hover:border-sky-300/50"
-                : "bg-gradient-to-b from-[#2f1230] via-[#1c1b4c] to-[#0e2657] border border-rose-300/25 shadow-[0_24px_60px_-15px_rgba(2,10,30,0.85)] hover:border-rose-300/50";
+              const cardThemeClass = isPhotoLeft
+                ? "bg-gradient-to-r from-[#07193b] via-[#0e2d66] to-[#1a4794] border border-sky-400/25 shadow-[0_24px_60px_-15px_rgba(2,10,30,0.8)] hover:border-sky-300/50"
+                : "bg-gradient-to-r from-[#4b162f] via-[#2b1a4d] to-[#0f2454] border border-rose-300/25 shadow-[0_24px_60px_-15px_rgba(2,10,30,0.8)] hover:border-rose-300/50";
 
-              const imageBlendOverlay = isLeftCard
-                ? "bg-gradient-to-t from-[#0b2658] via-[#0b2658]/30 to-transparent"
-                : "bg-gradient-to-t from-[#24163e] via-[#24163e]/30 to-transparent";
+              const imageEdgeBlendClass = isPhotoLeft
+                ? "bg-gradient-to-r from-transparent via-[#0b2554]/20 to-[#0d2a60]"
+                : "bg-gradient-to-l from-transparent via-[#1c214f]/20 to-[#1e1f50]";
+
+              const imageBottomBlendClass = isPhotoLeft
+                ? "bg-gradient-to-t from-[#07193b]/80 via-[#07193b]/15 to-transparent"
+                : "bg-gradient-to-t from-[#0f2454]/80 via-[#0f2454]/15 to-transparent";
 
               return (
                 <div
                   key={member.id}
-                  data-mentor-panel={panelSide}
-                  className={`rounded-3xl ${cardGradient} overflow-hidden flex flex-col justify-between transition-all duration-300 group`}
+                  data-mentor-row
+                  className={`rounded-3xl ${cardThemeClass} overflow-hidden transition-all duration-300 grid grid-cols-1 md:grid-cols-12 items-stretch group`}
                 >
-                  <div>
-                    {/* Portrait with Smooth Gradient Blend into Card Content */}
-                    <div className="relative aspect-[4/3.3] sm:aspect-[4/3] md:aspect-auto md:h-[340px] w-full overflow-hidden">
-                      <img
-                        src={member.image}
-                        alt={member.name}
-                        className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700 ease-out"
-                        onError={(e) => {
-                          (e.target as HTMLImageElement).src = "/logos/official-mif-logo.png";
-                        }}
-                      />
-                      <div className={`absolute inset-0 pointer-events-none ${imageBlendOverlay}`} />
-                    </div>
+                  {/* Portrait Half (Seamless Gradient Merge) */}
+                  <div
+                    data-mentor-panel={portraitPanelSide}
+                    className={`md:col-span-4 relative aspect-[4/4.2] md:aspect-auto md:min-h-[340px] overflow-hidden ${
+                      isPhotoLeft ? "md:order-1" : "md:order-2"
+                    }`}
+                  >
+                    <img
+                      src={member.image}
+                      alt={member.name}
+                      className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700 ease-out"
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).src = "/logos/official-mif-logo.png";
+                      }}
+                    />
+                    <div
+                      className={`hidden md:block absolute inset-y-0 ${
+                        isPhotoLeft ? "right-0" : "left-0"
+                      } w-28 pointer-events-none ${imageEdgeBlendClass}`}
+                    />
+                    <div className={`absolute inset-0 pointer-events-none ${imageBottomBlendClass}`} />
+                  </div>
 
-                    {/* Content Body */}
-                    <div className="px-6 sm:px-8 pb-6 sm:pb-8 -mt-4 relative z-10 space-y-3">
-                      <div className="space-y-1">
-                        <div
-                          className={`text-[11px] font-bold uppercase tracking-[0.14em] ${
-                            isLeftCard ? "text-sky-300" : "text-rose-200"
-                          }`}
-                        >
-                          {member.affiliation}
-                        </div>
-
-                        <h3 className="text-2xl sm:text-3xl font-black !text-white font-display tracking-tight leading-snug">
-                          {member.name}
-                        </h3>
-
-                        <div
-                          className={`text-sm sm:text-base font-bold ${
-                            isLeftCard ? "text-sky-100" : "text-rose-100"
-                          }`}
-                        >
-                          {member.role}
-                        </div>
-                      </div>
-
-                      <p
-                        className={`text-sm leading-relaxed font-normal ${
-                          isLeftCard ? "text-slate-200/95" : "text-rose-50/90"
+                  {/* Content Half (Seamless Luminous Gradient Text Area) */}
+                  <div
+                    data-mentor-panel={contentPanelSide}
+                    className={`md:col-span-8 p-6 sm:p-9 lg:p-11 flex flex-col justify-center space-y-4 ${
+                      isPhotoLeft ? "md:order-2" : "md:order-1"
+                    }`}
+                  >
+                    <div className="space-y-1.5">
+                      <div
+                        className={`text-[11px] font-bold uppercase tracking-[0.16em] ${
+                          isPhotoLeft ? "text-sky-300" : "text-rose-200"
                         }`}
                       >
-                        {member.bio}
-                      </p>
-
-                      {/* Direct Contact Channels */}
-                      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs sm:text-sm font-medium text-blue-100">
-                        <a
-                          href={`tel:${member.phone.replace(/\s+/g, "")}`}
-                          className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
-                        >
-                          <Phone className={`w-3.5 h-3.5 ${isLeftCard ? "text-sky-300" : "text-rose-300"}`} />
-                          <span>{member.phone}</span>
-                        </a>
-                        <a
-                          href={`mailto:${member.email}`}
-                          className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
-                        >
-                          <Mail className={`w-3.5 h-3.5 ${isLeftCard ? "text-sky-300" : "text-rose-300"}`} />
-                          <span>{member.email}</span>
-                        </a>
+                        {member.affiliation}
                       </div>
 
-                      {/* Action Button */}
-                      <div className="pt-3">
-                        <Link
-                          href={`/contact?subject=${encodeURIComponent(`Request for Mentorship - ${member.name}`)}`}
-                        >
-                          <Button
-                            size="default"
-                            className={
-                              isLeftCard
-                                ? "bg-gradient-to-r from-sky-400 via-cyan-300 to-blue-400 hover:from-white hover:to-sky-100 text-slate-950 rounded-xl text-xs sm:text-sm font-bold h-10 px-6 transition-all shadow-lg shadow-sky-500/20 cursor-pointer gap-2 border-0"
-                                : "bg-gradient-to-r from-[#ff8097] via-rose-400 to-amber-300 hover:from-white hover:to-rose-100 text-slate-950 rounded-xl text-xs sm:text-sm font-bold h-10 px-6 transition-all shadow-lg shadow-rose-500/20 cursor-pointer gap-2 border-0"
-                            }
-                          >
-                            <span>Request for Mentorship</span>
-                            <ArrowRight className="w-4 h-4" />
-                          </Button>
-                        </Link>
+                      <h3 className="text-2xl sm:text-3xl font-black !text-white font-display tracking-tight leading-snug drop-shadow-xs">
+                        {member.name}
+                      </h3>
+
+                      <div
+                        className={`text-sm sm:text-base font-bold ${
+                          isPhotoLeft ? "text-sky-100" : "text-rose-100"
+                        }`}
+                      >
+                        {member.role}
                       </div>
+                    </div>
+
+                    <p
+                      className={`text-sm sm:text-base leading-relaxed font-normal max-w-3xl ${
+                        isPhotoLeft ? "text-slate-200/95" : "text-rose-50/90"
+                      }`}
+                    >
+                      {member.bio}
+                    </p>
+
+                    {/* Direct Contact Channels */}
+                    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs sm:text-sm font-medium text-blue-100">
+                      <a
+                        href={`tel:${member.phone.replace(/\s+/g, "")}`}
+                        className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+                      >
+                        <Phone className={`w-3.5 h-3.5 ${isPhotoLeft ? "text-sky-300" : "text-rose-300"}`} />
+                        <span>{member.phone}</span>
+                      </a>
+                      <a
+                        href={`mailto:${member.email}`}
+                        className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+                      >
+                        <Mail className={`w-3.5 h-3.5 ${isPhotoLeft ? "text-sky-300" : "text-rose-300"}`} />
+                        <span>{member.email}</span>
+                      </a>
+                    </div>
+
+                    {/* Action Button */}
+                    <div className="pt-2">
+                      <Link
+                        href={`/contact?subject=${encodeURIComponent(`Request for Mentorship - ${member.name}`)}`}
+                      >
+                        <Button
+                          size="default"
+                          className={
+                            isPhotoLeft
+                              ? "bg-gradient-to-r from-sky-400 via-cyan-300 to-blue-400 hover:from-white hover:to-sky-100 text-slate-950 rounded-xl text-xs sm:text-sm font-bold h-10 px-6 transition-all shadow-lg shadow-sky-500/20 cursor-pointer gap-2 border-0"
+                              : "bg-gradient-to-r from-[#ff8097] via-rose-400 to-amber-300 hover:from-white hover:to-rose-100 text-slate-950 rounded-xl text-xs sm:text-sm font-bold h-10 px-6 transition-all shadow-lg shadow-rose-500/20 cursor-pointer gap-2 border-0"
+                          }
+                        >
+                          <span>Request for Mentorship</span>
+                          <ArrowRight className="w-4 h-4" />
+                        </Button>
+                      </Link>
                     </div>
                   </div>
                 </div>
