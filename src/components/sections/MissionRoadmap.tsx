@@ -9,7 +9,6 @@ import {
   TrendingUp,
   Globe2,
   ArrowRight,
-  Sparkles,
 } from "lucide-react";
 import {
   FadeUp,
@@ -21,7 +20,6 @@ import {
 interface ProcessStep {
   step: string;
   code: string;
-  phase: string;
   title: string;
   headline: string;
   description: string;
@@ -35,7 +33,6 @@ const PROCESS_STEPS: ProcessStep[] = [
   {
     step: "01",
     code: "M1",
-    phase: "Phase 01 · Ideation & Design Thinking",
     title: "Cultivate Mindset & Research",
     headline: "Problem Discovery & Interdisciplinary Ideation",
     description:
@@ -48,7 +45,6 @@ const PROCESS_STEPS: ProcessStep[] = [
   {
     step: "02",
     code: "M2",
-    phase: "Phase 02 · Lab to Proof-of-Concept",
     title: "Research Translation",
     headline: "Hardware Prototyping & TRL-4 Fabrication",
     description:
@@ -61,7 +57,6 @@ const PROCESS_STEPS: ProcessStep[] = [
   {
     step: "03",
     code: "M3",
-    phase: "Phase 03 · Industrial Alliances & MoUs",
     title: "Industry Collaboration",
     headline: "Corporate Sandboxes & Bilateral Pilots",
     description:
@@ -74,7 +69,6 @@ const PROCESS_STEPS: ProcessStep[] = [
   {
     step: "04",
     code: "M4",
-    phase: "Phase 04 · Seed Grants & Term Sheets",
     title: "Mentoring & Funding",
     headline: "TANSEED & Non-Dilutive Grant Deployment",
     description:
@@ -87,7 +81,6 @@ const PROCESS_STEPS: ProcessStep[] = [
   {
     step: "05",
     code: "M5",
-    phase: "Phase 05 · Venture Scale & UN SDGs",
     title: "Sustainable Impact",
     headline: "Commercial Scale & UN SDG Alignment",
     description:
@@ -107,11 +100,6 @@ export default function MissionRoadmap() {
       {/* Top Section Header */}
       <FadeUp className="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div className="max-w-3xl space-y-3">
-          <div className="flex items-center gap-2 text-xs font-mono font-bold text-[#772b38] uppercase tracking-wider">
-            <Sparkles className="w-4 h-4 text-[#772b38]" />
-            <span>Operational Excellence Roadmap</span>
-          </div>
-
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 font-display tracking-tight leading-[1.15]">
             Strategic Mission Objectives{" "}
             <span className="text-[#772b38]">(M1 to M5)</span>
@@ -154,10 +142,6 @@ export default function MissionRoadmap() {
                       isEven ? "lg:order-2 lg:pl-6" : "lg:order-1 lg:pr-6"
                     }`}
                   >
-                    <span className="text-xs font-mono font-bold text-[#772b38] uppercase tracking-wider block">
-                      {step.phase}
-                    </span>
-
                     <h3 className="text-xl sm:text-2xl font-black text-slate-900 font-display">
                       {step.headline}
                     </h3>

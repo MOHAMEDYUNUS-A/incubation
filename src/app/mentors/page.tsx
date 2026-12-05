@@ -267,7 +267,7 @@ export default function MentorsPage() {
   }, [filteredMentors, coreTeamMembers]);
 
   return (
-    <div ref={directoryRef} className="pt-24 pb-20 min-h-screen bg-slate-50 text-slate-800 overflow-x-hidden">
+    <div ref={directoryRef} className="pt-24 sm:pt-28 pb-20 min-h-screen bg-slate-50 text-slate-800 overflow-x-hidden">
       {/* =========================================================================
           HERO & MASTHEAD SECTION
          ========================================================================= */}
@@ -323,7 +323,7 @@ export default function MentorsPage() {
       {/* =========================================================================
           SEARCH & FILTER CONTROLS
          ========================================================================= */}
-      <section className="py-6 bg-white border-b border-slate-200/80 sticky top-[72px] z-30 shadow-xs backdrop-blur-md bg-white/95">
+      <section className="py-5 sm:py-6 bg-white/95 border-b border-slate-200/80 sticky top-[56px] md:top-[84px] z-30 shadow-xs backdrop-blur-md">
         <div className="container max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
             <div className="relative flex-1 max-w-md">
@@ -431,7 +431,7 @@ export default function MentorsPage() {
                     {/* Portrait Half (Seamless Gradient Merge) */}
                     <div
                       data-mentor-panel={portraitPanelSide}
-                      className={`md:col-span-4 relative min-h-[290px] sm:min-h-[320px] md:min-h-[340px] overflow-hidden ${
+                      className={`md:col-span-4 relative aspect-[4/4.2] md:aspect-auto md:min-h-[340px] overflow-hidden ${
                         isPhotoLeft ? "md:order-1" : "md:order-2"
                       }`}
                     >
@@ -687,7 +687,7 @@ export default function MentorsPage() {
                 >
                   <div>
                     {/* Portrait with Smooth Gradient Blend into Card Content */}
-                    <div className="relative h-[320px] sm:h-[360px] w-full overflow-hidden">
+                    <div className="relative aspect-[4/3.3] sm:aspect-[4/3] md:aspect-auto md:h-[340px] w-full overflow-hidden">
                       <img
                         src={member.image}
                         alt={member.name}

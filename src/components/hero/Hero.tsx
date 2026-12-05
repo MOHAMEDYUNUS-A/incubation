@@ -113,7 +113,7 @@ export default function Hero({ onOpenAI }: { onOpenAI?: () => void }) {
           const isActive = currentSlideIndex === idx;
           return (
             <motion.div
-              key={slide.image}
+              key={`${idx}-${slide.image}`}
               initial={false}
               animate={{
                 opacity: isActive ? 1 : 0,
@@ -146,11 +146,11 @@ export default function Hero({ onOpenAI }: { onOpenAI?: () => void }) {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.08, ease: "easeOut" }}
-            className="text-3xl sm:text-4xl md:text-5xl lg:text-[52px] xl:text-[58px] font-black text-white tracking-tight font-display leading-[1.08] mb-4 [text-shadow:_0_2px_12px_rgba(0,0,0,0.95),_0_4px_24px_rgba(0,0,0,0.85),_0_1px_3px_rgba(0,0,0,1)]"
+            className="text-[26px] sm:text-4xl md:text-5xl lg:text-[52px] xl:text-[58px] font-black text-white tracking-tight font-display leading-[1.08] mb-4 [text-shadow:_0_2px_12px_rgba(0,0,0,0.95),_0_4px_24px_rgba(0,0,0,0.85),_0_1px_3px_rgba(0,0,0,1)]"
           >
             <span className="block">TRANSFORMING</span>
             <span className="block">BOLD IDEAS INTO</span>
-            <span className="block h-[1.18em] relative overflow-hidden">
+            <span className="block min-h-[1.18em] relative overflow-hidden">
               <AnimatePresence mode="wait">
                 <motion.span
                   key={currentSlideIndex}
@@ -158,7 +158,7 @@ export default function Hero({ onOpenAI }: { onOpenAI?: () => void }) {
                   animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
                   exit={{ y: -20, opacity: 0, filter: "blur(4px)" }}
                   transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                  className="block text-[#ff758f] font-black whitespace-nowrap [text-shadow:_0_2px_14px_rgba(0,0,0,0.95),_0_4px_24px_rgba(0,0,0,0.85)]"
+                  className="block text-[#ff758f] font-black sm:whitespace-nowrap [text-shadow:_0_2px_14px_rgba(0,0,0,0.95),_0_4px_24px_rgba(0,0,0,0.85)]"
                 >
                   {activeSlide.rotatingFocus}
                 </motion.span>

@@ -125,37 +125,40 @@ export default function Navbar() {
             scrolled ? "hidden md:block py-1 opacity-90" : "py-1.5 opacity-100"
           }`}
         >
-          <div className="container max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between">
-            <div className="flex items-center gap-4 sm:gap-6 font-normal">
-              <span className="flex items-center gap-1.5 text-slate-400">
+          <div className="container max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-3 whitespace-nowrap overflow-hidden">
+            <div className="flex items-center gap-3 sm:gap-5 font-normal min-w-0">
+              <span className="flex items-center gap-1.5 text-slate-400 shrink-0">
                 <MapPin className="w-3 h-3 text-cyan-400 shrink-0" />
                 <span className="hidden sm:inline">MAMCET Campus, Siruganur, Trichy</span>
                 <span className="sm:hidden">Trichy</span>
               </span>
               <a
                 href="tel:+919361697702"
-                className="flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors"
+                className="flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors shrink-0"
               >
                 <Phone className="w-3 h-3 text-cyan-400 shrink-0" />
                 <span>+91 9361697702</span>
               </a>
               <a
                 href="mailto:incubationmanager@mamcet.com"
-                className="hidden md:flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors"
+                className="hidden lg:flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors shrink-0"
               >
                 <Mail className="w-3 h-3 text-cyan-400 shrink-0" />
                 <span>incubationmanager@mamcet.com</span>
               </a>
             </div>
 
-            <div className="flex items-center gap-3">
-              <span className="text-[10px] font-semibold text-cyan-300 hidden md:inline tracking-wide">
+            <div className="flex items-center gap-3 shrink-0">
+              <span className="text-[10px] font-semibold text-cyan-300 hidden xl:inline tracking-wide">
                 StartupTN Recognised Pre-Incubation Centre · MAMCET Campus
               </span>
-              <span className="h-3 w-px bg-slate-800 hidden md:inline" />
+              <span className="text-[10px] font-semibold text-cyan-300 hidden lg:inline xl:hidden tracking-wide">
+                StartupTN Pre-Incubation Centre
+              </span>
+              <span className="h-3 w-px bg-slate-800 hidden lg:inline" />
               <Link
                 href="/admin"
-                className="inline-flex items-center gap-1.5 hover:text-white font-medium transition-all text-[10px] px-2.5 py-0.5 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700/60"
+                className="inline-flex items-center gap-1.5 hover:text-white font-medium transition-all text-[10px] px-2.5 py-0.5 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700/60 shrink-0"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                 <span>Admin</span>
@@ -292,14 +295,14 @@ export default function Navbar() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setMobileMenuOpen(false)}
-              className="fixed inset-0 top-[75px] z-40 bg-slate-900/40 backdrop-blur-xs lg:hidden"
+              className="fixed inset-0 top-[84px] sm:top-[96px] z-40 bg-slate-900/40 backdrop-blur-xs lg:hidden"
             />
             <motion.div
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              className="fixed inset-x-0 top-[75px] z-50 bg-white border-b border-slate-200 shadow-2xl lg:hidden overflow-hidden max-h-[calc(100vh-85px)] flex flex-col"
+              className="fixed inset-x-0 top-[84px] sm:top-[96px] z-50 bg-white border-b border-slate-200 shadow-2xl lg:hidden overflow-hidden max-h-[calc(100vh-96px)] flex flex-col"
             >
               <div className="p-5 sm:p-6 space-y-4 overflow-y-auto">
               <div className="space-y-1 divide-y divide-slate-100">
