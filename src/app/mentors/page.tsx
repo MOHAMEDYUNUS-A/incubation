@@ -12,15 +12,13 @@ import {
   Users,
   ChevronRight,
   Filter,
-  Building2,
-  GraduationCap,
   Phone,
   Mail,
 } from "lucide-react";
 import { useSiteContent } from "@/context/ContentContext";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { FadeUp, XYZCard } from "@/components/animations/LightAnimations";
+import { FadeUp } from "@/components/animations/LightAnimations";
 
 const CATEGORIES = [
   "All Domains",
@@ -33,6 +31,15 @@ const CATEGORIES = [
 function normalizeNameKey(name: string): string {
   return name.toLowerCase().replace(/[\s.]+/g, "");
 }
+
+const REMOVED_MENTOR_NAME_KEYS = new Set([
+  "drplillyflorence",
+  "plillyflorence",
+  "lillyflorence",
+  "drsravimaran",
+  "sravimaran",
+  "ravimaran",
+]);
 
 const CORE_TEAM_NAME_KEYS = new Set([
   "mrmsanthoshkumar",
@@ -144,10 +151,14 @@ export default function MentorsPage() {
 
   const filteredMentors = useMemo(() => {
     return mentorsList.filter((mentor) => {
+      const normalizedKey = normalizeNameKey(mentor.name);
       if (
         mentor.id === "m_santhosh" ||
         mentor.id === "m_hemalatha" ||
-        CORE_TEAM_NAME_KEYS.has(normalizeNameKey(mentor.name))
+        mentor.id === "m_lilly" ||
+        mentor.id === "m_ravimaran" ||
+        CORE_TEAM_NAME_KEYS.has(normalizedKey) ||
+        REMOVED_MENTOR_NAME_KEYS.has(normalizedKey)
       ) {
         return false;
       }
@@ -184,21 +195,40 @@ export default function MentorsPage() {
         const leftPanel = row.querySelector<HTMLElement>('[data-mentor-panel="left"]');
         const rightPanel = row.querySelector<HTMLElement>('[data-mentor-panel="right"]');
 
+        gsap.fromTo(
+          row,
+          { opacity: 0, y: 24 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.75,
+            ease: "power2.out",
+            force3D: true,
+            clearProps: "transform",
+            scrollTrigger: {
+              trigger: row,
+              start: "top 88%",
+              end: "bottom 12%",
+              toggleActions: "play none none reverse",
+            },
+          }
+        );
+
         if (leftPanel) {
           gsap.fromTo(
             leftPanel,
-            { opacity: 0, x: -72, y: 16 },
+            { opacity: 0, x: -36 },
             {
               opacity: 1,
               x: 0,
-              y: 0,
-              duration: 0.68,
+              duration: 0.9,
               ease: "power3.out",
+              force3D: true,
               clearProps: "transform",
               scrollTrigger: {
                 trigger: row,
-                start: "top 86%",
-                end: "bottom 15%",
+                start: "top 88%",
+                end: "bottom 12%",
                 toggleActions: "play none none reverse",
               },
             }
@@ -208,18 +238,18 @@ export default function MentorsPage() {
         if (rightPanel) {
           gsap.fromTo(
             rightPanel,
-            { opacity: 0, x: 72, y: 16 },
+            { opacity: 0, x: 36 },
             {
               opacity: 1,
               x: 0,
-              y: 0,
-              duration: 0.68,
+              duration: 0.9,
               ease: "power3.out",
+              force3D: true,
               clearProps: "transform",
               scrollTrigger: {
                 trigger: row,
-                start: "top 86%",
-                end: "bottom 15%",
+                start: "top 88%",
+                end: "bottom 12%",
                 toggleActions: "play none none reverse",
               },
             }
@@ -362,7 +392,7 @@ export default function MentorsPage() {
               </Button>
             </div>
           ) : (
-            <div className="space-y-12 sm:space-y-16">
+            <div className="max-w-5xl mx-auto space-y-6 sm:space-y-8">
               {filteredMentors.map((mentor, idx) => {
                 // Row 0, 2, 4... -> Portrait Left (L->R), Content Right (R->L)
                 // Row 1, 3, 5... -> Content Left (L->R), Portrait Right (R->L)
@@ -374,136 +404,82 @@ export default function MentorsPage() {
                   <div
                     key={mentor.id}
                     data-mentor-row
-                    className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center"
+                    className="rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:shadow-lg hover:border-[#772b38]/25 overflow-hidden transition-shadow duration-300 grid grid-cols-1 md:grid-cols-12 items-stretch group"
                   >
-                    {/* Portrait Column */}
+                    {/* Portrait Half (Inside Unified Card) */}
                     <div
                       data-mentor-panel={portraitPanelSide}
-                      className={`lg:col-span-5 ${isPhotoLeft ? "lg:order-1" : "lg:order-2"}`}
+                      className={`md:col-span-4 relative min-h-[260px] md:min-h-[275px] bg-slate-100 overflow-hidden ${
+                        isPhotoLeft ? "md:order-1" : "md:order-2"
+                      }`}
                     >
-                      <XYZCard depth={10}>
-                        <div className="relative rounded-3xl overflow-hidden border-2 border-slate-200/90 bg-white shadow-xl group">
-                          <div className="relative aspect-[4/4.3] w-full overflow-hidden bg-slate-100">
-                            <img
-                              src={mentor.image}
-                              alt={mentor.name}
-                              className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
-                              onError={(e) => {
-                                (e.target as HTMLImageElement).src = "/logos/official-mif-logo.png";
-                              }}
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/15 to-transparent" />
-
-                            {/* Top Index & Availability Badges */}
-                            <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
-                              <span className="px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-[#0f2c59] text-[11px] font-black font-mono shadow-xs border border-white">
-                                #{String(idx + 1).padStart(2, "0")}
-                              </span>
-                              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-950/80 backdrop-blur-md text-emerald-300 border border-emerald-400/40 text-[10.5px] font-bold">
-                                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                                Available for Clinics
-                              </span>
-                            </div>
-
-                            {/* Bottom Name & Role Overlay */}
-                            <div className="absolute bottom-4 left-5 right-5 text-white z-10">
-                              <span className="px-2.5 py-0.5 rounded-full bg-[#772b38] text-white text-[10px] font-bold uppercase tracking-wider inline-block mb-1.5 border border-white/20">
-                                {mentor.role}
-                              </span>
-                              <h2 className="text-xl sm:text-2xl font-black font-display !text-white leading-tight drop-shadow-md">
-                                {mentor.name}
-                              </h2>
-                            </div>
-                          </div>
-                        </div>
-                      </XYZCard>
+                      <img
+                        src={mentor.image}
+                        alt={mentor.name}
+                        className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700 ease-out"
+                        onError={(e) => {
+                          (e.target as HTMLImageElement).src = "/logos/official-mif-logo.png";
+                        }}
+                      />
                     </div>
 
-                    {/* Details / Dossier Column */}
+                    {/* Content Half (Inside Unified Card) */}
                     <div
                       data-mentor-panel={contentPanelSide}
-                      className={`lg:col-span-7 ${isPhotoLeft ? "lg:order-2" : "lg:order-1"}`}
+                      className={`md:col-span-8 p-6 sm:p-8 flex flex-col justify-center space-y-3 ${
+                        isPhotoLeft ? "md:order-2" : "md:order-1"
+                      }`}
                     >
-                      <div className="rounded-3xl bg-white border border-slate-200/90 p-6 sm:p-8 lg:p-10 shadow-sm hover:shadow-xl hover:border-[#772b38]/35 transition-all duration-300 space-y-5">
-                        {/* Header & Qualifications */}
-                        <div className="space-y-2">
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <span className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-[#772b38]">
-                              <Building2 className="w-3.5 h-3.5" />
-                              <span>{mentor.organization}</span>
-                            </span>
-                            {mentor.category && (
-                              <span className="text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg bg-[#0f2c59]/10 text-[#0f2c59] border border-[#0f2c59]/15">
-                                {mentor.category}
-                              </span>
-                            )}
-                          </div>
-
-                          <h3 className="text-2xl sm:text-3xl font-black text-slate-900 font-display tracking-tight">
-                            {mentor.name}
-                          </h3>
-
-                          {mentor.qualifications && (
-                            <div className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#0f2c59] bg-blue-50/80 border border-blue-200/80 px-3 py-1 rounded-xl">
-                              <GraduationCap className="w-4 h-4 text-[#772b38] shrink-0" />
-                              <span>{mentor.qualifications}</span>
-                            </div>
-                          )}
-
-                          <div className="text-sm sm:text-base font-extrabold text-[#772b38]">
-                            {mentor.role} · {mentor.organization}
-                          </div>
+                      <div className="space-y-1">
+                        <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#772b38]">
+                          {mentor.organization}
                         </div>
 
-                        {/* Bio */}
-                        <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-                          {mentor.bio}
-                        </p>
+                        <h2 className="text-xl sm:text-2xl font-black text-slate-900 font-display tracking-tight leading-snug">
+                          {mentor.name}
+                        </h2>
 
-                        {/* Core Expertise */}
-                        <div className="pt-4 border-t border-slate-100 space-y-2.5">
-                          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                            Core Advisory Expertise
-                          </div>
-                          <div className="flex flex-wrap gap-2">
-                            {mentor.expertise.map((exp, sIdx) => (
-                              <span
-                                key={sIdx}
-                                className="text-xs px-3 py-1 rounded-full bg-slate-50 text-slate-700 border border-slate-200 font-semibold"
-                              >
-                                {exp}
-                              </span>
-                            ))}
-                          </div>
+                        <div className="text-sm sm:text-base font-bold text-[#0f2c59]">
+                          {mentor.role}
                         </div>
 
-                        {/* Action Buttons */}
-                        <div className="pt-2 flex flex-wrap items-center gap-3">
-                          <Link
-                            href={`/contact?subject=Mentorship+Consultation+with+${encodeURIComponent(mentor.name)}`}
+                        {mentor.qualifications && (
+                          <div className="text-xs font-semibold text-slate-500">
+                            {mentor.qualifications}
+                          </div>
+                        )}
+                      </div>
+
+                      <p className="text-sm text-slate-600 leading-relaxed font-normal">
+                        {mentor.bio}
+                      </p>
+
+                      {/* Action Buttons */}
+                      <div className="pt-2 flex flex-wrap items-center gap-3">
+                        <Link
+                          href={`/contact?subject=${encodeURIComponent(`Request for Mentorship - ${mentor.name}`)}`}
+                        >
+                          <Button
+                            size="default"
+                            className="bg-[#0f2c59] hover:bg-[#772b38] text-white rounded-xl text-xs sm:text-sm font-semibold h-10 px-5 transition-colors shadow-xs cursor-pointer gap-2"
                           >
-                            <Button
-                              size="lg"
-                              className="bg-[#0f2c59] hover:bg-[#772b38] text-white rounded-xl text-xs sm:text-sm font-bold h-11 px-6 transition-colors shadow-sm cursor-pointer gap-2"
-                            >
-                              <span>Request Mentorship Clinic</span>
-                              <ArrowRight className="w-4 h-4" />
-                            </Button>
-                          </Link>
+                            <span>Request for Mentorship</span>
+                            <ArrowRight className="w-4 h-4" />
+                          </Button>
+                        </Link>
 
-                          {mentor.linkedIn && (
-                            <a
-                              href={mentor.linkedIn}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="h-11 px-4 rounded-xl border border-slate-200 inline-flex items-center gap-2 text-xs font-bold text-slate-700 hover:text-[#0077b5] hover:border-[#0077b5]/30 hover:bg-blue-50/50 transition-colors"
-                              title="LinkedIn Profile"
-                            >
-                              <Linkedin className="w-4 h-4" />
-                              <span>LinkedIn</span>
-                            </a>
-                          )}
-                        </div>
+                        {mentor.linkedIn && (
+                          <a
+                            href={mentor.linkedIn}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="h-10 px-4 rounded-xl border border-slate-200 inline-flex items-center gap-2 text-xs font-semibold text-slate-700 hover:text-[#0077b5] hover:border-[#0077b5]/30 hover:bg-blue-50/50 transition-colors"
+                            title="LinkedIn Profile"
+                          >
+                            <Linkedin className="w-4 h-4" />
+                            <span>LinkedIn</span>
+                          </a>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -624,24 +600,20 @@ export default function MentorsPage() {
       </section>
 
       {/* =========================================================================
-          OUR CORE TEAM (ALTERNATING LEFT / RIGHT WITH GSAP BIDIRECTIONAL ANIMATION)
+          OUR CORE TEAM (TWO SEPARATE COMPACT UNIFIED DIVS FOR SANTHOSH & HEMALATHA)
          ========================================================================= */}
-      <section className="py-14 sm:py-20 bg-white border-t border-slate-200/80">
+      <section className="py-14 sm:py-18 bg-white border-t border-slate-200/80">
         <div className="container max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="max-w-2xl mx-auto text-center mb-12 sm:mb-16">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#772b38]/10 text-[#772b38] border border-[#772b38]/20 text-xs font-bold uppercase tracking-wider mb-3">
-              <Users className="w-3.5 h-3.5" />
-              <span>Incubation Operations &amp; Execution</span>
-            </span>
-            <h2 className="text-3xl sm:text-4xl font-black text-slate-900 font-display tracking-tight">
+          <div className="max-w-2xl mx-auto text-center mb-10 sm:mb-12">
+            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 font-display tracking-tight">
               Our Core <span className="text-[#772b38]">Team</span>
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 mt-3 font-normal leading-relaxed">
-              Dedicated incubation management and technical coordination personnel guiding cohorts from intake and prototyping to grant execution.
+            <p className="text-sm sm:text-base text-slate-600 mt-2 font-normal leading-relaxed">
+              Incubation operations and technical coordination personnel guiding cohorts from intake to grant execution.
             </p>
           </div>
 
-          <div className="space-y-12 sm:space-y-16">
+          <div className="max-w-5xl mx-auto space-y-6 sm:space-y-8">
             {coreTeamMembers.map((member, idx) => {
               const isPhotoLeft = idx % 2 === 0;
               const portraitPanelSide = isPhotoLeft ? "left" : "right";
@@ -651,134 +623,81 @@ export default function MentorsPage() {
                 <div
                   key={member.id}
                   data-mentor-row
-                  className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center"
+                  className="rounded-2xl bg-slate-50/70 border border-slate-200/90 shadow-sm hover:shadow-lg hover:border-[#772b38]/25 overflow-hidden transition-shadow duration-300 grid grid-cols-1 md:grid-cols-12 items-stretch group"
                 >
-                  {/* Portrait Column */}
+                  {/* Portrait Half */}
                   <div
                     data-mentor-panel={portraitPanelSide}
-                    className={`lg:col-span-5 ${isPhotoLeft ? "lg:order-1" : "lg:order-2"}`}
+                    className={`md:col-span-4 relative min-h-[260px] md:min-h-[275px] bg-slate-100 overflow-hidden ${
+                      isPhotoLeft ? "md:order-1" : "md:order-2"
+                    }`}
                   >
-                    <XYZCard depth={10}>
-                      <div className="relative rounded-3xl overflow-hidden border-2 border-slate-200/90 bg-white shadow-xl group">
-                        <div className="relative aspect-[4/4.3] w-full overflow-hidden bg-slate-100">
-                          <img
-                            src={member.image}
-                            alt={member.name}
-                            className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
-                            onError={(e) => {
-                              (e.target as HTMLImageElement).src = "/logos/official-mif-logo.png";
-                            }}
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/15 to-transparent" />
-
-                          {/* Top Index & Availability Badges */}
-                          <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2">
-                            <span className="px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-[#0f2c59] text-[11px] font-black font-mono shadow-xs border border-white">
-                              CORE #{String(idx + 1).padStart(2, "0")}
-                            </span>
-                            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-950/80 backdrop-blur-md text-emerald-300 border border-emerald-400/40 text-[10.5px] font-bold">
-                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                              Core Operations
-                            </span>
-                          </div>
-
-                          {/* Bottom Name & Role Overlay */}
-                          <div className="absolute bottom-4 left-5 right-5 text-white z-10">
-                            <span className="px-2.5 py-0.5 rounded-full bg-[#772b38] text-white text-[10px] font-bold uppercase tracking-wider inline-block mb-1.5 border border-white/20">
-                              {member.role}
-                            </span>
-                            <h3 className="text-xl sm:text-2xl font-black font-display !text-white leading-tight drop-shadow-md">
-                              {member.name}
-                            </h3>
-                          </div>
-                        </div>
-                      </div>
-                    </XYZCard>
+                    <img
+                      src={member.image}
+                      alt={member.name}
+                      className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700 ease-out"
+                      onError={(e) => {
+                        (e.target as HTMLImageElement).src = "/logos/official-mif-logo.png";
+                      }}
+                    />
                   </div>
 
-                  {/* Details / Dossier Column */}
+                  {/* Content Half */}
                   <div
                     data-mentor-panel={contentPanelSide}
-                    className={`lg:col-span-7 ${isPhotoLeft ? "lg:order-2" : "lg:order-1"}`}
+                    className={`md:col-span-8 p-6 sm:p-8 flex flex-col justify-center space-y-3 ${
+                      isPhotoLeft ? "md:order-2" : "md:order-1"
+                    }`}
                   >
-                    <div className="rounded-3xl bg-slate-50/70 border border-slate-200/90 p-6 sm:p-8 lg:p-10 shadow-sm hover:shadow-xl hover:border-[#772b38]/35 transition-all duration-300 space-y-5">
-                      <div className="space-y-2">
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-[#772b38]">
-                            <Building2 className="w-3.5 h-3.5" />
-                            <span>{member.affiliation}</span>
-                          </span>
-                          <span className="text-[11px] font-mono font-bold px-2.5 py-1 rounded-lg bg-[#0f2c59]/10 text-[#0f2c59] border border-[#0f2c59]/15">
-                            Core Team
-                          </span>
-                        </div>
-
-                        <h3 className="text-2xl sm:text-3xl font-black text-slate-900 font-display tracking-tight">
-                          {member.name}
-                        </h3>
-
-                        <div className="text-sm sm:text-base font-extrabold text-[#772b38]">
-                          {member.role} · {member.affiliation}
-                        </div>
+                    <div className="space-y-1">
+                      <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#772b38]">
+                        {member.affiliation}
                       </div>
 
-                      <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-                        {member.bio}
-                      </p>
+                      <h3 className="text-xl sm:text-2xl font-black text-slate-900 font-display tracking-tight leading-snug">
+                        {member.name}
+                      </h3>
 
-                      {/* Direct Contact Channels */}
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                        <a
-                          href={`tel:${member.phone.replace(/\s+/g, "")}`}
-                          className="flex items-center gap-2.5 p-3 rounded-2xl bg-white border border-slate-200/90 hover:border-[#772b38]/40 text-xs sm:text-sm font-bold text-slate-700 hover:text-[#772b38] transition-colors"
+                      <div className="text-sm sm:text-base font-bold text-[#0f2c59]">
+                        {member.role}
+                      </div>
+                    </div>
+
+                    <p className="text-sm text-slate-600 leading-relaxed font-normal">
+                      {member.bio}
+                    </p>
+
+                    {/* Direct Contact Channels */}
+                    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs sm:text-sm font-medium text-slate-600">
+                      <a
+                        href={`tel:${member.phone.replace(/\s+/g, "")}`}
+                        className="inline-flex items-center gap-1.5 hover:text-[#772b38] transition-colors"
+                      >
+                        <Phone className="w-3.5 h-3.5 text-[#772b38]" />
+                        <span>{member.phone}</span>
+                      </a>
+                      <a
+                        href={`mailto:${member.email}`}
+                        className="inline-flex items-center gap-1.5 hover:text-[#0f2c59] transition-colors"
+                      >
+                        <Mail className="w-3.5 h-3.5 text-[#0f2c59]" />
+                        <span>{member.email}</span>
+                      </a>
+                    </div>
+
+                    {/* Action Button */}
+                    <div className="pt-2">
+                      <Link
+                        href={`/contact?subject=${encodeURIComponent(`Request for Mentorship - ${member.name}`)}`}
+                      >
+                        <Button
+                          size="default"
+                          className="bg-[#0f2c59] hover:bg-[#772b38] text-white rounded-xl text-xs sm:text-sm font-semibold h-10 px-5 transition-colors shadow-xs cursor-pointer gap-2"
                         >
-                          <div className="w-8 h-8 rounded-xl bg-rose-50 text-[#772b38] flex items-center justify-center shrink-0">
-                            <Phone className="w-4 h-4" />
-                          </div>
-                          <span className="truncate">{member.phone}</span>
-                        </a>
-                        <a
-                          href={`mailto:${member.email}`}
-                          className="flex items-center gap-2.5 p-3 rounded-2xl bg-white border border-slate-200/90 hover:border-[#0f2c59]/40 text-xs sm:text-sm font-bold text-slate-700 hover:text-[#0f2c59] transition-colors"
-                        >
-                          <div className="w-8 h-8 rounded-xl bg-blue-50 text-[#0f2c59] flex items-center justify-center shrink-0">
-                            <Mail className="w-4 h-4" />
-                          </div>
-                          <span className="truncate">{member.email}</span>
-                        </a>
-                      </div>
-
-                      {/* Core Responsibilities */}
-                      <div className="pt-4 border-t border-slate-200/80 space-y-2.5">
-                        <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                          Key Operational Focus
-                        </div>
-                        <div className="flex flex-wrap gap-2">
-                          {member.tags.map((tag, sIdx) => (
-                            <span
-                              key={sIdx}
-                              className="text-xs px-3 py-1 rounded-full bg-white text-slate-700 border border-slate-200 font-semibold"
-                            >
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* Connect Button */}
-                      <div className="pt-2">
-                        <Link
-                          href={`/contact?subject=Core+Team+Inquiry+-+${encodeURIComponent(member.name)}`}
-                        >
-                          <Button
-                            size="lg"
-                            className="bg-[#0f2c59] hover:bg-[#772b38] text-white rounded-xl text-xs sm:text-sm font-bold h-11 px-6 transition-colors shadow-sm cursor-pointer gap-2"
-                          >
-                            <span>Connect with {member.role}</span>
-                            <ArrowRight className="w-4 h-4" />
-                          </Button>
-                        </Link>
-                      </div>
+                          <span>Request for Mentorship</span>
+                          <ArrowRight className="w-4 h-4" />
+                        </Button>
+                      </Link>
                     </div>
                   </div>
                 </div>
