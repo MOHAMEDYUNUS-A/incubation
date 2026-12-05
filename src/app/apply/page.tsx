@@ -48,27 +48,42 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { FadeUp, XYZCard } from "@/components/animations/LightAnimations";
 
-// Background Running Imagery (Authentic MAMCET Campus, Prototyping Labs & Cohort Sessions)
+// Background Running Imagery (All Campus, Incubator, Lab, Gallery & Co-Incubation Photos)
 const MARQUEE_ROW_1 = [
   { img: "/images/incubation/main-hero-section.jpeg", label: "Prototyping Bay" },
   { img: "/images/incubation/startup-main.jpeg", label: "IoT & Hardware Bench" },
   { img: "/images/incubation/mamcet-main-campus.jpg", label: "MAMCET Institutional Campus" },
-  { img: "/images/incubation/incubation-workspace.jpeg", label: "Resident Desks" },
-  { img: "/images/incubation/main-student-hero-section.jpeg", label: "Student Creators" },
-  { img: "/images/incubation/img-43.jpeg", label: "Industry MoU Execution" },
+  { img: "/images/incubation/incubation-workspace.jpeg", label: "Resident Workstations" },
+  { img: "/images/incubation/main-student-hero-section.jpeg", label: "Student Innovators" },
   { img: "/images/incubation/infrastructure.jpeg", label: "FabLab Facilities" },
   { img: "/images/incubation/startup-1.jpeg", label: "Seed Pitch Arena" },
+  { img: "/images/labs/computer-lab.jpg", label: "Computer Science Lab" },
+  { img: "/images/labs/it-lab.jpeg", label: "IT Software Studio" },
 ];
 
 const MARQUEE_ROW_2 = [
-  { img: "/images/incubation/incubation-centre.jpeg", label: "Innovation Centre" },
+  { img: "/images/incubation/incubation-centre.jpeg", label: "Pre-Incubation Centre" },
   { img: "/images/incubation/hero-section-main.jpeg", label: "Resident Startups" },
   { img: "/images/incubation/img-21.jpeg", label: "Hardware Validation" },
-  { img: "/images/incubation/team-of-incubation.jpeg", label: "MIF Mentorship Desk" },
-  { img: "/images/incubation/img-32.jpeg", label: "Electronics Calibration" },
-  { img: "/images/incubation/img-33.jpeg", label: "Additive 3D Bay" },
-  { img: "/images/incubation/img-54.jpeg", label: "Hackathon Assembly" },
-  { img: "/images/incubation/ragupathy.jpeg", label: "State Ministerial Dedication" },
+  { img: "/images/labs/ece-lab.jpeg", label: "ECE Embedded Lab" },
+  { img: "/images/labs/eee-lab.jpeg", label: "EEE Power Lab" },
+  { img: "/images/labs/mechanical-lab.jpeg", label: "Mechanical Testing Lab" },
+  { img: "/images/gallery/gallery-1.jpeg", label: "Startup Showcase" },
+  { img: "/images/gallery/gallery-2.jpeg", label: "EV Battery Demo" },
+  { img: "/images/incubation/img-43.jpeg", label: "3D Additive Lab" },
+];
+
+const MARQUEE_ROW_3 = [
+  { img: "/images/ciic/hero-image-3.jpeg", label: "CIIC & MIF Collaboration" },
+  { img: "/images/ciic/sign-document-ciic-and-mif.jpeg", label: "Co-Incubation Signing" },
+  { img: "/images/ciic/ciic-images.jpeg", label: "Partner Ecosystem" },
+  { img: "/images/ciic/ciic-mou.jpeg", label: "Strategic MoU" },
+  { img: "/images/labs/computer-lab-1.jpg", label: "Computing Cluster" },
+  { img: "/images/labs/it-lab-1.jpeg", label: "Software Dev Pods" },
+  { img: "/images/labs/eee-lab-1.jpeg", label: "Power Systems Bench" },
+  { img: "/images/labs/mechanical-lab-1.jpeg", label: "Engineering Workshop" },
+  { img: "/images/incubation/img-32.jpeg", label: "Orientation Sprint" },
+  { img: "/images/incubation/img-54.jpeg", label: "Hackathon Testing" },
 ];
 
 // Interactive Track Highlights
@@ -402,25 +417,24 @@ export default function ApplyPage() {
   return (
     <div className="relative min-h-screen bg-slate-950 text-white overflow-hidden pt-28 sm:pt-32 pb-24">
       {/* =========================================================================
-          CONTINUOUS RUNNING BACKGROUND IMAGERY (PROFESSIONAL MULTI-ROW MARQUEE REEL)
+          DYNAMIC FULL-VIEWPORT MULTI-ROW BACKGROUND MARQUEE (ALL ECOSYSTEM PHOTOS)
          ========================================================================= */}
-      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none opacity-20">
-        <div className="space-y-6 sm:space-y-8 -rotate-1 scale-105 transform origin-center">
+      <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+        <div className="h-full flex flex-col justify-center gap-5 sm:gap-7 -rotate-2 scale-110 transform origin-center opacity-70">
           {/* Row 1: Flowing Left-to-Right */}
-          <div className="flex w-max gap-6 animate-marquee-ltr">
-            {[...MARQUEE_ROW_1, ...MARQUEE_ROW_1, ...MARQUEE_ROW_1].map((item, idx) => (
+          <div className="flex w-max gap-5 animate-marquee-ltr">
+            {[...MARQUEE_ROW_1, ...MARQUEE_ROW_1].map((item, idx) => (
               <div
                 key={`bg-r1-${idx}`}
-                className="relative w-72 sm:w-88 md:w-96 aspect-[16/10] rounded-2xl overflow-hidden border border-white/10 shadow-2xl shrink-0 bg-slate-900"
+                className="relative w-64 sm:w-80 md:w-96 aspect-[16/10] rounded-2xl overflow-hidden border border-white/20 shadow-2xl shrink-0 bg-slate-900"
               >
                 <img
                   src={item.img}
                   alt={item.label}
-                  className="w-full h-full object-cover filter brightness-90 contrast-105"
-                  loading="lazy"
+                  className="w-full h-full object-cover brightness-100 contrast-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex items-end p-3">
-                  <span className="text-[10px] font-mono text-white/80 font-bold uppercase tracking-wider">
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent flex items-end p-3">
+                  <span className="text-[10px] font-mono text-white/90 font-bold uppercase tracking-wider">
                     {item.label}
                   </span>
                 </div>
@@ -429,20 +443,40 @@ export default function ApplyPage() {
           </div>
 
           {/* Row 2: Flowing Right-to-Left */}
-          <div className="flex w-max gap-6 animate-marquee-rtl">
-            {[...MARQUEE_ROW_2, ...MARQUEE_ROW_2, ...MARQUEE_ROW_2].map((item, idx) => (
+          <div className="flex w-max gap-5 animate-marquee-rtl">
+            {[...MARQUEE_ROW_2, ...MARQUEE_ROW_2].map((item, idx) => (
               <div
                 key={`bg-r2-${idx}`}
-                className="relative w-72 sm:w-88 md:w-96 aspect-[16/10] rounded-2xl overflow-hidden border border-white/10 shadow-2xl shrink-0 bg-slate-900"
+                className="relative w-64 sm:w-80 md:w-96 aspect-[16/10] rounded-2xl overflow-hidden border border-white/20 shadow-2xl shrink-0 bg-slate-900"
               >
                 <img
                   src={item.img}
                   alt={item.label}
-                  className="w-full h-full object-cover filter brightness-90 contrast-105"
-                  loading="lazy"
+                  className="w-full h-full object-cover brightness-100 contrast-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent flex items-end p-3">
-                  <span className="text-[10px] font-mono text-white/80 font-bold uppercase tracking-wider">
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent flex items-end p-3">
+                  <span className="text-[10px] font-mono text-white/90 font-bold uppercase tracking-wider">
+                    {item.label}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Row 3: Flowing Left-to-Right (Smooth Showcase) */}
+          <div className="flex w-max gap-5 animate-marquee-ltr-slow">
+            {[...MARQUEE_ROW_3, ...MARQUEE_ROW_3].map((item, idx) => (
+              <div
+                key={`bg-r3-${idx}`}
+                className="relative w-64 sm:w-80 md:w-96 aspect-[16/10] rounded-2xl overflow-hidden border border-white/20 shadow-2xl shrink-0 bg-slate-900"
+              >
+                <img
+                  src={item.img}
+                  alt={item.label}
+                  className="w-full h-full object-cover brightness-100 contrast-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent flex items-end p-3">
+                  <span className="text-[10px] font-mono text-white/90 font-bold uppercase tracking-wider">
                     {item.label}
                   </span>
                 </div>
@@ -451,9 +485,9 @@ export default function ApplyPage() {
           </div>
         </div>
 
-        {/* Ambient Dark-Blue & Burgundy Atmospheric Overlays */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#061224]/92 via-[#091b34]/85 to-[#040c18]/94 pointer-events-none" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#772b38]/25 via-transparent to-transparent pointer-events-none" />
+        {/* Balanced Translucent Atmospheric Vignette (Keeps Background Vivid While Foreground Stays Crisp) */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#061224]/60 via-[#091b34]/45 to-[#040c18]/70 pointer-events-none" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#772b38]/20 via-transparent to-transparent pointer-events-none" />
       </div>
 
       {/* =========================================================================
@@ -475,7 +509,7 @@ export default function ApplyPage() {
             <span className="text-[#ff8097]">Seed Capital</span>
           </h1>
 
-          <p className="text-sm sm:text-base text-slate-200 leading-relaxed font-normal max-w-2xl mx-auto [text-shadow:_0_1px_6px_rgba(0,0,0,0.8)]">
+          <p className="text-sm sm:text-base !text-slate-100 leading-relaxed font-medium max-w-2xl mx-auto [text-shadow:_0_2px_10px_rgba(0,0,0,0.95)]">
             Convert benchtop engineering prototypes and bold research into venture-funded enterprises with 4,000 sq.ft. of prototyping bays, TANSEED seed grants, and 1-on-1 industry mentorship at MAMCET.
           </p>
 
@@ -499,22 +533,22 @@ export default function ApplyPage() {
           </div>
 
           {/* 4 Pillars Trust Metrics Bar */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 border-t border-white/15 text-left">
-            <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-6 border-t border-white/20 text-left">
+            <div className="p-3.5 rounded-2xl bg-slate-950/75 border border-white/20 backdrop-blur-xl shadow-lg">
               <span className="text-base sm:text-lg font-black text-[#ff8097] block font-display">Up to ₹15L</span>
-              <span className="text-[11px] text-slate-300 font-medium leading-tight block">MSME & TANSEED Grants</span>
+              <span className="text-[11px] text-slate-200 font-medium leading-tight block">MSME & TANSEED Grants</span>
             </div>
-            <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md">
+            <div className="p-3.5 rounded-2xl bg-slate-950/75 border border-white/20 backdrop-blur-xl shadow-lg">
               <span className="text-base sm:text-lg font-black text-cyan-300 block font-display">4,000 Sq.Ft.</span>
-              <span className="text-[11px] text-slate-300 font-medium leading-tight block">Hardware Prototyping Labs</span>
+              <span className="text-[11px] text-slate-200 font-medium leading-tight block">Hardware Prototyping Labs</span>
             </div>
-            <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md">
+            <div className="p-3.5 rounded-2xl bg-slate-950/75 border border-white/20 backdrop-blur-xl shadow-lg">
               <span className="text-base sm:text-lg font-black text-emerald-300 block font-display">15+ Desks</span>
-              <span className="text-[11px] text-slate-300 font-medium leading-tight block">24/7 Dedicated Coworking</span>
+              <span className="text-[11px] text-slate-200 font-medium leading-tight block">24/7 Dedicated Coworking</span>
             </div>
-            <div className="p-3.5 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-md">
+            <div className="p-3.5 rounded-2xl bg-slate-950/75 border border-white/20 backdrop-blur-xl shadow-lg">
               <span className="text-base sm:text-lg font-black text-amber-300 block font-display">5 Working Days</span>
-              <span className="text-[11px] text-slate-300 font-medium leading-tight block">Expedited Screening SLA</span>
+              <span className="text-[11px] text-slate-200 font-medium leading-tight block">Expedited Screening SLA</span>
             </div>
           </div>
         </FadeUp>
@@ -590,7 +624,7 @@ export default function ApplyPage() {
                ========================================================================= */}
             <div className="lg:col-span-4 space-y-6 lg:sticky lg:top-32">
               {/* Feature 1: Interactive Sector Track Advisor */}
-              <div className="p-5 sm:p-6 rounded-3xl bg-white/10 backdrop-blur-xl border border-white/20 shadow-xl space-y-4">
+              <div className="p-5 sm:p-6 rounded-3xl bg-slate-950/80 backdrop-blur-xl border border-white/25 shadow-2xl space-y-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Cpu className="w-4 h-4 text-[#ff8097]" />
@@ -603,7 +637,7 @@ export default function ApplyPage() {
                   </span>
                 </div>
 
-                <p className="text-[11px] text-slate-300 leading-relaxed font-normal">
+                <p className="text-[11px] !text-slate-200 leading-relaxed font-normal">
                   Select your innovation track to preview assigned funding schemes, hardware testing bays, and lead research advisors:
                 </p>
 
@@ -664,7 +698,7 @@ export default function ApplyPage() {
               </div>
 
               {/* Feature 2: Real-time Application Strength Checklist */}
-              <div className="p-5 sm:p-6 rounded-3xl bg-white/10 backdrop-blur-xl border border-white/20 shadow-xl space-y-4">
+              <div className="p-5 sm:p-6 rounded-3xl bg-slate-950/80 backdrop-blur-xl border border-white/25 shadow-2xl space-y-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Sparkles className="w-4 h-4 text-amber-300" />
@@ -757,25 +791,25 @@ export default function ApplyPage() {
                   </div>
                 </div>
 
-                <div className="pt-2 border-t border-white/10 text-[11px] text-slate-300">
+                <div className="pt-2 border-t border-white/15 text-[11px] !text-slate-200">
                   <span className="font-semibold text-white">Higher scores</span> receive expedited screening and direct board review.
                 </div>
               </div>
 
               {/* Feature 3: Institutional Assurances */}
-              <div className="p-4 rounded-2xl bg-white/5 border border-white/10 text-xs text-slate-300 space-y-2">
+              <div className="p-4 sm:p-5 rounded-2xl bg-slate-950/80 backdrop-blur-xl border border-white/25 shadow-xl text-xs !text-slate-100 space-y-2">
                 <div className="flex items-center gap-2 text-white font-bold">
                   <ShieldCheck className="w-4 h-4 text-emerald-400" />
                   <span>Institutional Protections:</span>
                 </div>
-                <p className="leading-relaxed">
-                  • <strong>100% Equity-Free Pre-Incubation</strong> for student and faculty inventors.
+                <p className="!text-slate-100 leading-relaxed">
+                  • <strong className="text-white">100% Equity-Free Pre-Incubation</strong> for student and faculty inventors.
                 </p>
-                <p className="leading-relaxed">
-                  • <strong>IP Non-Disclosure:</strong> Confidential proposal screening protects patent disclosures.
+                <p className="!text-slate-100 leading-relaxed">
+                  • <strong className="text-white">IP Non-Disclosure:</strong> Confidential proposal screening protects patent disclosures.
                 </p>
-                <p className="leading-relaxed">
-                  • <strong>Inquiries:</strong> Email <a href="mailto:incubation@mamcet.edu.in" className="text-[#ff8097] underline">incubation@mamcet.edu.in</a>.
+                <p className="!text-slate-100 leading-relaxed">
+                  • <strong className="text-white">Inquiries:</strong> Email <a href="mailto:incubationmanager@mamcet.com" className="text-[#ff8097] hover:text-white underline font-semibold">incubationmanager@mamcet.com</a>.
                 </p>
               </div>
             </div>
@@ -1380,7 +1414,7 @@ export default function ApplyPage() {
               {/* =========================================================================
                   APPLICATION FAQ ACCORDION
                  ========================================================================= */}
-              <div className="p-6 sm:p-8 rounded-3xl bg-white/10 backdrop-blur-xl border border-white/20 shadow-xl space-y-4">
+              <div className="p-6 sm:p-8 rounded-3xl bg-slate-950/80 backdrop-blur-xl border border-white/25 shadow-2xl space-y-4">
                 <div className="flex items-center gap-2">
                   <HelpCircle className="w-5 h-5 text-[#ff8097]" />
                   <h3 className="text-lg font-bold text-white font-display">
