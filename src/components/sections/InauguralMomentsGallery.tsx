@@ -28,7 +28,7 @@ const INAUGURAL_PHOTOS: InauguralPhoto[] = [
     id: "inaug-2",
     title: "Foundation Board & Executive Steering Council",
     tag: "Leadership Launch",
-    image: "/images/incubation/team-of-incubation.jpeg",
+    image: "/images/incubation/incubation-centre.jpeg",
     caption:
       "MASTeR Incubation Foundation directors, MAMCET management trustees, and senior faculty directors at the inaugural ceremony.",
     date: "March 3, 2026",

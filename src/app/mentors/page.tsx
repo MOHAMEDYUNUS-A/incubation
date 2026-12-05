@@ -39,6 +39,7 @@ const REMOVED_MENTOR_NAME_KEYS = new Set([
   "drsravimaran",
   "sravimaran",
   "ravimaran",
+  "masterincubationcorecommittee",
 ]);
 
 const CORE_TEAM_NAME_KEYS = new Set([
@@ -157,6 +158,8 @@ export default function MentorsPage() {
         mentor.id === "m_hemalatha" ||
         mentor.id === "m_lilly" ||
         mentor.id === "m_ravimaran" ||
+        mentor.id === "m_team" ||
+        mentor.image.includes("team-of-incubation") ||
         CORE_TEAM_NAME_KEYS.has(normalizedKey) ||
         REMOVED_MENTOR_NAME_KEYS.has(normalizedKey)
       ) {
@@ -368,15 +371,22 @@ export default function MentorsPage() {
       </section>
 
       {/* =========================================================================
-          ALTERNATING LEFT / RIGHT EXECUTIVE MENTORS SHOWCASE (GSAP BIDIRECTIONAL)
+          ALTERNATING LEFT / RIGHT EXECUTIVE MENTORS SHOWCASE (PREMIUM BLUE GRADIENT)
          ========================================================================= */}
-      <section className="py-14 sm:py-20">
-        <div className="container max-w-7xl mx-auto px-4 sm:px-6">
+      <section className="relative py-16 sm:py-22 bg-gradient-to-b from-[#040e24] via-[#091e47] to-[#0d2a5c] overflow-hidden">
+        {/* Ambient Luminous Blue & Royal Rose Glows */}
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute -top-24 -left-24 w-[520px] h-[520px] rounded-full bg-sky-500/15 blur-3xl" />
+          <div className="absolute top-1/2 right-0 w-[480px] h-[480px] rounded-full bg-indigo-500/15 blur-3xl" />
+          <div className="absolute -bottom-24 left-1/3 w-[520px] h-[520px] rounded-full bg-[#772b38]/25 blur-3xl" />
+        </div>
+
+        <div className="relative z-10 max-w-[1380px] mx-auto px-4 sm:px-8">
           {filteredMentors.length === 0 ? (
-            <div className="text-center py-20 bg-white rounded-3xl border border-slate-200 p-8">
-              <Users className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-              <h3 className="text-lg font-bold text-slate-900">No mentors found</h3>
-              <p className="text-sm text-slate-500 mt-1 max-w-md mx-auto">
+            <div className="text-center py-20 bg-white/10 backdrop-blur-md rounded-3xl border border-white/20 p-8 text-white">
+              <Users className="w-12 h-12 text-sky-200 mx-auto mb-3" />
+              <h3 className="text-lg font-bold text-white">No mentors found</h3>
+              <p className="text-sm text-blue-100 mt-1 max-w-md mx-auto">
                 No mentor matches your current search or category filter. Try clearing filters to view all advisors.
               </p>
               <Button
@@ -386,30 +396,42 @@ export default function MentorsPage() {
                   setSearchTerm("");
                   setSelectedCategory("All Domains");
                 }}
-                className="mt-4 rounded-xl text-xs"
+                className="mt-4 rounded-xl text-xs bg-white text-[#0f2c59] border-white hover:bg-sky-50 cursor-pointer"
               >
                 Reset All Filters
               </Button>
             </div>
           ) : (
-            <div className="max-w-5xl mx-auto space-y-6 sm:space-y-8">
+            <div className="space-y-8 sm:space-y-10">
               {filteredMentors.map((mentor, idx) => {
-                // Row 0, 2, 4... -> Portrait Left (L->R), Content Right (R->L)
-                // Row 1, 3, 5... -> Content Left (L->R), Portrait Right (R->L)
+                // Row 0, 2, 4... -> Portrait Left (L->R), Content Right (R->L), Royal Blue Gradient
+                // Row 1, 3, 5... -> Content Left (L->R), Portrait Right (R->L), Imperial Crimson-Indigo Gradient
                 const isPhotoLeft = idx % 2 === 0;
                 const portraitPanelSide = isPhotoLeft ? "left" : "right";
                 const contentPanelSide = isPhotoLeft ? "right" : "left";
+
+                const cardThemeClass = isPhotoLeft
+                  ? "bg-gradient-to-r from-[#07193b] via-[#0e2d66] to-[#1a4794] border border-sky-400/25 shadow-[0_24px_60px_-15px_rgba(2,10,30,0.8)] hover:border-sky-300/50"
+                  : "bg-gradient-to-r from-[#4b162f] via-[#2b1a4d] to-[#0f2454] border border-rose-300/25 shadow-[0_24px_60px_-15px_rgba(2,10,30,0.8)] hover:border-rose-300/50";
+
+                const imageEdgeBlendClass = isPhotoLeft
+                  ? "bg-gradient-to-r from-transparent via-[#0b2554]/20 to-[#0d2a60]"
+                  : "bg-gradient-to-l from-transparent via-[#1c214f]/20 to-[#1e1f50]";
+
+                const imageBottomBlendClass = isPhotoLeft
+                  ? "bg-gradient-to-t from-[#07193b]/80 via-[#07193b]/15 to-transparent"
+                  : "bg-gradient-to-t from-[#0f2454]/80 via-[#0f2454]/15 to-transparent";
 
                 return (
                   <div
                     key={mentor.id}
                     data-mentor-row
-                    className="rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:shadow-lg hover:border-[#772b38]/25 overflow-hidden transition-shadow duration-300 grid grid-cols-1 md:grid-cols-12 items-stretch group"
+                    className={`rounded-3xl ${cardThemeClass} overflow-hidden transition-all duration-300 grid grid-cols-1 md:grid-cols-12 items-stretch group`}
                   >
-                    {/* Portrait Half (Inside Unified Card) */}
+                    {/* Portrait Half (Seamless Gradient Merge) */}
                     <div
                       data-mentor-panel={portraitPanelSide}
-                      className={`md:col-span-4 relative min-h-[260px] md:min-h-[275px] bg-slate-100 overflow-hidden ${
+                      className={`md:col-span-4 relative min-h-[290px] sm:min-h-[320px] md:min-h-[340px] overflow-hidden ${
                         isPhotoLeft ? "md:order-1" : "md:order-2"
                       }`}
                     >
@@ -421,36 +443,55 @@ export default function MentorsPage() {
                           (e.target as HTMLImageElement).src = "/logos/official-mif-logo.png";
                         }}
                       />
+                      {/* Edge & Bottom Gradients so photo blends cleanly into card gradient */}
+                      <div className={`hidden md:block absolute inset-y-0 ${isPhotoLeft ? "right-0" : "left-0"} w-28 pointer-events-none ${imageEdgeBlendClass}`} />
+                      <div className={`absolute inset-0 pointer-events-none ${imageBottomBlendClass}`} />
                     </div>
 
-                    {/* Content Half (Inside Unified Card) */}
+                    {/* Content Half (Seamless Luminous Gradient Text Area) */}
                     <div
                       data-mentor-panel={contentPanelSide}
-                      className={`md:col-span-8 p-6 sm:p-8 flex flex-col justify-center space-y-3 ${
+                      className={`md:col-span-8 p-6 sm:p-9 lg:p-11 flex flex-col justify-center space-y-4 ${
                         isPhotoLeft ? "md:order-2" : "md:order-1"
                       }`}
                     >
-                      <div className="space-y-1">
-                        <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#772b38]">
+                      <div className="space-y-1.5">
+                        <div
+                          className={`text-[11px] font-bold uppercase tracking-[0.16em] ${
+                            isPhotoLeft ? "text-sky-300" : "text-rose-200"
+                          }`}
+                        >
                           {mentor.organization}
                         </div>
 
-                        <h2 className="text-xl sm:text-2xl font-black text-slate-900 font-display tracking-tight leading-snug">
+                        <h2 className="text-2xl sm:text-3xl font-black !text-white font-display tracking-tight leading-snug drop-shadow-xs">
                           {mentor.name}
                         </h2>
 
-                        <div className="text-sm sm:text-base font-bold text-[#0f2c59]">
+                        <div
+                          className={`text-sm sm:text-base font-bold ${
+                            isPhotoLeft ? "text-sky-100" : "text-rose-100"
+                          }`}
+                        >
                           {mentor.role}
                         </div>
 
                         {mentor.qualifications && (
-                          <div className="text-xs font-semibold text-slate-500">
+                          <div
+                            className={`text-xs sm:text-sm font-semibold ${
+                              isPhotoLeft ? "text-blue-200/85" : "text-rose-200/80"
+                            }`}
+                          >
                             {mentor.qualifications}
                           </div>
                         )}
                       </div>
 
-                      <p className="text-sm text-slate-600 leading-relaxed font-normal">
+                      <p
+                        className={`text-sm sm:text-base leading-relaxed font-normal max-w-3xl ${
+                          isPhotoLeft ? "text-slate-200/95" : "text-rose-50/90"
+                        }`}
+                      >
                         {mentor.bio}
                       </p>
 
@@ -461,7 +502,11 @@ export default function MentorsPage() {
                         >
                           <Button
                             size="default"
-                            className="bg-[#0f2c59] hover:bg-[#772b38] text-white rounded-xl text-xs sm:text-sm font-semibold h-10 px-5 transition-colors shadow-xs cursor-pointer gap-2"
+                            className={
+                              isPhotoLeft
+                                ? "bg-gradient-to-r from-sky-400 via-cyan-300 to-blue-400 hover:from-white hover:to-sky-100 text-slate-950 rounded-xl text-xs sm:text-sm font-bold h-10 px-6 transition-all shadow-lg shadow-sky-500/20 cursor-pointer gap-2 border-0"
+                                : "bg-gradient-to-r from-[#ff8097] via-rose-400 to-amber-300 hover:from-white hover:to-rose-100 text-slate-950 rounded-xl text-xs sm:text-sm font-bold h-10 px-6 transition-all shadow-lg shadow-rose-500/20 cursor-pointer gap-2 border-0"
+                            }
                           >
                             <span>Request for Mentorship</span>
                             <ArrowRight className="w-4 h-4" />
@@ -473,7 +518,7 @@ export default function MentorsPage() {
                             href={mentor.linkedIn}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="h-10 px-4 rounded-xl border border-slate-200 inline-flex items-center gap-2 text-xs font-semibold text-slate-700 hover:text-[#0077b5] hover:border-[#0077b5]/30 hover:bg-blue-50/50 transition-colors"
+                            className="h-10 px-4 rounded-xl border border-white/25 bg-white/10 backdrop-blur-xs inline-flex items-center gap-2 text-xs font-semibold !text-white hover:bg-white/20 hover:border-white/45 transition-colors"
                             title="LinkedIn Profile"
                           >
                             <Linkedin className="w-4 h-4" />
@@ -600,104 +645,128 @@ export default function MentorsPage() {
       </section>
 
       {/* =========================================================================
-          OUR CORE TEAM (TWO SEPARATE COMPACT UNIFIED DIVS FOR SANTHOSH & HEMALATHA)
+          OUR CORE TEAM (TWO SEPARATE GRADIENT CARDS FOR SANTHOSH & HEMALATHA)
          ========================================================================= */}
-      <section className="py-14 sm:py-18 bg-white border-t border-slate-200/80">
-        <div className="container max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="max-w-2xl mx-auto text-center mb-10 sm:mb-12">
-            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 font-display tracking-tight">
-              Our Core <span className="text-[#772b38]">Team</span>
+      <section className="relative py-16 sm:py-22 bg-gradient-to-b from-[#040e24] via-[#091e47] to-[#0d2a5c] border-t border-white/10 overflow-hidden">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-0 left-1/4 w-[480px] h-[480px] rounded-full bg-sky-500/15 blur-3xl" />
+          <div className="absolute bottom-0 right-1/4 w-[480px] h-[480px] rounded-full bg-[#772b38]/25 blur-3xl" />
+        </div>
+
+        <div className="relative z-10 max-w-[1380px] mx-auto px-4 sm:px-8">
+          <div className="max-w-2xl mx-auto text-center mb-12 sm:mb-14">
+            <h2 className="text-3xl sm:text-4xl font-black !text-white font-display tracking-tight">
+              Our Core <span className="bg-gradient-to-r from-sky-300 to-[#ff8097] bg-clip-text text-transparent">Team</span>
             </h2>
-            <p className="text-sm sm:text-base text-slate-600 mt-2 font-normal leading-relaxed">
-              Incubation operations and technical coordination personnel guiding cohorts from intake to grant execution.
+            <p className="text-sm sm:text-base text-blue-100/90 mt-2.5 font-normal leading-relaxed">
+              Dedicated incubation management and technical coordination personnel guiding cohorts from intake to grant execution.
             </p>
           </div>
 
-          <div className="max-w-5xl mx-auto space-y-6 sm:space-y-8">
+          <div
+            data-mentor-row
+            className="grid grid-cols-1 md:grid-cols-2 gap-7 lg:gap-10"
+          >
             {coreTeamMembers.map((member, idx) => {
-              const isPhotoLeft = idx % 2 === 0;
-              const portraitPanelSide = isPhotoLeft ? "left" : "right";
-              const contentPanelSide = isPhotoLeft ? "right" : "left";
+              const isLeftCard = idx % 2 === 0;
+              const panelSide = isLeftCard ? "left" : "right";
+
+              const cardGradient = isLeftCard
+                ? "bg-gradient-to-b from-[#07193b] via-[#0d2d66] to-[#153f8a] border border-sky-400/25 shadow-[0_24px_60px_-15px_rgba(2,10,30,0.85)] hover:border-sky-300/50"
+                : "bg-gradient-to-b from-[#2f1230] via-[#1c1b4c] to-[#0e2657] border border-rose-300/25 shadow-[0_24px_60px_-15px_rgba(2,10,30,0.85)] hover:border-rose-300/50";
+
+              const imageBlendOverlay = isLeftCard
+                ? "bg-gradient-to-t from-[#0b2658] via-[#0b2658]/30 to-transparent"
+                : "bg-gradient-to-t from-[#24163e] via-[#24163e]/30 to-transparent";
 
               return (
                 <div
                   key={member.id}
-                  data-mentor-row
-                  className="rounded-2xl bg-slate-50/70 border border-slate-200/90 shadow-sm hover:shadow-lg hover:border-[#772b38]/25 overflow-hidden transition-shadow duration-300 grid grid-cols-1 md:grid-cols-12 items-stretch group"
+                  data-mentor-panel={panelSide}
+                  className={`rounded-3xl ${cardGradient} overflow-hidden flex flex-col justify-between transition-all duration-300 group`}
                 >
-                  {/* Portrait Half */}
-                  <div
-                    data-mentor-panel={portraitPanelSide}
-                    className={`md:col-span-4 relative min-h-[260px] md:min-h-[275px] bg-slate-100 overflow-hidden ${
-                      isPhotoLeft ? "md:order-1" : "md:order-2"
-                    }`}
-                  >
-                    <img
-                      src={member.image}
-                      alt={member.name}
-                      className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700 ease-out"
-                      onError={(e) => {
-                        (e.target as HTMLImageElement).src = "/logos/official-mif-logo.png";
-                      }}
-                    />
-                  </div>
-
-                  {/* Content Half */}
-                  <div
-                    data-mentor-panel={contentPanelSide}
-                    className={`md:col-span-8 p-6 sm:p-8 flex flex-col justify-center space-y-3 ${
-                      isPhotoLeft ? "md:order-2" : "md:order-1"
-                    }`}
-                  >
-                    <div className="space-y-1">
-                      <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#772b38]">
-                        {member.affiliation}
-                      </div>
-
-                      <h3 className="text-xl sm:text-2xl font-black text-slate-900 font-display tracking-tight leading-snug">
-                        {member.name}
-                      </h3>
-
-                      <div className="text-sm sm:text-base font-bold text-[#0f2c59]">
-                        {member.role}
-                      </div>
+                  <div>
+                    {/* Portrait with Smooth Gradient Blend into Card Content */}
+                    <div className="relative h-[320px] sm:h-[360px] w-full overflow-hidden">
+                      <img
+                        src={member.image}
+                        alt={member.name}
+                        className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700 ease-out"
+                        onError={(e) => {
+                          (e.target as HTMLImageElement).src = "/logos/official-mif-logo.png";
+                        }}
+                      />
+                      <div className={`absolute inset-0 pointer-events-none ${imageBlendOverlay}`} />
                     </div>
 
-                    <p className="text-sm text-slate-600 leading-relaxed font-normal">
-                      {member.bio}
-                    </p>
-
-                    {/* Direct Contact Channels */}
-                    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs sm:text-sm font-medium text-slate-600">
-                      <a
-                        href={`tel:${member.phone.replace(/\s+/g, "")}`}
-                        className="inline-flex items-center gap-1.5 hover:text-[#772b38] transition-colors"
-                      >
-                        <Phone className="w-3.5 h-3.5 text-[#772b38]" />
-                        <span>{member.phone}</span>
-                      </a>
-                      <a
-                        href={`mailto:${member.email}`}
-                        className="inline-flex items-center gap-1.5 hover:text-[#0f2c59] transition-colors"
-                      >
-                        <Mail className="w-3.5 h-3.5 text-[#0f2c59]" />
-                        <span>{member.email}</span>
-                      </a>
-                    </div>
-
-                    {/* Action Button */}
-                    <div className="pt-2">
-                      <Link
-                        href={`/contact?subject=${encodeURIComponent(`Request for Mentorship - ${member.name}`)}`}
-                      >
-                        <Button
-                          size="default"
-                          className="bg-[#0f2c59] hover:bg-[#772b38] text-white rounded-xl text-xs sm:text-sm font-semibold h-10 px-5 transition-colors shadow-xs cursor-pointer gap-2"
+                    {/* Content Body */}
+                    <div className="px-6 sm:px-8 pb-6 sm:pb-8 -mt-4 relative z-10 space-y-3">
+                      <div className="space-y-1">
+                        <div
+                          className={`text-[11px] font-bold uppercase tracking-[0.14em] ${
+                            isLeftCard ? "text-sky-300" : "text-rose-200"
+                          }`}
                         >
-                          <span>Request for Mentorship</span>
-                          <ArrowRight className="w-4 h-4" />
-                        </Button>
-                      </Link>
+                          {member.affiliation}
+                        </div>
+
+                        <h3 className="text-2xl sm:text-3xl font-black !text-white font-display tracking-tight leading-snug">
+                          {member.name}
+                        </h3>
+
+                        <div
+                          className={`text-sm sm:text-base font-bold ${
+                            isLeftCard ? "text-sky-100" : "text-rose-100"
+                          }`}
+                        >
+                          {member.role}
+                        </div>
+                      </div>
+
+                      <p
+                        className={`text-sm leading-relaxed font-normal ${
+                          isLeftCard ? "text-slate-200/95" : "text-rose-50/90"
+                        }`}
+                      >
+                        {member.bio}
+                      </p>
+
+                      {/* Direct Contact Channels */}
+                      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs sm:text-sm font-medium text-blue-100">
+                        <a
+                          href={`tel:${member.phone.replace(/\s+/g, "")}`}
+                          className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+                        >
+                          <Phone className={`w-3.5 h-3.5 ${isLeftCard ? "text-sky-300" : "text-rose-300"}`} />
+                          <span>{member.phone}</span>
+                        </a>
+                        <a
+                          href={`mailto:${member.email}`}
+                          className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+                        >
+                          <Mail className={`w-3.5 h-3.5 ${isLeftCard ? "text-sky-300" : "text-rose-300"}`} />
+                          <span>{member.email}</span>
+                        </a>
+                      </div>
+
+                      {/* Action Button */}
+                      <div className="pt-3">
+                        <Link
+                          href={`/contact?subject=${encodeURIComponent(`Request for Mentorship - ${member.name}`)}`}
+                        >
+                          <Button
+                            size="default"
+                            className={
+                              isLeftCard
+                                ? "bg-gradient-to-r from-sky-400 via-cyan-300 to-blue-400 hover:from-white hover:to-sky-100 text-slate-950 rounded-xl text-xs sm:text-sm font-bold h-10 px-6 transition-all shadow-lg shadow-sky-500/20 cursor-pointer gap-2 border-0"
+                                : "bg-gradient-to-r from-[#ff8097] via-rose-400 to-amber-300 hover:from-white hover:to-rose-100 text-slate-950 rounded-xl text-xs sm:text-sm font-bold h-10 px-6 transition-all shadow-lg shadow-rose-500/20 cursor-pointer gap-2 border-0"
+                            }
+                          >
+                            <span>Request for Mentorship</span>
+                            <ArrowRight className="w-4 h-4" />
+                          </Button>
+                        </Link>
+                      </div>
                     </div>
                   </div>
                 </div>

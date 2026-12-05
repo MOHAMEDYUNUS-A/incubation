@@ -489,17 +489,6 @@ export const MENTORS_LIST: MentorProfileItem[] = [
     linkedIn: "https://in.linkedin.com/in/master-incubation-foundation-02301b446",
     image: "/images/incubation/incubation-coordinator-hemalatha.jpeg",
   },
-  {
-    id: "m_team",
-    name: "MASTeR Incubation Core Committee",
-    role: "Multi-Disciplinary Mentoring Team",
-    organization: "MASTeR Incubation Foundation (MIF)",
-    category: "Incubation & Grants",
-    expertise: ["Incubation Governance", "Student Innovation", "Ecosystem Linkages", "MSME Scheme Screening"],
-    bio: "Dedicated multi-disciplinary team of faculty advisors, technical leads, and student coordinators driving entrepreneurship initiatives across MAMCET campus.",
-    linkedIn: "https://in.linkedin.com/in/master-incubation-foundation-02301b446",
-    image: "/images/incubation/team-of-incubation.jpeg",
-  },
 ];
 
 // Upcoming Events
@@ -690,7 +679,7 @@ export const SOCIAL_FEED_POSTS: SocialFeedItem[] = [
     date: "Ecosystem Milestone",
     title: "Strategic Collaboration with IIT Madras Incubation Cell (IITMIC)",
     content: "Our incubation initiative is a strategic evolution of MAMCET's ongoing alliance with the IIT Madras Incubation Cell (IITMIC). This partnership gives student founders in Central Tamil Nadu direct access to IITMIC deep-tech mentorship, investor syndicates, and rapid commercialization pathways.",
-    image: "/images/incubation/team-of-incubation.jpeg",
+    image: "/images/incubation/incubation-centre.jpeg",
     tags: ["IITMIC", "DeepTech", "TamilNaduStartups", "IITMadras", "ResearchTranslation"],
     url: "https://in.linkedin.com/in/master-incubation-foundation-02301b446",
     likes: "312+ Reactions",

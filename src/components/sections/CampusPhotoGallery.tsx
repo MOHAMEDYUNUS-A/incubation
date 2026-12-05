@@ -89,11 +89,11 @@ const DEFAULT_GALLERY_PHOTOS: GalleryPhoto[] = [
   },
   {
     id: "g5",
-    title: "MASTeR Incubation Core Committee",
+    title: "MASTeR Incubation Innovators & Mentors",
     category: "team",
     categoryLabel: "Foundation Leadership",
     image: "/images/incubation/main-student-hero-section.jpeg",
-    caption: "Dedicated faculty mentors, innovation directors, and advisory committee advancing entrepreneurship.",
+    caption: "Dedicated faculty mentors, innovation directors, and entrepreneurship coordinators advancing campus ventures.",
     location: "MAMCET Trichy",
   },
   {
