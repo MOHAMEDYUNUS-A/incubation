@@ -522,7 +522,7 @@ export const UPCOMING_EVENTS: EventItem[] = [
   },
 ];
 
-// Facilities at MAMCET
+// Workspaces & Engineering Laboratories at MAMCET
 export const FACILITIES_DATA: FacilityItem[] = [
   {
     id: "f1",
@@ -536,7 +536,7 @@ export const FACILITIES_DATA: FacilityItem[] = [
   {
     id: "f2",
     name: "IoT & Embedded Prototyping Lab",
-    category: "Hardware",
+    category: "Lab",
     description: "Equipped with digital storage oscilloscopes, logic analyzers, SMD soldering stations, and RF testing gear.",
     capacity: "30 Simultaneous Workbenches",
     specs: ["DSO & Waveform Generators", "Reflow Soldering Oven", "LoRa & BLE Development Kits", "Component Inventory Access"],
@@ -545,34 +545,16 @@ export const FACILITIES_DATA: FacilityItem[] = [
   {
     id: "f3",
     name: "Additive Manufacturing (3D Lab)",
-    category: "Fabrication",
+    category: "Lab",
     description: "Industrial FDM and SLA 3D printers, filament drying units, and post-processing finishing equipment.",
     capacity: "8 Rapid 3D Printers",
     specs: ["Carbon Fiber Filament Support", "0.05mm Layer Resolution", "CAD Workstations with SolidWorks", "Post-curing UV Chambers"],
     image: "/images/incubation/img-43.jpeg",
   },
   {
-    id: "f4",
-    name: "Executive Conference & Pitch Suite",
-    category: "Meeting",
-    description: "Acoustically treated conference room with interactive touch display, hybrid VC equipment, and presentation podium.",
-    capacity: "15-Seater Executive Boardroom",
-    specs: ["Zoom Rooms Integrated", "Video Conferencing Bar", "Wireless Screen Sharing", "Recording Facilities"],
-    image: "/images/incubation/image-3.jpeg",
-  },
-  {
-    id: "f5",
-    name: "MASTeR Incubation Centre",
-    category: "Centre Facility",
-    description: "Dedicated institutional incubator facility inaugurated under the auspices of the Government of Tamil Nadu and MAMCET.",
-    capacity: "4,000 Sq. Ft. Floor Area",
-    specs: ["Reception Desk", "Startup Intake Office", "StartupTN Desk", "Biometric Access"],
-    image: "/images/incubation/infrastructure.jpeg",
-  },
-  {
     id: "f6",
     name: "Hardware Engineering & Testing Bay",
-    category: "Engineering",
+    category: "Lab",
     description: "Multi-disciplinary testing facility for robotics, electronics design, and power telemetry prototypes.",
     capacity: "20 Workstations",
     specs: ["Benchtop DC Power Supplies", "Oscilloscopes", "Soldering Stations", "Safety Equipment"],
@@ -581,7 +563,7 @@ export const FACILITIES_DATA: FacilityItem[] = [
   {
     id: "f7",
     name: "Computer Science & Computing Lab",
-    category: "Computer Lab",
+    category: "Lab",
     description: "Dedicated high-capacity computing bays supporting AI/ML model prototyping, software engineering, and simulation workflows.",
     capacity: "60+ Computing Terminals",
     specs: ["Workstation Clusters", "High-Speed LAN", "AI & Software Toolchains", "Dedicated Coding Bays"],
@@ -590,7 +572,7 @@ export const FACILITIES_DATA: FacilityItem[] = [
   {
     id: "f8",
     name: "IT Software & Network Systems Lab",
-    category: "IT Lab",
+    category: "Lab",
     description: "Modern modular software development and enterprise networking studio for full-stack startup product engineering.",
     capacity: "40+ Developer Desks",
     specs: ["Cloud Dev Terminals", "Collaborative Pods", "Full-Stack Environments", "Gigabit Fiber"],
@@ -599,7 +581,7 @@ export const FACILITIES_DATA: FacilityItem[] = [
   {
     id: "f9",
     name: "ECE Embedded & Computing Lab",
-    category: "ECE Lab",
+    category: "Lab",
     description: "Electronics and Communication Engineering laboratory supporting embedded firmware, signal simulation, and circuit design.",
     capacity: "45+ Lab Terminals",
     specs: ["Embedded Toolchains", "Simulation Suites", "VLSI & DSP Tools", "Faculty Mentorship"],
@@ -608,7 +590,7 @@ export const FACILITIES_DATA: FacilityItem[] = [
   {
     id: "f10",
     name: "EEE Electrical Machines & Power Lab",
-    category: "EEE Lab",
+    category: "Lab",
     description: "Electrical and Electronics Engineering testing floor equipped for motor control, power electronics, and CleanTech validation.",
     capacity: "Power & Control Benches",
     specs: ["AC/DC Machine Benches", "Precision Analog Meters", "Rheostat Load Banks", "Power Telemetry Rigs"],
@@ -617,7 +599,7 @@ export const FACILITIES_DATA: FacilityItem[] = [
   {
     id: "f11",
     name: "Mechanical Testing & Fabrication Lab",
-    category: "Mechanical Lab",
+    category: "Lab",
     description: "Hands-on mechanical engineering testing, material inspection, and structural prototype validation laboratory.",
     capacity: "Fabrication & NDT Bays",
     specs: ["NDT Inspection Gear", "Material Testing Benches", "Mechanical Calibration", "CAD Support Stations"],

@@ -178,8 +178,16 @@ export default function Hero({ onOpenAI }: { onOpenAI?: () => void }) {
                 transition={{ duration: 0.3, ease: "easeOut" }}
                 className="text-xs sm:text-sm md:text-base text-slate-100 leading-relaxed font-medium max-w-2xl [text-shadow:_0_2px_8px_rgba(0,0,0,0.95),_0_4px_16px_rgba(0,0,0,0.85)]"
               >
-                <strong className="text-white font-bold [text-shadow:_0_2px_8px_rgba(0,0,0,1)]">MASTeR Incubation Foundation (MIF):</strong>{" "}
-                {activeSlide.narrative}
+                {activeSlide.narrative.startsWith("MASTeR Incubation Foundation") ? (
+                  activeSlide.narrative
+                ) : (
+                  <>
+                    <strong className="text-white font-bold [text-shadow:_0_2px_8px_rgba(0,0,0,1)]">
+                      MASTeR Incubation Foundation (MIF):
+                    </strong>{" "}
+                    {activeSlide.narrative}
+                  </>
+                )}
               </motion.p>
             </AnimatePresence>
           </div>
