@@ -158,15 +158,19 @@
 }
 
 .animate-marquee-ltr {
-  animation: marquee-ltr 35s linear infinite;
+  animation: marquee-ltr 38s linear infinite;
 }
 
 .animate-marquee-ltr-slow {
-  animation: marquee-ltr-slow 45s linear infinite;
+  animation: marquee-ltr-slow 48s linear infinite;
 }
 
 .animate-marquee-rtl {
   animation: marquee-rtl 40s linear infinite;
+}
+
+.animate-marquee-rtl-slow {
+  animation: marquee-rtl 48s linear infinite;
 }
 
 /* 3D Perspective & Card Flip Utilities */

@@ -14,6 +14,9 @@ import {
   Filter,
   Phone,
   Mail,
+  Pause,
+  Play,
+  LayoutGrid,
 } from "lucide-react";
 import { useSiteContent } from "@/context/ContentContext";
 import { Button } from "@/components/ui/button";
@@ -50,7 +53,8 @@ const REMOVED_MENTOR_NAME_KEYS = new Set([
   "sundararajan",
 ]);
 
-const REMOVED_MENTOR_PATTERN = /lilly\s*florence|ravimaran|core\s*committee|annamalai|meera\s*krishnan|sundararajan/i;
+const REMOVED_MENTOR_PATTERN =
+  /lilly\s*florence|ravimaran|core\s*committee|annamalai|meera\s*krishnan|sundararajan/i;
 
 const CORE_TEAM_NAME_KEYS = new Set([
   "mrmsanthoshkumar",
@@ -71,6 +75,136 @@ interface CoreTeamMember {
   email: string;
   tags: string[];
 }
+
+interface FacultyMentorItem {
+  id: string;
+  name: string;
+  role: string;
+  department: string;
+  image: string;
+}
+
+const INSTITUTIONAL_MENTORS: FacultyMentorItem[] = [
+  {
+    id: "fm_hemalatha_mba",
+    name: "Hemalatha",
+    role: "Director",
+    department: "Department of MBA · MAMCET",
+    image: "/images/mentors/faculty/hemalatha-mba-director.jpg",
+  },
+  {
+    id: "fm_senthil_mca",
+    name: "Senthil Kumar",
+    role: "Faculty Mentor",
+    department: "Department of MCA · MAMCET",
+    image: "/images/mentors/faculty/senthil-kumar-mca.jpg",
+  },
+  {
+    id: "fm_aswathy",
+    name: "Aswathy",
+    role: "Institutional Mentor",
+    department: "MAMCET Incubation Panel",
+    image: "/images/mentors/faculty/aswathy.jpg",
+  },
+  {
+    id: "fm_balamurugan",
+    name: "Balamurugan",
+    role: "Institutional Mentor",
+    department: "MAMCET Incubation Panel",
+    image: "/images/mentors/faculty/balamurugan.jpg",
+  },
+  {
+    id: "fm_jhansi_rani",
+    name: "Jhansi Rani",
+    role: "Institutional Mentor",
+    department: "MAMCET Incubation Panel",
+    image: "/images/mentors/faculty/jhansi-rani.jpg",
+  },
+  {
+    id: "fm_karthika",
+    name: "Karthika",
+    role: "Institutional Mentor",
+    department: "MAMCET Incubation Panel",
+    image: "/images/mentors/faculty/karthika.jpg",
+  },
+  {
+    id: "fm_kavitha",
+    name: "Kavitha",
+    role: "Institutional Mentor",
+    department: "MAMCET Incubation Panel",
+    image: "/images/mentors/faculty/kavitha.jpg",
+  },
+  {
+    id: "fm_lillypet",
+    name: "Lillypet",
+    role: "Institutional Mentor",
+    department: "MAMCET Incubation Panel",
+    image: "/images/mentors/faculty/lillypet.jpg",
+  },
+  {
+    id: "fm_madhumitha",
+    name: "Madhumitha",
+    role: "Institutional Mentor",
+    department: "MAMCET Incubation Panel",
+    image: "/images/mentors/faculty/madhumitha.jpg",
+  },
+  {
+    id: "fm_mayavel",
+    name: "Mayavel",
+    role: "Institutional Mentor",
+    department: "MAMCET Incubation Panel",
+    image: "/images/mentors/faculty/mayavel.jpg",
+  },
+  {
+    id: "fm_nagendran",
+    name: "Nagendran",
+    role: "Institutional Mentor",
+    department: "MAMCET Incubation Panel",
+    image: "/images/mentors/faculty/nagendran.jpg",
+  },
+  {
+    id: "fm_narmada",
+    name: "Narmada",
+    role: "Institutional Mentor",
+    department: "MAMCET Incubation Panel",
+    image: "/images/mentors/faculty/narmada.jpg",
+  },
+  {
+    id: "fm_raja",
+    name: "Raja",
+    role: "Institutional Mentor",
+    department: "MAMCET Incubation Panel",
+    image: "/images/mentors/faculty/raja.jpg",
+  },
+  {
+    id: "fm_roseline",
+    name: "Roseline",
+    role: "Institutional Mentor",
+    department: "MAMCET Incubation Panel",
+    image: "/images/mentors/faculty/roseline.jpg",
+  },
+  {
+    id: "fm_stephen",
+    name: "Stephen",
+    role: "Institutional Mentor",
+    department: "MAMCET Incubation Panel",
+    image: "/images/mentors/faculty/stephen.jpg",
+  },
+  {
+    id: "fm_vignesh",
+    name: "Vignesh",
+    role: "Institutional Mentor",
+    department: "MAMCET Incubation Panel",
+    image: "/images/mentors/faculty/vignesh.jpg",
+  },
+  {
+    id: "fm_vijay_anand",
+    name: "Vijay Anand",
+    role: "Institutional Mentor",
+    department: "MAMCET Incubation Panel",
+    image: "/images/mentors/faculty/vijay-anand.jpg",
+  },
+];
 
 const CORE_TEAM_DEFAULTS: CoreTeamMember[] = [
   {
@@ -97,11 +231,86 @@ const CORE_TEAM_DEFAULTS: CoreTeamMember[] = [
   },
 ];
 
+function FacultyMentorCard({
+  mentor,
+  tone = "blue",
+  compact = false,
+}: {
+  mentor: FacultyMentorItem;
+  tone?: "blue" | "crimson";
+  compact?: boolean;
+}) {
+  const isBlue = tone === "blue";
+  const cardColors = isBlue
+    ? "bg-gradient-to-b from-[#0d2654] to-[#081736] border-sky-400/20 hover:border-sky-300/65"
+    : "bg-gradient-to-b from-[#2f1536] via-[#181b47] to-[#0a1c42] border-rose-300/20 hover:border-rose-300/65";
+  const overlayGradient = isBlue
+    ? "from-[#081736] via-[#081736]/15 to-transparent"
+    : "from-[#0d193b] via-[#0d193b]/15 to-transparent";
+
+  return (
+    <Link
+      href={`/contact?subject=${encodeURIComponent(`Request for Mentorship - ${mentor.name}`)}`}
+      className={`group/card ${
+        compact ? "w-full" : "w-[215px] sm:w-[248px] shrink-0"
+      } rounded-2xl border overflow-hidden shadow-[0_18px_40px_-14px_rgba(2,10,30,0.85)] hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between ${cardColors}`}
+    >
+      <div className="relative aspect-[4/4.35] w-full overflow-hidden bg-slate-100">
+        <img
+          src={mentor.image}
+          alt={mentor.name}
+          loading="lazy"
+          decoding="async"
+          className="w-full h-full object-cover object-top scale-[1.03] group-hover/card:scale-[1.07] transition-transform duration-500 ease-out"
+          onError={(e) => {
+            (e.target as HTMLImageElement).src = "/logos/official-mif-logo.png";
+          }}
+        />
+        <div
+          className={`absolute inset-0 bg-gradient-to-t ${overlayGradient} pointer-events-none`}
+        />
+      </div>
+
+      <div className={`${compact ? "p-3.5 sm:p-4" : "p-4 sm:p-5"} -mt-3 relative z-10 space-y-1`}>
+        <div
+          className={`text-[10px] font-bold uppercase tracking-[0.14em] truncate ${
+            isBlue ? "text-sky-300" : "text-rose-200"
+          }`}
+        >
+          {mentor.role}
+        </div>
+        <h3 className="text-sm sm:text-base font-black !text-white font-display tracking-tight truncate">
+          {mentor.name}
+        </h3>
+        <p
+          className={`text-[11px] sm:text-xs truncate ${
+            isBlue ? "text-blue-100/80" : "text-rose-50/80"
+          }`}
+        >
+          {mentor.department}
+        </p>
+        {!compact && (
+          <div
+            className={`pt-2 flex items-center gap-1.5 text-[11px] font-bold opacity-85 group-hover/card:text-white group-hover/card:opacity-100 transition-colors ${
+              isBlue ? "text-sky-300" : "text-[#ff8097]"
+            }`}
+          >
+            <span>Request for Mentorship</span>
+            <ArrowRight className="w-3.5 h-3.5 group-hover/card:translate-x-0.5 transition-transform" />
+          </div>
+        )}
+      </div>
+    </Link>
+  );
+}
+
 export default function MentorsPage() {
   const { content } = useSiteContent();
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All Domains");
   const [mentorsList, setMentorsList] = useState<MentorProfileItem[]>(MENTORS_LIST);
+  const [marqueePaused, setMarqueePaused] = useState(false);
+  const [showAllPanelGrid, setShowAllPanelGrid] = useState(false);
   const directoryRef = useRef<HTMLDivElement>(null);
 
   const coreTeamMembers = useMemo<CoreTeamMember[]>(() => {
@@ -199,6 +408,20 @@ export default function MentorsPage() {
     });
   }, [mentorsList, searchTerm, selectedCategory]);
 
+  const filteredFacultyMentors = useMemo(() => {
+    const q = searchTerm.trim().toLowerCase();
+    if (!q) return INSTITUTIONAL_MENTORS;
+    return INSTITUTIONAL_MENTORS.filter(
+      (m) =>
+        m.name.toLowerCase().includes(q) ||
+        m.role.toLowerCase().includes(q) ||
+        m.department.toLowerCase().includes(q)
+    );
+  }, [searchTerm]);
+
+  const marqueeRow1 = useMemo(() => INSTITUTIONAL_MENTORS.slice(0, 9), []);
+  const marqueeRow2 = useMemo(() => INSTITUTIONAL_MENTORS.slice(9), []);
+
   // Bidirectional GSAP ScrollTrigger alternating Left-to-Right & Right-to-Left animations (reverses on scroll up)
   useEffect(() => {
     if (typeof window === "undefined" || !directoryRef.current) return;
@@ -287,8 +510,8 @@ export default function MentorsPage() {
          ========================================================================= */}
       <section className="relative py-14 sm:py-18 overflow-hidden bg-gradient-to-b from-white via-slate-50/80 to-slate-50 border-b border-slate-200/80">
         <div className="absolute inset-0 -z-10 pointer-events-none overflow-hidden">
-          <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#772b38]/5 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 left-1/3 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl" />
+          <div className="absolute -top-12 right-1/4 w-96 h-96 bg-[radial-gradient(circle,rgba(119,43,56,0.08),transparent_70%)] rounded-full" />
+          <div className="absolute -bottom-12 left-1/3 w-96 h-96 bg-[radial-gradient(circle,rgba(59,130,246,0.08),transparent_70%)] rounded-full" />
         </div>
 
         <div className="container max-w-7xl mx-auto px-4 sm:px-6">
@@ -314,19 +537,19 @@ export default function MentorsPage() {
 
           {/* Impact Metrics Row */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-10 pt-8 border-t border-slate-200/80">
-            <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
+            <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-[#0f2c59]/30 transition-colors">
               <div className="text-2xl sm:text-3xl font-black text-slate-900 font-display">24+</div>
               <div className="text-xs font-semibold text-slate-500 mt-0.5">Empaneled Mentors</div>
             </div>
-            <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
+            <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-[#772b38]/30 transition-colors">
               <div className="text-2xl sm:text-3xl font-black text-[#772b38] font-display">100+</div>
               <div className="text-xs font-semibold text-slate-500 mt-0.5">1-on-1 Clinic Hours</div>
             </div>
-            <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
+            <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-[#0f2c59]/30 transition-colors">
               <div className="text-2xl sm:text-3xl font-black text-slate-900 font-display">₹15L</div>
               <div className="text-xs font-semibold text-slate-500 mt-0.5">MSME &amp; TANSEED Support</div>
             </div>
-            <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
+            <div className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-blue-600/30 transition-colors">
               <div className="text-2xl sm:text-3xl font-black text-blue-700 font-display">8+</div>
               <div className="text-xs font-semibold text-slate-500 mt-0.5">Bilateral Industry MoUs</div>
             </div>
@@ -344,7 +567,7 @@ export default function MentorsPage() {
               <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
               <Input
                 type="text"
-                placeholder="Search mentors by name, designation, or expertise..."
+                placeholder="Search mentors by name, designation, or department..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className="pl-10 pr-4 py-2 text-sm bg-slate-50 border-slate-200 focus:bg-white rounded-xl h-11"
@@ -385,174 +608,285 @@ export default function MentorsPage() {
       </section>
 
       {/* =========================================================================
-          ALTERNATING LEFT / RIGHT EXECUTIVE MENTORS SHOWCASE (PREMIUM BLUE GRADIENT)
+          01. ALTERNATING LEFT / RIGHT EXECUTIVE MENTORS SHOWCASE
          ========================================================================= */}
-      <section className="relative py-16 sm:py-22 bg-gradient-to-b from-[#040e24] via-[#091e47] to-[#0d2a5c] overflow-hidden">
-        {/* Ambient Luminous Blue & Royal Rose Glows */}
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute -top-24 -left-24 w-[520px] h-[520px] rounded-full bg-sky-500/15 blur-3xl" />
-          <div className="absolute top-1/2 right-0 w-[480px] h-[480px] rounded-full bg-indigo-500/15 blur-3xl" />
-          <div className="absolute -bottom-24 left-1/3 w-[520px] h-[520px] rounded-full bg-[#772b38]/25 blur-3xl" />
-        </div>
+      {(filteredMentors.length > 0 || filteredFacultyMentors.length === 0) && (
+        <section className="relative py-16 sm:py-22 bg-gradient-to-b from-[#040e24] via-[#091e47] to-[#0d2a5c] overflow-hidden">
+          <div className="absolute inset-0 pointer-events-none">
+            <div className="absolute -top-24 -left-24 w-[520px] h-[520px] rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.16),transparent_70%)]" />
+            <div className="absolute top-1/2 right-0 w-[480px] h-[480px] rounded-full bg-[radial-gradient(circle,rgba(99,102,241,0.16),transparent_70%)]" />
+            <div className="absolute -bottom-24 left-1/3 w-[520px] h-[520px] rounded-full bg-[radial-gradient(circle,rgba(119,43,56,0.24),transparent_70%)]" />
+          </div>
 
-        <div className="relative z-10 max-w-[1380px] mx-auto px-4 sm:px-8">
-          {filteredMentors.length === 0 ? (
-            <div className="text-center py-20 bg-white/10 backdrop-blur-md rounded-3xl border border-white/20 p-8 text-white">
-              <Users className="w-12 h-12 text-sky-200 mx-auto mb-3" />
-              <h3 className="text-lg font-bold text-white">No mentors found</h3>
-              <p className="text-sm text-blue-100 mt-1 max-w-md mx-auto">
-                No mentor matches your current search or category filter. Try clearing filters to view all advisors.
-              </p>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => {
-                  setSearchTerm("");
-                  setSelectedCategory("All Domains");
-                }}
-                className="mt-4 rounded-xl text-xs bg-white text-[#0f2c59] border-white hover:bg-sky-50 cursor-pointer"
-              >
-                Reset All Filters
-              </Button>
-            </div>
-          ) : (
-            <div className="space-y-8 sm:space-y-10">
-              {filteredMentors.map((mentor, idx) => {
-                // Row 0, 2, 4... -> Portrait Left (L->R), Content Right (R->L), Royal Blue Gradient
-                // Row 1, 3, 5... -> Content Left (L->R), Portrait Right (R->L), Imperial Crimson-Indigo Gradient
-                const isPhotoLeft = idx % 2 === 0;
-                const portraitPanelSide = isPhotoLeft ? "left" : "right";
-                const contentPanelSide = isPhotoLeft ? "right" : "left";
+          <div className="relative z-10 max-w-[1380px] mx-auto px-4 sm:px-8">
+            {filteredMentors.length === 0 ? (
+              <div className="text-center py-20 bg-white/10 rounded-3xl border border-white/20 p-8 text-white">
+                <Users className="w-12 h-12 text-sky-200 mx-auto mb-3" />
+                <h3 className="text-lg font-bold text-white">No mentors found</h3>
+                <p className="text-sm text-blue-100 mt-1 max-w-md mx-auto">
+                  No mentor matches your current search or category filter. Try clearing filters to view all advisors.
+                </p>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    setSearchTerm("");
+                    setSelectedCategory("All Domains");
+                  }}
+                  className="mt-4 rounded-xl text-xs bg-white text-[#0f2c59] border-white hover:bg-sky-50 cursor-pointer"
+                >
+                  Reset All Filters
+                </Button>
+              </div>
+            ) : (
+              <div className="space-y-8 sm:space-y-10">
+                {filteredMentors.map((mentor, idx) => {
+                  const isPhotoLeft = idx % 2 === 0;
+                  const portraitPanelSide = isPhotoLeft ? "left" : "right";
+                  const contentPanelSide = isPhotoLeft ? "right" : "left";
 
-                const cardThemeClass = isPhotoLeft
-                  ? "bg-gradient-to-r from-[#07193b] via-[#0e2d66] to-[#1a4794] border border-sky-400/25 shadow-[0_24px_60px_-15px_rgba(2,10,30,0.8)] hover:border-sky-300/50"
-                  : "bg-gradient-to-r from-[#4b162f] via-[#2b1a4d] to-[#0f2454] border border-rose-300/25 shadow-[0_24px_60px_-15px_rgba(2,10,30,0.8)] hover:border-rose-300/50";
+                  const cardThemeClass = isPhotoLeft
+                    ? "bg-gradient-to-r from-[#07193b] via-[#0e2d66] to-[#1a4794] border border-sky-400/25 shadow-[0_24px_60px_-15px_rgba(2,10,30,0.8)] hover:border-sky-300/50"
+                    : "bg-gradient-to-r from-[#4b162f] via-[#2b1a4d] to-[#0f2454] border border-rose-300/25 shadow-[0_24px_60px_-15px_rgba(2,10,30,0.8)] hover:border-rose-300/50";
 
-                const imageEdgeBlendClass = isPhotoLeft
-                  ? "bg-gradient-to-r from-transparent via-[#0b2554]/20 to-[#0d2a60]"
-                  : "bg-gradient-to-l from-transparent via-[#1c214f]/20 to-[#1e1f50]";
+                  const imageEdgeBlendClass = isPhotoLeft
+                    ? "bg-gradient-to-r from-transparent via-[#0b2554]/20 to-[#0d2a60]"
+                    : "bg-gradient-to-l from-transparent via-[#1c214f]/20 to-[#1e1f50]";
 
-                const imageBottomBlendClass = isPhotoLeft
-                  ? "bg-gradient-to-t from-[#07193b]/80 via-[#07193b]/15 to-transparent"
-                  : "bg-gradient-to-t from-[#0f2454]/80 via-[#0f2454]/15 to-transparent";
+                  const imageBottomBlendClass = isPhotoLeft
+                    ? "bg-gradient-to-t from-[#07193b]/80 via-[#07193b]/15 to-transparent"
+                    : "bg-gradient-to-t from-[#0f2454]/80 via-[#0f2454]/15 to-transparent";
 
-                return (
-                  <div
-                    key={mentor.id}
-                    data-mentor-row
-                    className={`rounded-3xl ${cardThemeClass} overflow-hidden transition-all duration-300 grid grid-cols-1 md:grid-cols-12 items-stretch group`}
-                  >
-                    {/* Portrait Half (Seamless Gradient Merge) */}
+                  return (
                     <div
-                      data-mentor-panel={portraitPanelSide}
-                      className={`md:col-span-4 relative aspect-[4/4.2] md:aspect-auto md:min-h-[340px] overflow-hidden ${
-                        isPhotoLeft ? "md:order-1" : "md:order-2"
-                      }`}
+                      key={mentor.id}
+                      data-mentor-row
+                      className={`rounded-3xl ${cardThemeClass} overflow-hidden transition-all duration-300 grid grid-cols-1 md:grid-cols-12 items-stretch group`}
                     >
-                      <img
-                        src={mentor.image}
-                        alt={mentor.name}
-                        loading={idx === 0 ? "eager" : "lazy"}
-                        decoding="async"
-                        className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700 ease-out"
-                        onError={(e) => {
-                          (e.target as HTMLImageElement).src = "/logos/official-mif-logo.png";
-                        }}
-                      />
-                      {/* Edge & Bottom Gradients so photo blends cleanly into card gradient */}
-                      <div className={`hidden md:block absolute inset-y-0 ${isPhotoLeft ? "right-0" : "left-0"} w-28 pointer-events-none ${imageEdgeBlendClass}`} />
-                      <div className={`absolute inset-0 pointer-events-none ${imageBottomBlendClass}`} />
-                    </div>
-
-                    {/* Content Half (Seamless Luminous Gradient Text Area) */}
-                    <div
-                      data-mentor-panel={contentPanelSide}
-                      className={`md:col-span-8 p-6 sm:p-9 lg:p-11 flex flex-col justify-center space-y-4 ${
-                        isPhotoLeft ? "md:order-2" : "md:order-1"
-                      }`}
-                    >
-                      <div className="space-y-1.5">
-                        <div
-                          className={`text-[11px] font-bold uppercase tracking-[0.16em] ${
-                            isPhotoLeft ? "text-sky-300" : "text-rose-200"
-                          }`}
-                        >
-                          {mentor.organization}
-                        </div>
-
-                        <h2 className="text-2xl sm:text-3xl font-black !text-white font-display tracking-tight leading-snug drop-shadow-xs">
-                          {mentor.name}
-                        </h2>
-
-                        <div
-                          className={`text-sm sm:text-base font-bold ${
-                            isPhotoLeft ? "text-sky-100" : "text-rose-100"
-                          }`}
-                        >
-                          {mentor.role}
-                        </div>
-
-                        {mentor.qualifications && (
-                          <div
-                            className={`text-xs sm:text-sm font-semibold ${
-                              isPhotoLeft ? "text-blue-200/85" : "text-rose-200/80"
-                            }`}
-                          >
-                            {mentor.qualifications}
-                          </div>
-                        )}
-                      </div>
-
-                      <p
-                        className={`text-sm sm:text-base leading-relaxed font-normal max-w-3xl ${
-                          isPhotoLeft ? "text-slate-200/95" : "text-rose-50/90"
+                      <div
+                        data-mentor-panel={portraitPanelSide}
+                        className={`md:col-span-4 relative aspect-[4/4.2] md:aspect-auto md:min-h-[340px] overflow-hidden ${
+                          isPhotoLeft ? "md:order-1" : "md:order-2"
                         }`}
                       >
-                        {mentor.bio}
-                      </p>
+                        <img
+                          src={mentor.image}
+                          alt={mentor.name}
+                          loading={idx === 0 ? "eager" : "lazy"}
+                          decoding="async"
+                          className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700 ease-out"
+                          onError={(e) => {
+                            (e.target as HTMLImageElement).src = "/logos/official-mif-logo.png";
+                          }}
+                        />
+                        <div
+                          className={`hidden md:block absolute inset-y-0 ${
+                            isPhotoLeft ? "right-0" : "left-0"
+                          } w-28 pointer-events-none ${imageEdgeBlendClass}`}
+                        />
+                        <div className={`absolute inset-0 pointer-events-none ${imageBottomBlendClass}`} />
+                      </div>
 
-                      {/* Action Buttons */}
-                      <div className="pt-2 flex flex-wrap items-center gap-3">
-                        <Link
-                          href={`/contact?subject=${encodeURIComponent(`Request for Mentorship - ${mentor.name}`)}`}
+                      <div
+                        data-mentor-panel={contentPanelSide}
+                        className={`md:col-span-8 p-6 sm:p-9 lg:p-11 flex flex-col justify-center space-y-4 ${
+                          isPhotoLeft ? "md:order-2" : "md:order-1"
+                        }`}
+                      >
+                        <div className="space-y-1.5">
+                          <div
+                            className={`text-[11px] font-bold uppercase tracking-[0.16em] ${
+                              isPhotoLeft ? "text-sky-300" : "text-rose-200"
+                            }`}
+                          >
+                            {mentor.organization}
+                          </div>
+
+                          <h2 className="text-2xl sm:text-3xl font-black !text-white font-display tracking-tight leading-snug drop-shadow-xs">
+                            {mentor.name}
+                          </h2>
+
+                          <div
+                            className={`text-sm sm:text-base font-bold ${
+                              isPhotoLeft ? "text-sky-100" : "text-rose-100"
+                            }`}
+                          >
+                            {mentor.role}
+                          </div>
+
+                          {mentor.qualifications && (
+                            <div
+                              className={`text-xs sm:text-sm font-semibold ${
+                                isPhotoLeft ? "text-blue-200/85" : "text-rose-200/80"
+                              }`}
+                            >
+                              {mentor.qualifications}
+                            </div>
+                          )}
+                        </div>
+
+                        <p
+                          className={`text-sm sm:text-base leading-relaxed font-normal max-w-3xl ${
+                            isPhotoLeft ? "text-slate-200/95" : "text-rose-50/90"
+                          }`}
                         >
-                          <Button
-                            size="default"
-                            className={
-                              isPhotoLeft
-                                ? "bg-gradient-to-r from-sky-400 via-cyan-300 to-blue-400 hover:from-white hover:to-sky-100 text-slate-950 rounded-xl text-xs sm:text-sm font-bold h-10 px-6 transition-all shadow-lg shadow-sky-500/20 cursor-pointer gap-2 border-0"
-                                : "bg-gradient-to-r from-[#ff8097] via-rose-400 to-amber-300 hover:from-white hover:to-rose-100 text-slate-950 rounded-xl text-xs sm:text-sm font-bold h-10 px-6 transition-all shadow-lg shadow-rose-500/20 cursor-pointer gap-2 border-0"
-                            }
-                          >
-                            <span>Request for Mentorship</span>
-                            <ArrowRight className="w-4 h-4" />
-                          </Button>
-                        </Link>
+                          {mentor.bio}
+                        </p>
 
-                        {mentor.linkedIn && (
-                          <a
-                            href={mentor.linkedIn}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="h-10 px-4 rounded-xl border border-white/25 bg-white/10 backdrop-blur-xs inline-flex items-center gap-2 text-xs font-semibold !text-white hover:bg-white/20 hover:border-white/45 transition-colors"
-                            title="LinkedIn Profile"
+                        <div className="pt-2 flex flex-wrap items-center gap-3">
+                          <Link
+                            href={`/contact?subject=${encodeURIComponent(`Request for Mentorship - ${mentor.name}`)}`}
                           >
-                            <Linkedin className="w-4 h-4" />
-                            <span>LinkedIn</span>
-                          </a>
-                        )}
+                            <Button
+                              size="default"
+                              className={
+                                isPhotoLeft
+                                  ? "bg-gradient-to-r from-sky-400 via-cyan-300 to-blue-400 hover:from-white hover:to-sky-100 text-slate-950 rounded-xl text-xs sm:text-sm font-bold h-10 px-6 transition-all shadow-lg shadow-sky-500/20 cursor-pointer gap-2 border-0"
+                                  : "bg-gradient-to-r from-[#ff8097] via-rose-400 to-amber-300 hover:from-white hover:to-rose-100 text-slate-950 rounded-xl text-xs sm:text-sm font-bold h-10 px-6 transition-all shadow-lg shadow-rose-500/20 cursor-pointer gap-2 border-0"
+                              }
+                            >
+                              <span>Request for Mentorship</span>
+                              <ArrowRight className="w-4 h-4" />
+                            </Button>
+                          </Link>
+
+                          {mentor.linkedIn && (
+                            <a
+                              href={mentor.linkedIn}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="h-10 px-4 rounded-xl border border-white/25 bg-white/10 backdrop-blur-xs inline-flex items-center gap-2 text-xs font-semibold !text-white hover:bg-white/20 hover:border-white/45 transition-colors"
+                              title="LinkedIn Profile"
+                            >
+                              <Linkedin className="w-4 h-4" />
+                              <span>LinkedIn</span>
+                            </a>
+                          )}
+                        </div>
                       </div>
                     </div>
-                  </div>
-                );
-              })}
-            </div>
-          )}
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+
+      {/* =========================================================================
+          02. INSTITUTIONAL MENTOR PANEL (DUAL-TRACK RUNNING MARQUEE SHOWCASE)
+         ========================================================================= */}
+      <section className="relative py-16 sm:py-22 bg-gradient-to-b from-[#071636] via-[#051029] to-[#08193d] border-t border-sky-400/15 overflow-hidden">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-0 left-1/4 w-[520px] h-[520px] rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.12),transparent_70%)]" />
+          <div className="absolute bottom-0 right-1/4 w-[520px] h-[520px] rounded-full bg-[radial-gradient(circle,rgba(119,43,56,0.2),transparent_70%)]" />
         </div>
+
+        <div className="relative z-10 max-w-[1380px] mx-auto px-4 sm:px-8 mb-10 sm:mb-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="max-w-2xl space-y-2.5">
+              <div className="text-[11px] font-bold uppercase tracking-[0.18em] text-sky-300">
+                Faculty &amp; Domain Advisors
+              </div>
+              <h2 className="text-3xl sm:text-4xl font-black !text-white font-display tracking-tight">
+                Institutional{" "}
+                <span className="bg-gradient-to-r from-sky-300 to-[#ff8097] bg-clip-text text-transparent">
+                  Mentor Panel
+                </span>
+              </h2>
+              <p className="text-sm sm:text-base text-blue-100/90 font-normal leading-relaxed">
+                Dedicated academic directors and faculty mentors guiding MAMCET innovators across research validation, business strategy, and engineering execution.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              {!showAllPanelGrid && searchTerm.trim() === "" && (
+                <button
+                  type="button"
+                  onClick={() => setMarqueePaused((p) => !p)}
+                  className="inline-flex items-center gap-2 px-4 h-10 rounded-xl border border-white/20 bg-white/10 hover:bg-white/20 text-white text-xs font-semibold transition-colors cursor-pointer"
+                >
+                  {marqueePaused ? (
+                    <Play className="w-3.5 h-3.5 text-sky-300" />
+                  ) : (
+                    <Pause className="w-3.5 h-3.5 text-sky-300" />
+                  )}
+                  <span>{marqueePaused ? "Resume Reel" : "Pause Reel"}</span>
+                </button>
+              )}
+
+              <button
+                type="button"
+                onClick={() => setShowAllPanelGrid((prev) => !prev)}
+                className="inline-flex items-center gap-2 px-4 h-10 rounded-xl bg-gradient-to-r from-sky-400 via-cyan-300 to-blue-400 hover:from-white hover:to-sky-100 text-slate-950 text-xs font-bold transition-all shadow-lg shadow-sky-500/20 cursor-pointer"
+              >
+                <LayoutGrid className="w-3.5 h-3.5" />
+                <span>
+                  {showAllPanelGrid ? "Running Marquee View" : `View All (${INSTITUTIONAL_MENTORS.length})`}
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {showAllPanelGrid || searchTerm.trim() !== "" ? (
+          <div className="relative z-10 max-w-[1380px] mx-auto px-4 sm:px-8">
+            {filteredFacultyMentors.length === 0 ? (
+              <div className="text-center py-10 rounded-2xl bg-white/5 border border-white/15 text-blue-100 text-sm">
+                No faculty panel mentors matched &ldquo;{searchTerm}&rdquo;.
+              </div>
+            ) : (
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 sm:gap-5">
+                {filteredFacultyMentors.map((mentor, idx) => (
+                  <FacultyMentorCard
+                    key={mentor.id}
+                    mentor={mentor}
+                    tone={idx % 2 === 0 ? "blue" : "crimson"}
+                    compact
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+        ) : (
+          <div className="relative w-full space-y-6 sm:space-y-8 overflow-hidden group/marquee">
+            {/* Soft Left & Right Edge Fade Masks */}
+            <div className="absolute inset-y-0 left-0 w-10 sm:w-28 bg-gradient-to-r from-[#051029] via-[#051029]/85 to-transparent z-20 pointer-events-none" />
+            <div className="absolute inset-y-0 right-0 w-10 sm:w-28 bg-gradient-to-l from-[#051029] via-[#051029]/85 to-transparent z-20 pointer-events-none" />
+
+            {/* Row 1: Flowing Left -> Right */}
+            <div
+              style={{ animationPlayState: marqueePaused ? "paused" : undefined }}
+              className="flex w-max gap-5 sm:gap-6 animate-marquee-ltr-slow group-hover/marquee:[animation-play-state:paused]"
+            >
+              {[...marqueeRow1, ...marqueeRow1].map((mentor, idx) => (
+                <FacultyMentorCard
+                  key={`mr1-${mentor.id}-${idx}`}
+                  mentor={mentor}
+                  tone="blue"
+                />
+              ))}
+            </div>
+
+            {/* Row 2: Flowing Right -> Left */}
+            <div
+              style={{ animationPlayState: marqueePaused ? "paused" : undefined }}
+              className="flex w-max gap-5 sm:gap-6 animate-marquee-rtl-slow group-hover/marquee:[animation-play-state:paused]"
+            >
+              {[...marqueeRow2, ...marqueeRow2].map((mentor, idx) => (
+                <FacultyMentorCard
+                  key={`mr2-${mentor.id}-${idx}`}
+                  mentor={mentor}
+                  tone="crimson"
+                />
+              ))}
+            </div>
+          </div>
+        )}
       </section>
 
       {/* =========================================================================
-          MIF MENTORSHIP FRAMEWORK (4 STRUCTURED PILLARS)
+          03. MIF MENTORSHIP FRAMEWORK (4 STRUCTURED PILLARS)
          ========================================================================= */}
       <section className="py-16 bg-white border-y border-slate-200/80">
         <div className="container max-w-7xl mx-auto px-4 sm:px-6">
@@ -566,7 +900,7 @@ export default function MentorsPage() {
           </FadeUp>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="p-6 rounded-3xl bg-slate-50 border border-slate-200/90 shadow-2xs hover:shadow-md transition-shadow">
+            <div className="p-6 rounded-3xl bg-slate-50 border border-slate-200/90 shadow-2xs hover:shadow-md hover:-translate-y-1 transition-all duration-300">
               <div className="w-10 h-10 rounded-2xl bg-rose-50 text-[#772b38] border border-rose-200/80 flex items-center justify-center font-bold text-sm mb-4">
                 01
               </div>
@@ -578,7 +912,7 @@ export default function MentorsPage() {
               </p>
             </div>
 
-            <div className="p-6 rounded-3xl bg-slate-50 border border-slate-200/90 shadow-2xs hover:shadow-md transition-shadow">
+            <div className="p-6 rounded-3xl bg-slate-50 border border-slate-200/90 shadow-2xs hover:shadow-md hover:-translate-y-1 transition-all duration-300">
               <div className="w-10 h-10 rounded-2xl bg-blue-50 text-blue-700 border border-blue-200/80 flex items-center justify-center font-bold text-sm mb-4">
                 02
               </div>
@@ -590,7 +924,7 @@ export default function MentorsPage() {
               </p>
             </div>
 
-            <div className="p-6 rounded-3xl bg-slate-50 border border-slate-200/90 shadow-2xs hover:shadow-md transition-shadow">
+            <div className="p-6 rounded-3xl bg-slate-50 border border-slate-200/90 shadow-2xs hover:shadow-md hover:-translate-y-1 transition-all duration-300">
               <div className="w-10 h-10 rounded-2xl bg-amber-50 text-amber-700 border border-amber-200/80 flex items-center justify-center font-bold text-sm mb-4">
                 03
               </div>
@@ -602,7 +936,7 @@ export default function MentorsPage() {
               </p>
             </div>
 
-            <div className="p-6 rounded-3xl bg-slate-50 border border-slate-200/90 shadow-2xs hover:shadow-md transition-shadow">
+            <div className="p-6 rounded-3xl bg-slate-50 border border-slate-200/90 shadow-2xs hover:shadow-md hover:-translate-y-1 transition-all duration-300">
               <div className="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-700 border border-emerald-200/80 flex items-center justify-center font-bold text-sm mb-4">
                 04
               </div>
@@ -618,7 +952,7 @@ export default function MentorsPage() {
       </section>
 
       {/* =========================================================================
-          JOIN AS A MENTOR CTA BANNER
+          04. JOIN AS A MENTOR CTA BANNER
          ========================================================================= */}
       <section className="py-16">
         <div className="container max-w-7xl mx-auto px-4 sm:px-6">
@@ -661,12 +995,12 @@ export default function MentorsPage() {
       </section>
 
       {/* =========================================================================
-          OUR CORE TEAM (TWO SEPARATE FULL-WIDTH ALTERNATING GRADIENT CARDS)
+          05. OUR CORE TEAM (TWO SEPARATE FULL-WIDTH ALTERNATING GRADIENT CARDS)
          ========================================================================= */}
       <section className="relative py-16 sm:py-22 bg-gradient-to-b from-[#040e24] via-[#091e47] to-[#0d2a5c] border-t border-white/10 overflow-hidden">
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-0 left-1/4 w-[480px] h-[480px] rounded-full bg-sky-500/15 blur-3xl" />
-          <div className="absolute bottom-0 right-1/4 w-[480px] h-[480px] rounded-full bg-[#772b38]/25 blur-3xl" />
+          <div className="absolute top-0 left-1/4 w-[480px] h-[480px] rounded-full bg-[radial-gradient(circle,rgba(56,189,248,0.16),transparent_70%)]" />
+          <div className="absolute bottom-0 right-1/4 w-[480px] h-[480px] rounded-full bg-[radial-gradient(circle,rgba(119,43,56,0.24),transparent_70%)]" />
         </div>
 
         <div className="relative z-10 max-w-[1380px] mx-auto px-4 sm:px-8">
@@ -681,8 +1015,6 @@ export default function MentorsPage() {
 
           <div className="space-y-8 sm:space-y-10">
             {coreTeamMembers.map((member, idx) => {
-              // Row 0 (Santhosh) -> Portrait Left (L->R), Content Right (R->L), Royal Sapphire Blue Gradient
-              // Row 1 (Hemalatha) -> Content Left (L->R), Portrait Right (R->L), Imperial Crimson-Indigo Gradient
               const isPhotoLeft = idx % 2 === 0;
               const portraitPanelSide = isPhotoLeft ? "left" : "right";
               const contentPanelSide = isPhotoLeft ? "right" : "left";
@@ -705,7 +1037,6 @@ export default function MentorsPage() {
                   data-mentor-row
                   className={`rounded-3xl ${cardThemeClass} overflow-hidden transition-all duration-300 grid grid-cols-1 md:grid-cols-12 items-stretch group`}
                 >
-                  {/* Portrait Half (Seamless Gradient Merge) */}
                   <div
                     data-mentor-panel={portraitPanelSide}
                     className={`md:col-span-4 relative aspect-[4/4.2] md:aspect-auto md:min-h-[340px] overflow-hidden ${
@@ -730,7 +1061,6 @@ export default function MentorsPage() {
                     <div className={`absolute inset-0 pointer-events-none ${imageBottomBlendClass}`} />
                   </div>
 
-                  {/* Content Half (Seamless Luminous Gradient Text Area) */}
                   <div
                     data-mentor-panel={contentPanelSide}
                     className={`md:col-span-8 p-6 sm:p-9 lg:p-11 flex flex-col justify-center space-y-4 ${
@@ -767,7 +1097,6 @@ export default function MentorsPage() {
                       {member.bio}
                     </p>
 
-                    {/* Direct Contact Channels */}
                     <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs sm:text-sm font-medium text-blue-100">
                       <a
                         href={`tel:${member.phone.replace(/\s+/g, "")}`}
@@ -785,7 +1114,6 @@ export default function MentorsPage() {
                       </a>
                     </div>
 
-                    {/* Action Button */}
                     <div className="pt-2">
                       <Link
                         href={`/contact?subject=${encodeURIComponent(`Request for Mentorship - ${member.name}`)}`}
