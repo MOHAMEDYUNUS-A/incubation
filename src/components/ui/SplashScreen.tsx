@@ -126,25 +126,26 @@ export default function SplashScreen({ onZoomStart, onComplete }: SplashScreenPr
             animate={
               isZooming
                 ? {
-                    scale: prefersReducedMotion ? 1 : 1.12,
-                    opacity: 0,
-                    transition: { duration: 0.34, ease: [0.22, 1, 0.36, 1] },
-                  }
+                  scale: prefersReducedMotion ? 1 : 1.12,
+                  opacity: 0,
+                  transition: { duration: 0.34, ease: [0.22, 1, 0.36, 1] },
+                }
                 : {
-                    scale: 1,
-                    opacity: 1,
-                    transition: { duration: 0.28, ease: "easeOut" },
-                  }
+                  scale: 1,
+                  opacity: 1,
+                  transition: { duration: 0.28, ease: "easeOut" },
+                }
             }
             style={{ willChange: "transform, opacity" }}
             className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-white border border-slate-200/90 shadow-lg flex items-center justify-center p-3.5"
           >
             <Image
-              src="/images/mif-logo.png"
+              src="/logos/official-mif-logo.png"
               alt="MASTeR Incubation Foundation Logo"
               width={96}
               height={96}
               priority
+              unoptimized
               className="w-full h-full object-contain"
             />
           </motion.div>

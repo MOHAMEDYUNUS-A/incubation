@@ -159,6 +159,7 @@ export default function Navbar() {
               <span className="h-3 w-px bg-slate-800 hidden lg:inline" />
               <Link
                 href="/admin"
+                prefetch={false}
                 className="inline-flex items-center gap-1.5 hover:text-white font-medium transition-all text-[10px] px-2.5 py-0.5 rounded-full bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700/60 shrink-0"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
