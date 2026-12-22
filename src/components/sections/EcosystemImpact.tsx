@@ -6,13 +6,11 @@ import {
   Users2,
   Handshake,
   Award,
-  Sparkles,
-  FileCheck,
-  Building,
   GraduationCap,
   TrendingUp,
   Cpu,
   Globe2,
+  Briefcase,
 } from "lucide-react";
 import { FadeUp, ZoomIn, XYZCard, RevealLeft, RevealRight } from "@/components/animations/LightAnimations";
 import RunningCount from "@/components/ui/RunningCount";
@@ -81,7 +79,7 @@ const RUNNING_IMPACT_METRICS: ImpactItem[] = [
     suffix: "+",
     label: "Investors & Angels on Network",
     sub: "Active angel syndicates, venture funds & seed mentors",
-    icon: Sparkles,
+    icon: Briefcase,
     color: "text-rose-600 bg-rose-50 border-rose-200",
   },
   {

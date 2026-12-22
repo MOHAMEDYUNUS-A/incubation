@@ -3,7 +3,6 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import {
-  Sparkles,
   Award,
   ArrowRight,
   TrendingUp,
@@ -50,7 +49,7 @@ export default function SuccessStoriesIndexPage() {
         <FadeUp>
           <div className="bg-white border border-slate-200 rounded-3xl p-8 max-w-lg text-center shadow-xl space-y-4">
             <div className="w-16 h-16 bg-rose-50 text-[#772b38] rounded-2xl flex items-center justify-center mx-auto border border-rose-200/60">
-              <Sparkles className="w-8 h-8" />
+              <Award className="w-8 h-8" />
             </div>
             <h2 className="text-2xl font-black text-slate-900 font-display">Ecosystem Portal Under Maintenance</h2>
             <p className="text-sm text-slate-500 leading-relaxed">

@@ -80,6 +80,7 @@ export default function Footer() {
                   <img
                     src="/images/qr-instagram.png"
                     alt="Instagram QR"
+                    loading="lazy"
                     className="w-14 h-14 object-contain rounded-lg group-hover:scale-105 transition-transform"
                   />
                   <span className="text-[10px] font-bold text-slate-300 group-hover:text-pink-400 mt-1 flex items-center gap-1">
@@ -97,6 +98,7 @@ export default function Footer() {
                   <img
                     src="/images/qr-linkedin.png"
                     alt="LinkedIn QR"
+                    loading="lazy"
                     className="w-14 h-14 object-contain rounded-lg group-hover:scale-105 transition-transform"
                   />
                   <span className="text-[10px] font-bold text-slate-300 group-hover:text-blue-400 mt-1 flex items-center gap-1">
@@ -114,73 +116,73 @@ export default function Footer() {
             </h4>
             <ul className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs">
               <li>
-                <Link href="/" className="hover:text-rose-300 transition-colors">
+                <Link href="/" prefetch={false} className="hover:text-rose-300 transition-colors">
                   Home
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-rose-300 transition-colors">
+                <Link href="/about" prefetch={false} className="hover:text-rose-300 transition-colors">
                   About Foundation
                 </Link>
               </li>
               <li>
-                <Link href="/mentors" className="text-[#ff8097] hover:text-white font-semibold transition-colors flex items-center gap-1">
+                <Link href="/mentors" prefetch={false} className="text-[#ff8097] hover:text-white font-semibold transition-colors flex items-center gap-1">
                   <span>Our Mentors</span>
                   <ArrowRight className="w-2.5 h-2.5" />
                 </Link>
               </li>
               <li>
-                <Link href="/leadership" className="hover:text-rose-300 transition-colors">
+                <Link href="/leadership" prefetch={false} className="hover:text-rose-300 transition-colors">
                   Leadership Council
                 </Link>
               </li>
               <li>
-                <Link href="/impact" className="hover:text-rose-300 transition-colors">
+                <Link href="/impact" prefetch={false} className="hover:text-rose-300 transition-colors">
                   Ecosystem Impact
                 </Link>
               </li>
               <li>
-                <Link href="/focus-areas" className="hover:text-rose-300 transition-colors">
+                <Link href="/focus-areas" prefetch={false} className="hover:text-rose-300 transition-colors">
                   7 Focus Areas
                 </Link>
               </li>
               <li>
-                <Link href="/programs" className="hover:text-rose-300 transition-colors">
+                <Link href="/programs" prefetch={false} className="hover:text-rose-300 transition-colors">
                   4-Stage Pathway
                 </Link>
               </li>
               <li>
-                <Link href="/facilities" className="hover:text-rose-300 transition-colors">
+                <Link href="/facilities" prefetch={false} className="hover:text-rose-300 transition-colors">
                   4,000 Sq. Ft. Facility
                 </Link>
               </li>
               <li>
-                <Link href="/startups" className="hover:text-rose-300 transition-colors">
+                <Link href="/startups" prefetch={false} className="hover:text-rose-300 transition-colors">
                   Startup Directory
                 </Link>
               </li>
               <li>
-                <Link href="/success-stories" className="hover:text-rose-300 transition-colors">
+                <Link href="/success-stories" prefetch={false} className="hover:text-rose-300 transition-colors">
                   Success Stories
                 </Link>
               </li>
               <li>
-                <Link href="/alumni" className="hover:text-rose-300 transition-colors">
+                <Link href="/alumni" prefetch={false} className="hover:text-rose-300 transition-colors">
                   Alumni Guild
                 </Link>
               </li>
               <li>
-                <Link href="/apply" className="hover:text-rose-300 transition-colors">
+                <Link href="/apply" prefetch={false} className="hover:text-rose-300 transition-colors">
                   Apply for Cohort
                 </Link>
               </li>
               <li>
-                <Link href="/apply/status" className="hover:text-rose-300 transition-colors">
+                <Link href="/apply/status" prefetch={false} className="hover:text-rose-300 transition-colors">
                   Track Application
                 </Link>
               </li>
               <li>
-                <Link href="/events" className="hover:text-rose-300 transition-colors">
+                <Link href="/events" prefetch={false} className="hover:text-rose-300 transition-colors">
                   Events & Bootcamps
                 </Link>
               </li>

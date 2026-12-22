@@ -17,7 +17,6 @@ import {
   AlertCircle,
   Mail,
   Search,
-  Sparkles,
   ShieldCheck,
   Cpu,
   Zap,
@@ -533,7 +532,7 @@ export default function ApplyPage() {
               onClick={() => setShowCriteriaModal(true)}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/25 text-xs font-bold text-white transition-all shadow-sm hover:scale-[1.02] cursor-pointer"
             >
-              <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+              <Award className="w-3.5 h-3.5 text-amber-300" />
               <span>Review 4-Pillar Screening Rubric</span>
             </button>
           </div>
@@ -707,7 +706,7 @@ export default function ApplyPage() {
               <div className="p-5 sm:p-6 rounded-3xl bg-slate-950/92 border border-white/25 shadow-2xl space-y-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-amber-300" />
+                    <CheckCircle2 className="w-4 h-4 text-amber-300" />
                     <span className="text-xs font-bold uppercase tracking-wider text-white">
                       Readiness Score
                     </span>

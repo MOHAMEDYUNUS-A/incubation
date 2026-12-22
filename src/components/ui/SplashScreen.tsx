@@ -1,287 +1,187 @@
 "use client";
 
 import React, { useState, useEffect, useCallback, useRef } from "react";
-import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import Image from "next/image";
 
 interface SplashScreenProps {
   onZoomStart?: () => void;
   onComplete?: () => void;
 }
 
-export default function SplashScreen({ onZoomStart, onComplete }: SplashScreenProps) {
-  const [phase, setPhase] = useState<"loading" | "zooming" | "complete">("loading");
-  const [progress, setProgress] = useState(0);
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
-  const zoomTimerRef = useRef<NodeJS.Timeout | null>(null);
+const SPLASH_SESSION_KEY = "mif_splash_viewed";
 
-  // Check reduced motion preference and lock body scroll on mount
+export default function SplashScreen({ onZoomStart, onComplete }: SplashScreenProps) {
+  const prefersReducedMotion = useReducedMotion();
+  const [phase, setPhase] = useState<"loading" | "zooming" | "complete">("loading");
+  const zoomTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const holdTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const phaseRef = useRef<"loading" | "zooming" | "complete">("loading");
+
+  const unlockScroll = useCallback(() => {
+    if (typeof document !== "undefined") {
+      document.body.style.overflow = "";
+    }
+  }, []);
+
+  const finishImmediately = useCallback(() => {
+    phaseRef.current = "complete";
+    setPhase("complete");
+    unlockScroll();
+    onComplete?.();
+  }, [onComplete, unlockScroll]);
+
+  const startZoom = useCallback(() => {
+    if (phaseRef.current !== "loading") return;
+    phaseRef.current = "zooming";
+    setPhase("zooming");
+
+    try {
+      sessionStorage.setItem(SPLASH_SESSION_KEY, "1");
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
+
+    onZoomStart?.();
+
+    const zoomDuration = prefersReducedMotion ? 180 : 380;
+    zoomTimerRef.current = setTimeout(() => {
+      phaseRef.current = "complete";
+      setPhase("complete");
+      unlockScroll();
+      onComplete?.();
+    }, zoomDuration);
+  }, [prefersReducedMotion, onZoomStart, onComplete, unlockScroll]);
+
   useEffect(() => {
     if (typeof window === "undefined") return;
 
-    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setPrefersReducedMotion(mediaQuery.matches);
+    const params = new URLSearchParams(window.location.search);
+    const shouldSkipParam = params.get("skip_splash") === "true";
 
-    const handleMotionChange = (e: MediaQueryListEvent) => {
-      setPrefersReducedMotion(e.matches);
-    };
-    mediaQuery.addEventListener("change", handleMotionChange);
-
-    // Optional query param ?skip_splash=true for CI or fast bypass
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get("skip_splash") === "true") {
-      setPhase("complete");
-      if (onComplete) onComplete();
-      return () => mediaQuery.removeEventListener("change", handleMotionChange);
+    let alreadyViewed = false;
+    try {
+      alreadyViewed = sessionStorage.getItem(SPLASH_SESSION_KEY) === "1";
+    } catch {
+      alreadyViewed = false;
     }
 
-    // Lock body scroll while splash is active
+    if (shouldSkipParam || alreadyViewed) {
+      finishImmediately();
+      return;
+    }
+
     document.body.style.overflow = "hidden";
 
-    return () => {
-      mediaQuery.removeEventListener("change", handleMotionChange);
-      document.body.style.overflow = "";
-      if (zoomTimerRef.current) {
-        clearTimeout(zoomTimerRef.current);
-      }
-    };
-  }, [onComplete]);
+    const conn = (navigator as unknown as { connection?: { effectiveType?: string } }).connection;
+    const isSlow = conn?.effectiveType === "2g" || conn?.effectiveType === "slow-2g";
+    const holdDuration = prefersReducedMotion ? 220 : isSlow ? 420 : 620;
 
-  // Trigger smooth dramatic zoom transition out
-  const startZoom = useCallback(() => {
-    if (phase !== "loading") return;
-
-    try {
-      sessionStorage.setItem("mif_splash_viewed", "1");
-    } catch {
-      // ignore
-    }
-
-    setPhase("zooming");
-    if (onZoomStart) {
-      onZoomStart();
-    }
-
-    const zoomDuration = prefersReducedMotion ? 300 : 700;
-    zoomTimerRef.current = setTimeout(() => {
-      setPhase("complete");
-      document.body.style.overflow = "";
-      if (onComplete) {
-        onComplete();
-      }
-    }, zoomDuration);
-  }, [phase, prefersReducedMotion, onZoomStart, onComplete]);
-
-  // Dynamic Progress Hold (Smooth & Responsive, never gets stuck)
-  useEffect(() => {
-    if (phase !== "loading") return;
-
-    const nav = typeof navigator !== "undefined" ? (navigator as any) : null;
-    const isSlow =
-      nav?.connection?.saveData ||
-      nav?.connection?.effectiveType === "2g" ||
-      nav?.connection?.effectiveType === "slow-2g";
-
-    // Adaptive duration: 1.0s on slow connections, 1.5s standard
-    const HOLD_DURATION = isSlow ? 1000 : 1500;
-    const startTime = Date.now();
-
-    const safetyTimer = setTimeout(() => {
+    holdTimerRef.current = setTimeout(() => {
       startZoom();
-    }, isSlow ? 1500 : 2000);
-
-    const interval = setInterval(() => {
-      const elapsed = Date.now() - startTime;
-      const pct = Math.min(Math.round((elapsed / HOLD_DURATION) * 100), 100);
-      setProgress(pct);
-
-      if (elapsed >= HOLD_DURATION) {
-        clearInterval(interval);
-        clearTimeout(safetyTimer);
-        startZoom();
-      }
-    }, 20);
+    }, holdDuration);
 
     return () => {
-      clearInterval(interval);
-      clearTimeout(safetyTimer);
+      if (holdTimerRef.current) clearTimeout(holdTimerRef.current);
+      if (zoomTimerRef.current) clearTimeout(zoomTimerRef.current);
+      unlockScroll();
     };
-  }, [phase, startZoom]);
+  }, [prefersReducedMotion, finishImmediately, startZoom, unlockScroll]);
 
-  // Keyboard shortcut: Escape or click to skip immediately
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && phase === "loading") {
+  const handleKeyDown = useCallback(
+    (e: React.KeyboardEvent) => {
+      if (e.key === "Escape" || e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
         startZoom();
       }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [phase, startZoom]);
+    },
+    [startZoom]
+  );
 
-  if (phase === "complete") {
-    return null;
-  }
+  if (phase === "complete") return null;
 
   const isZooming = phase === "zooming";
 
   return (
-    <motion.div
-      key="master-incubation-splash"
-      initial={{ opacity: 1 }}
-      animate={{
-        opacity: isZooming ? 0 : 1,
-        transition: {
-          duration: prefersReducedMotion ? 0.3 : 0.65,
-          ease: [0.4, 0, 0.2, 1],
-        },
-      }}
-      className="fixed inset-0 z-[9999] flex items-center justify-center bg-white overflow-hidden select-none cursor-pointer"
-      role="dialog"
-      aria-label="MASTeR Incubation Foundation"
-      onClick={startZoom}
-    >
-      {/* Pure White Background with Subtle Light Radial Diffusion */}
-      <div className="absolute inset-0 bg-white pointer-events-none" />
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(119,43,56,0.05)_0%,rgba(255,255,255,0.8)_50%,#ffffff_100%)] pointer-events-none" />
-
-      {/* Top Right Minimal Skip Button */}
-      <motion.button
-        initial={{ opacity: 0, y: -6 }}
-        animate={{ opacity: isZooming ? 0 : 1, y: isZooming ? -6 : 0 }}
-        transition={{ duration: 0.3, delay: 0.2 }}
-        onClick={(e) => {
-          e.stopPropagation();
-          startZoom();
-        }}
-        className="absolute top-6 right-6 z-20 px-3.5 py-1.5 rounded-full bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 hover:text-slate-900 border border-slate-200 shadow-sm flex items-center gap-1.5 transition-all cursor-pointer"
-        aria-label="Skip to portal"
+    <AnimatePresence>
+      <motion.div
+        key="mif-splash-overlay"
+        role="dialog"
+        aria-modal="true"
+        aria-label="MASTeR Incubation Foundation Loading Screen"
+        tabIndex={0}
+        onKeyDown={handleKeyDown}
+        onClick={startZoom}
+        initial={{ opacity: 1 }}
+        animate={isZooming ? { opacity: 0 } : { opacity: 1 }}
+        transition={{ duration: prefersReducedMotion ? 0.18 : 0.38, ease: [0.22, 1, 0.36, 1] }}
+        style={{ willChange: "opacity" }}
+        className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#f8fafc] overflow-hidden select-none outline-none cursor-pointer"
       >
-        <span>Enter Portal</span>
-        <ArrowRight className="w-3.5 h-3.5 text-[#772b38]" />
-      </motion.button>
-
-      {/* Elegant Concentric Ambient Rings - Expands Dramatically on Zoom */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-        <motion.div
-          animate={{
-            scale: isZooming ? (prefersReducedMotion ? 1 : 22) : [1, 1.06, 1],
-            opacity: isZooming ? 0 : [0.35, 0.6, 0.35],
-          }}
-          transition={{
-            scale: isZooming
-              ? { duration: 0.65, ease: [0.65, 0, 0.35, 1] }
-              : { duration: 3.5, repeat: Infinity, ease: "easeInOut" },
-            opacity: isZooming
-              ? { duration: 0.45 }
-              : { duration: 3.5, repeat: Infinity, ease: "easeInOut" },
-          }}
-          className="w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] rounded-full border border-[#772b38]/15"
-        />
-        <motion.div
-          animate={{
-            scale: isZooming ? (prefersReducedMotion ? 1 : 26) : [1, 1.1, 1],
-            opacity: isZooming ? 0 : [0.2, 0.4, 0.2],
-          }}
-          transition={{
-            scale: isZooming
-              ? { duration: 0.65, ease: [0.65, 0, 0.35, 1] }
-              : { duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 0.3 },
-            opacity: isZooming
-              ? { duration: 0.45 }
-              : { duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 0.3 },
-          }}
-          className="w-[450px] h-[450px] sm:w-[580px] sm:h-[580px] rounded-full border border-slate-200/60"
-        />
-      </div>
-
-      {/* Central Content Container */}
-      <div className="relative z-10 flex flex-col items-center justify-center p-6 max-w-xl text-center">
-        {/* Central Official Logo Card with Zoom-In Portal Effect */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.88 }}
-          animate={
-            isZooming
-              ? {
-                  scale: prefersReducedMotion ? 1 : 24,
-                  opacity: [1, 0.85, 0],
-                  filter: prefersReducedMotion ? "none" : ["blur(0px)", "blur(2px)", "blur(14px)"],
-                  transition: {
-                    duration: prefersReducedMotion ? 0.35 : 0.75,
-                    ease: [0.65, 0, 0.35, 1],
-                  },
-                }
-              : {
-                  scale: 1,
-                  opacity: 1,
-                  filter: "blur(0px)",
-                  y: [0, -3, 0],
-                  transition: {
-                    duration: 0.5,
-                    ease: "easeOut",
-                    y: { duration: 3, repeat: Infinity, ease: "easeInOut" },
-                  },
-                }
-          }
-          style={{ willChange: "transform, opacity", transformOrigin: "center center" }}
-          className="relative mb-8 cursor-pointer"
-          title="Click to enter portal"
-        >
-          {/* Soft Ambient Halo */}
-          <div className="absolute -inset-6 rounded-full bg-gradient-to-r from-[#772b38]/15 via-rose-200/25 to-[#0f2c59]/15 blur-2xl opacity-80 pointer-events-none" />
-
-          {/* Clean Pristine Logo Card on Pure White */}
-          <div className="relative w-36 h-36 sm:w-44 sm:h-44 rounded-3xl bg-white p-5 sm:p-6 flex items-center justify-center border border-slate-200/90 shadow-[0_20px_50px_rgba(15,44,89,0.08),0_10px_25px_rgba(119,43,56,0.06)]">
-            <img
-              src="/logos/official-mif-logo.png"
-              alt="MASTeR Incubation Foundation"
+        {/* Subtle crisp architectural ring */}
+        <div className="relative mb-6 flex items-center justify-center">
+          <div className="absolute -inset-4 rounded-full border border-[#0f2c59]/10 pointer-events-none" />
+          <motion.div
+            initial={{ opacity: 0, scale: 0.94 }}
+            animate={
+              isZooming
+                ? {
+                    scale: prefersReducedMotion ? 1 : 1.12,
+                    opacity: 0,
+                    transition: { duration: 0.34, ease: [0.22, 1, 0.36, 1] },
+                  }
+                : {
+                    scale: 1,
+                    opacity: 1,
+                    transition: { duration: 0.28, ease: "easeOut" },
+                  }
+            }
+            style={{ willChange: "transform, opacity" }}
+            className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-white border border-slate-200/90 shadow-lg flex items-center justify-center p-3.5"
+          >
+            <Image
+              src="/images/mif-logo.png"
+              alt="MASTeR Incubation Foundation Logo"
+              width={96}
+              height={96}
+              priority
               className="w-full h-full object-contain"
             />
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
 
-        {/* Brand Heading - Contains ONLY (MASTeR Incubation Foundation) */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{
-            opacity: isZooming ? 0 : 1,
-            y: isZooming ? 12 : 0,
-          }}
-          transition={{
-            duration: isZooming ? 0.25 : 0.45,
-            ease: "easeOut",
-            delay: isZooming ? 0 : 0.15,
-          }}
-          className="pointer-events-none"
-        >
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight font-display text-slate-900 leading-tight">
-            MAST<span className="text-[#772b38]">e</span>R{" "}
-            <span className="text-[#0f2c59]">Incubation Foundation</span>
-          </h1>
-        </motion.div>
+        {/* Title & Subtitle */}
+        <div className="text-center px-6 space-y-1.5 mb-5">
+          <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#772b38]">
+            StartupTN Pre-Incubation Centre
+          </p>
+          <h2 className="text-lg sm:text-xl font-extrabold tracking-tight text-[#0f2c59] font-display">
+            MASTeR Incubation Foundation
+          </h2>
+        </div>
 
-        {/* Sleek Minimalist 2px Progress Line */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{
-            opacity: isZooming ? 0 : 1,
-            y: isZooming ? 8 : 0,
+        {/* Single GPU-composited progress bar (zero interval re-renders) */}
+        <div className="w-44 h-1 rounded-full bg-slate-200 overflow-hidden mb-5">
+          <motion.div
+            initial={{ scaleX: 0 }}
+            animate={{ scaleX: 1 }}
+            transition={{ duration: prefersReducedMotion ? 0.2 : 0.6, ease: [0.22, 1, 0.36, 1] }}
+            style={{ transformOrigin: "left center", willChange: "transform" }}
+            className="w-full h-full bg-gradient-to-r from-[#0f2c59] via-[#772b38] to-[#0f2c59]"
+          />
+        </div>
+
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            startZoom();
           }}
-          transition={{
-            duration: isZooming ? 0.2 : 0.3,
-            ease: "easeOut",
-            delay: isZooming ? 0 : 0.25,
-          }}
-          className="w-full max-w-xs mt-8 pointer-events-none"
+          className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 hover:text-[#0f2c59] transition-colors px-3 py-1 rounded-full hover:bg-slate-200/60"
         >
-          <div className="w-full h-1 bg-slate-100 rounded-full overflow-hidden border border-slate-200/80">
-            <motion.div
-              className="h-full bg-gradient-to-r from-[#772b38] via-[#0f2c59] to-[#ff8097] rounded-full transition-all duration-100"
-              style={{ width: `${progress}%` }}
-            />
-          </div>
-        </motion.div>
-      </div>
-    </motion.div>
+          Skip Intro →
+        </button>
+      </motion.div>
+    </AnimatePresence>
   );
 }

@@ -91,10 +91,10 @@ export default function DisruptiveEpicenter() {
 
   return (
     <section className="py-20 sm:py-28 bg-white relative overflow-hidden">
-      {/* Ambient Background Radial Glows */}
+      {/* Subtle Radial Background Accents (Zero GPU blur overhead) */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-10 right-10 w-[450px] h-[450px] bg-blue-100/40 rounded-full blur-3xl -z-10" />
-        <div className="absolute bottom-10 left-10 w-[450px] h-[450px] bg-red-100/35 rounded-full blur-3xl -z-10" />
+        <div className="absolute top-10 right-10 w-[450px] h-[450px] bg-[radial-gradient(circle,rgba(219,234,254,0.45),transparent_70%)] -z-10" />
+        <div className="absolute bottom-10 left-10 w-[450px] h-[450px] bg-[radial-gradient(circle,rgba(254,226,226,0.4),transparent_70%)] -z-10" />
       </div>
 
       <div className="container max-w-7xl mx-auto px-4 sm:px-6 relative z-10">

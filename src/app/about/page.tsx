@@ -12,7 +12,6 @@ import {
   Landmark,
   MapPin,
   Building2,
-  Sparkles,
   Phone,
   Mail,
   CheckCircle2,
@@ -173,7 +172,7 @@ export default function AboutPage() {
                         <span>NISP Aligned Policy</span>
                       </div>
                       <div className="flex items-center gap-1.5 font-semibold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-full border border-blue-200/70">
-                        <Sparkles className="w-3.5 h-3.5 text-blue-600" />
+                        <Lightbulb className="w-3.5 h-3.5 text-blue-600" />
                         <span>Higher Education Innovation</span>
                       </div>
                     </div>

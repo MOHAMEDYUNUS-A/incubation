@@ -1,13 +1,13 @@
 import React from "react";
 import Link from "next/link";
-import { Home, Sparkles } from "lucide-react";
+import { Home, Compass } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function NotFound() {
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center px-4 text-center">
       <div className="w-16 h-16 rounded-2xl bg-[#772b38]/10 text-[#772b38] flex items-center justify-center mx-auto mb-6 shadow-xs">
-        <Sparkles className="w-8 h-8" />
+        <Compass className="w-8 h-8" />
       </div>
       <span className="text-xs font-mono font-bold text-[#772b38] uppercase tracking-widest block mb-2">
         404 · PAGE NOT FOUND

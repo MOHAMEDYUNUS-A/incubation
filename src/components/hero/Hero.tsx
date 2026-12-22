@@ -4,7 +4,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { useSiteContent } from "@/context/ContentContext";
-import { Sparkles, ArrowRight } from "lucide-react";
+import { Bot, ArrowRight } from "lucide-react";
 
 interface HeroSlide {
   image: string;
@@ -232,7 +232,7 @@ export default function Hero({ onOpenAI }: { onOpenAI?: () => void }) {
                 onClick={onOpenAI}
                 className="bg-slate-900/80 hover:bg-slate-900 text-cyan-300 hover:text-cyan-200 font-bold text-xs sm:text-sm px-5 h-12 sm:h-13 rounded-full border border-cyan-400/40 hover:border-cyan-400 backdrop-blur-md shadow-md hidden sm:inline-flex items-center gap-2 transition-all duration-200 hover:scale-[1.03] cursor-pointer"
               >
-                <Sparkles className="w-4 h-4 text-cyan-400" />
+                <Bot className="w-4 h-4 text-cyan-400" />
                 <span>AI Diagnostic</span>
               </button>
             )}

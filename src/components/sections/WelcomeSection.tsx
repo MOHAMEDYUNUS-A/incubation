@@ -154,7 +154,7 @@ export default function WelcomeSection() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
             {/* Ministry of MSME Host Institution Recognition — Prominent Highlight */}
             <div className="p-6 sm:p-7 rounded-3xl bg-gradient-to-br from-[#0f2c59] via-[#123368] to-[#0a1d3d] text-white border-2 border-[#772b38]/60 shadow-xl relative overflow-hidden group">
-              <div className="absolute -top-10 -right-10 w-36 h-36 bg-[#772b38]/25 rounded-full blur-2xl pointer-events-none" />
+              <div className="absolute -top-10 -right-10 w-36 h-36 bg-[radial-gradient(circle,rgba(119,43,56,0.35),transparent_70%)] pointer-events-none" />
               <div className="relative z-10 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#772b38] text-white text-[11px] font-black uppercase tracking-wider shadow-xs">

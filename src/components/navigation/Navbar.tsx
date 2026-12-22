@@ -216,6 +216,7 @@ export default function Navbar() {
                   >
                     <Link
                       href={link.href}
+                      prefetch={false}
                       className={`px-1.5 xl:px-3 py-1.5 text-[12px] xl:text-[13.5px] tracking-tight transition-all flex items-center gap-1 rounded-lg whitespace-nowrap ${
                         isActive
                           ? "text-[#772b38] font-semibold bg-[#772b38]/10 shadow-2xs shadow-[#772b38]/10"
@@ -246,6 +247,7 @@ export default function Navbar() {
                             <Link
                               key={sub.name}
                               href={sub.href}
+                              prefetch={false}
                               onClick={() => setActiveDropdown(null)}
                               className="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium text-slate-700 hover:bg-[#772b38]/10 hover:text-[#772b38] transition-colors group/sub"
                             >

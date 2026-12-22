@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, Sparkles, PhoneCall } from "lucide-react";
+import { ArrowRight, Rocket, PhoneCall } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function ApplicationCTA() {
@@ -30,7 +30,7 @@ export default function ApplicationCTA() {
                   size="lg"
                   className="bg-[#772b38] hover:bg-[#5e212b] text-white font-bold px-8 h-12 rounded-xl shadow-lg shadow-[#772b38]/25 gap-2 text-base transition-all hover:scale-[1.02]"
                 >
-                  <Sparkles className="w-4 h-4 text-rose-200" />
+                  <Rocket className="w-4 h-4 text-rose-200" />
                   <span>Apply for Incubation</span>
                   <ArrowRight className="w-4 h-4" />
                 </Button>
