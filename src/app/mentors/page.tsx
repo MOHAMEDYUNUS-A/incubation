@@ -14,6 +14,11 @@ import {
   Filter,
   Phone,
   Mail,
+  GraduationCap,
+  Briefcase,
+  Calendar,
+  Award,
+  X,
 } from "lucide-react";
 import { useSiteContent } from "@/context/ContentContext";
 import { Button } from "@/components/ui/button";
@@ -29,6 +34,17 @@ const CATEGORIES = [
 
 function normalizeNameKey(name: string): string {
   return name.toLowerCase().replace(/[\s.]+/g, "");
+}
+
+function getInitials(name: string): string {
+  const cleaned = name
+    .replace(/^(Dr\.|Mrs\.|Ms\.|Mr\.|Prof\.|Er\.)\s*/i, "")
+    .trim();
+  const parts = cleaned.split(/[\s.]+/).filter((p) => p.length > 1);
+  if (parts.length >= 2) {
+    return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+  }
+  return cleaned.slice(0, 2).toUpperCase();
 }
 
 const REMOVED_MENTOR_NAME_KEYS = new Set([
@@ -63,205 +79,435 @@ const CORE_TEAM_NAME_KEYS = new Set([
 interface CoreTeamMember {
   id: string;
   name: string;
+  qualifications: string;
   role: string;
   affiliation: string;
+  dateOfJoining: string;
+  experience: string;
+  innovatorsGuided: number;
   bio: string;
   image: string;
   phone: string;
   email: string;
+  category: string;
 }
 
 interface FacultyMentorItem {
   id: string;
   name: string;
+  qualifications: string;
   role: string;
   department: string;
-  image: string;
+  category: string;
+  dateOfJoining: string;
+  experience: string;
+  innovatorsGuided: number;
+  focus: string;
+  image?: string;
 }
 
+// Complete Official MIF – MAMCET Empaneled Faculty & Academic Mentors (#4 & #7–#28)
 const INSTITUTIONAL_MENTORS: FacultyMentorItem[] = [
   {
     id: "fm_hemalatha_mba",
-    name: "Hemalatha",
-    role: "Director",
-    department: "Department of MBA · MAMCET",
+    name: "Dr. M. Hemalatha",
+    qualifications: "M.E., Ph.D.",
+    role: "Principal and Professor",
+    department: "MIF – MAMCET Academic Panel",
+    category: "Incubation & Grants",
+    dateOfJoining: "16.11.2017",
+    experience: "22 Years",
+    innovatorsGuided: 32,
+    focus: "Business Model Validation, Management Strategy & Venture Readiness",
     image: "/images/mentors/faculty/hemalatha-mba-director.jpg",
   },
   {
-    id: "fm_senthil_mca",
-    name: "Senthil Kumar",
-    role: "Faculty Mentor",
-    department: "Department of MCA · MAMCET",
-    image: "/images/mentors/faculty/senthil-kumar-mca.jpg",
-  },
-  {
-    id: "fm_aswathy",
-    name: "Aswathy",
-    role: "Faculty Mentor",
-    department: "MAMCET Incubation Panel",
-    image: "/images/mentors/faculty/aswathy.jpg",
-  },
-  {
-    id: "fm_balamurugan",
-    name: "Balamurugan",
-    role: "Faculty Mentor",
-    department: "MAMCET Incubation Panel",
-    image: "/images/mentors/faculty/balamurugan.jpg",
-  },
-  {
-    id: "fm_jhansi_rani",
-    name: "Jhansi Rani",
-    role: "Faculty Mentor",
-    department: "MAMCET Incubation Panel",
+    id: "fm_jansi_rani",
+    name: "Dr. P. G. Jansi Rani",
+    qualifications: "M.Sc., M.Phil., Ph.D.",
+    role: "Founder and Professor",
+    department: "Applied Sciences & Research Innovation",
+    category: "AI & Deep-Tech",
+    dateOfJoining: "01.09.2025",
+    experience: "33 Years",
+    innovatorsGuided: 100,
+    focus: "Translational Research, Intellectual Property & Venture Ideation",
     image: "/images/mentors/faculty/jhansi-rani.jpg",
   },
   {
+    id: "fm_ramesh_kumar",
+    name: "Dr. G. B. Ramesh Kumar",
+    qualifications: "M.E., Ph.D.",
+    role: "Professor",
+    department: "MIF – MAMCET Engineering Panel",
+    category: "Hardware & IoT",
+    dateOfJoining: "04.02.2026",
+    experience: "22 Years",
+    innovatorsGuided: 90,
+    focus: "Product Design, Prototyping Standards & Industrial R&D",
+  },
+  {
+    id: "fm_roseline",
+    name: "Dr. S. Roseline",
+    qualifications: "M.E., Ph.D.",
+    role: "Professor",
+    department: "MIF – MAMCET Engineering Panel",
+    category: "AI & Deep-Tech",
+    dateOfJoining: "12.06.2020",
+    experience: "26 Years",
+    innovatorsGuided: 120,
+    focus: "Applied Computing, Patent Filing & Student Research Commercialization",
+    image: "/images/mentors/faculty/roseline.jpg",
+  },
+  {
+    id: "fm_balamurugan",
+    name: "Mr. K. Balamurugan",
+    qualifications: "M.E.",
+    role: "Assistant Professor",
+    department: "MIF – MAMCET Engineering Panel",
+    category: "Hardware & IoT",
+    dateOfJoining: "23.02.2023",
+    experience: "34 Years",
+    innovatorsGuided: 136,
+    focus: "Manufacturing Engineering, Hardware Fabrication & MSME Prototypes",
+    image: "/images/mentors/faculty/balamurugan.jpg",
+  },
+  {
+    id: "fm_rethinagiri",
+    name: "Dr. V. Rethinagiri",
+    qualifications: "M.Sc., M.Phil., Ph.D.",
+    role: "Professor",
+    department: "Sciences & Clean-Tech Panel",
+    category: "Incubation & Grants",
+    dateOfJoining: "01.11.2021",
+    experience: "22 Years",
+    innovatorsGuided: 15,
+    focus: "Clean-Tech Materials, Proof-of-Concept Testing & Grant Dossiers",
+  },
+  {
     id: "fm_karthika",
-    name: "Karthika",
-    role: "Faculty Mentor",
-    department: "MAMCET Incubation Panel",
+    name: "Dr. R. Karthika",
+    qualifications: "M.B.A., M.Phil., Ph.D.",
+    role: "Professor",
+    department: "Management & Entrepreneurship Panel",
+    category: "Seed Funding",
+    dateOfJoining: "02.07.2018",
+    experience: "20 Years",
+    innovatorsGuided: 15,
+    focus: "Venture Finance, Market Sizing & StartupTN Pitch Preparation",
     image: "/images/mentors/faculty/karthika.jpg",
   },
   {
-    id: "fm_kavitha",
-    name: "Kavitha",
-    role: "Faculty Mentor",
-    department: "MAMCET Incubation Panel",
+    id: "fm_senthilkumar",
+    name: "Dr. S. Senthilkumar",
+    qualifications: "M.B.A., M.Phil., Ph.D.",
+    role: "Associate Professor",
+    department: "Management & MCA Innovation Panel",
+    category: "Seed Funding",
+    dateOfJoining: "02.09.2021",
+    experience: "18 Years",
+    innovatorsGuided: 90,
+    focus: "Go-to-Market Execution, Revenue Modeling & Enterprise Sales",
+    image: "/images/mentors/faculty/senthil-kumar-mca.jpg",
+  },
+  {
+    id: "fm_geetha_devi",
+    name: "Dr. P. Geetha Devi",
+    qualifications: "M.Sc., M.Phil., Ph.D.",
+    role: "Associate Professor",
+    department: "MIF – MAMCET Research Panel",
+    category: "Incubation & Grants",
+    dateOfJoining: "17.12.2019",
+    experience: "20 Years",
+    innovatorsGuided: 10,
+    focus: "Academic Research Translation & Interdisciplinary Ideation",
+  },
+  {
+    id: "fm_t_kavitha",
+    name: "Mrs. T. Kavitha",
+    qualifications: "M.E.",
+    role: "Assistant Professor",
+    department: "MIF – MAMCET Engineering Panel",
+    category: "AI & Deep-Tech",
+    dateOfJoining: "03.07.2023",
+    experience: "22 Years",
+    innovatorsGuided: 60,
+    focus: "Software Architecture, AI Applications & Technical MVP Reviews",
     image: "/images/mentors/faculty/kavitha.jpg",
   },
   {
     id: "fm_lillypet",
-    name: "Lillypet",
-    role: "Faculty Mentor",
-    department: "MAMCET Incubation Panel",
+    name: "Mrs. S. Lillypet",
+    qualifications: "M.E.",
+    role: "Assistant Professor",
+    department: "MIF – MAMCET Engineering Panel",
+    category: "AI & Deep-Tech",
+    dateOfJoining: "28.01.2016",
+    experience: "18 Years",
+    innovatorsGuided: 8,
+    focus: "Signal Processing, Data Systems & Early-Stage Prototype Clinics",
     image: "/images/mentors/faculty/lillypet.jpg",
   },
   {
-    id: "fm_madhumitha",
-    name: "Madhumitha",
-    role: "Faculty Mentor",
-    department: "MAMCET Incubation Panel",
+    id: "fm_mathumitha",
+    name: "Ms. M. Mathumitha",
+    qualifications: "M.E., Ph.D. (Ongoing)",
+    role: "Assistant Professor",
+    department: "MIF – MAMCET Engineering Panel",
+    category: "AI & Deep-Tech",
+    dateOfJoining: "28.10.2022",
+    experience: "4 Years",
+    innovatorsGuided: 22,
+    focus: "Student Ideathons, Smart Automation & Software Prototyping",
     image: "/images/mentors/faculty/madhumitha.jpg",
   },
   {
+    id: "fm_narmada",
+    name: "Mrs. R. Narmada",
+    qualifications: "M.E.",
+    role: "Assistant Professor",
+    department: "MIF – MAMCET Engineering Panel",
+    category: "Hardware & IoT",
+    dateOfJoining: "05.02.2025",
+    experience: "9 Years",
+    innovatorsGuided: 10,
+    focus: "Embedded Systems, Sensor Integration & Lab Bench Testing",
+    image: "/images/mentors/faculty/narmada.jpg",
+  },
+  {
+    id: "fm_asvathi",
+    name: "Mrs. J. Asvathi",
+    qualifications: "M.E.",
+    role: "Assistant Professor",
+    department: "MIF – MAMCET Engineering Panel",
+    category: "AI & Deep-Tech",
+    dateOfJoining: "10.02.2025",
+    experience: "7 Years",
+    innovatorsGuided: 14,
+    focus: "Full-Stack Engineering, Product UX & Hackathon Mentoring",
+    image: "/images/mentors/faculty/aswathy.jpg",
+  },
+  {
+    id: "fm_s_kavitha",
+    name: "Mrs. S. Kavitha",
+    qualifications: "M.E.",
+    role: "Assistant Professor",
+    department: "MIF – MAMCET Engineering Panel",
+    category: "Hardware & IoT",
+    dateOfJoining: "01.06.2011",
+    experience: "21 Years",
+    innovatorsGuided: 20,
+    focus: "Electronic Circuits, Power Systems & Hardware Reliability",
+  },
+  {
+    id: "fm_delphin_mary",
+    name: "Mrs. P. Delphin Mary",
+    qualifications: "M.E.",
+    role: "Assistant Professor",
+    department: "MIF – MAMCET Engineering Panel",
+    category: "Incubation & Grants",
+    dateOfJoining: "09.10.2024",
+    experience: "20 Years",
+    innovatorsGuided: 5,
+    focus: "Project Feasibility Reviews & Student Cohort Readiness",
+  },
+  {
     id: "fm_mayavel",
-    name: "Mayavel",
-    role: "Faculty Mentor",
-    department: "MAMCET Incubation Panel",
+    name: "Mr. N. Mayavel",
+    qualifications: "M.E.",
+    role: "Assistant Professor",
+    department: "MIF – MAMCET Engineering Panel",
+    category: "Hardware & IoT",
+    dateOfJoining: "12.06.2019",
+    experience: "14 Years",
+    innovatorsGuided: 40,
+    focus: "CAD Modeling, 3D Printing & Mechanical Product Engineering",
     image: "/images/mentors/faculty/mayavel.jpg",
   },
   {
     id: "fm_nagendran",
-    name: "Nagendran",
-    role: "Faculty Mentor",
-    department: "MAMCET Incubation Panel",
+    name: "Mr. J. Nagendran",
+    qualifications: "M.E.",
+    role: "Assistant Professor",
+    department: "MIF – MAMCET Engineering Panel",
+    category: "Hardware & IoT",
+    dateOfJoining: "26.07.2023",
+    experience: "14 Years",
+    innovatorsGuided: 45,
+    focus: "IoT Hardware, Industrial Automation & Field Deployment",
     image: "/images/mentors/faculty/nagendran.jpg",
   },
   {
-    id: "fm_narmada",
-    name: "Narmada",
-    role: "Faculty Mentor",
-    department: "MAMCET Incubation Panel",
-    image: "/images/mentors/faculty/narmada.jpg",
+    id: "fm_vijay_anand",
+    name: "Mr. M. Vijay Anand",
+    qualifications: "M.E., Ph.D.",
+    role: "Assistant Professor",
+    department: "MIF – MAMCET Engineering Panel",
+    category: "AI & Deep-Tech",
+    dateOfJoining: "04.11.2024",
+    experience: "14 Years",
+    innovatorsGuided: 38,
+    focus: "Intelligent Systems, Deep-Tech PoCs & Research Publications",
+    image: "/images/mentors/faculty/vijay-anand.jpg",
   },
   {
     id: "fm_raja",
-    name: "Raja",
-    role: "Faculty Mentor",
-    department: "MAMCET Incubation Panel",
+    name: "Mr. T. Raja",
+    qualifications: "M.E.",
+    role: "Assistant Professor",
+    department: "MIF – MAMCET Engineering Panel",
+    category: "Hardware & IoT",
+    dateOfJoining: "17.03.2026",
+    experience: "11 Years",
+    innovatorsGuided: 15,
+    focus: "Embedded Prototyping, Hardware Testing & Student Ventures",
     image: "/images/mentors/faculty/raja.jpg",
   },
   {
-    id: "fm_roseline",
-    name: "Roseline",
-    role: "Faculty Mentor",
-    department: "MAMCET Incubation Panel",
-    image: "/images/mentors/faculty/roseline.jpg",
+    id: "fm_gopalsamy",
+    name: "Mr. P. Gopalsamy",
+    qualifications: "M.E.",
+    role: "Assistant Professor",
+    department: "MIF – MAMCET Engineering Panel",
+    category: "Hardware & IoT",
+    dateOfJoining: "17.06.2013",
+    experience: "13 Years 5 Months",
+    innovatorsGuided: 40,
+    focus: "Engineering Fabrication, Workshop Tooling & Hardware MVPs",
   },
   {
-    id: "fm_stephen",
-    name: "Stephen",
-    role: "Faculty Mentor",
-    department: "MAMCET Incubation Panel",
+    id: "fm_maria_stephen",
+    name: "Mr. A. Maria Stephen",
+    qualifications: "M.E.",
+    role: "Assistant Professor",
+    department: "MIF – MAMCET Engineering Panel",
+    category: "Incubation & Grants",
+    dateOfJoining: "15.06.2016",
+    experience: "14 Years",
+    innovatorsGuided: 45,
+    focus: "MSME Proposal Drafting, Technical Audits & Prototype Validation",
     image: "/images/mentors/faculty/stephen.jpg",
   },
   {
-    id: "fm_vignesh",
-    name: "Vignesh",
-    role: "Faculty Mentor",
-    department: "MAMCET Incubation Panel",
+    id: "fm_vignesh_kumar",
+    name: "Mr. P. Vignesh Kumar",
+    qualifications: "M.E.",
+    role: "Assistant Professor",
+    department: "MIF – MAMCET Engineering Panel",
+    category: "AI & Deep-Tech",
+    dateOfJoining: "29.06.2026",
+    experience: "9 Years",
+    innovatorsGuided: 10,
+    focus: "Emerging Digital Solutions, Cloud MVPs & Student Mentoring",
     image: "/images/mentors/faculty/vignesh.jpg",
-  },
-  {
-    id: "fm_vijay_anand",
-    name: "Vijay Anand",
-    role: "Faculty Mentor",
-    department: "MAMCET Incubation Panel",
-    image: "/images/mentors/faculty/vijay-anand.jpg",
   },
 ];
 
+// Core Incubation Operations Team (#5 & #6 from Official MIF Mentors List)
 const CORE_TEAM_DEFAULTS: CoreTeamMember[] = [
   {
     id: "core_santhosh",
     name: "Mr. M. Santhosh Kumar",
+    qualifications: "M.F.Sc.",
     role: "Incubation Manager",
     affiliation: "MASTeR Incubation Foundation · StartupTN Hub",
+    dateOfJoining: "21.09.2026",
+    experience: "2.5 Years",
+    innovatorsGuided: 16,
     bio: "Drives day-to-day incubation operations, founder cohort selection, TANSEED / MSME grant applications, and strategic industry collaboration for resident ventures.",
     image: "/images/incubation/santhosh.jpeg",
     phone: "+91 9361697702",
     email: "incubationmanager@mamcet.com",
+    category: "Incubation & Grants",
   },
   {
     id: "core_hemalatha",
-    name: "Dr. Hemalatha Balakrishnan",
-    role: "Incubation Coordinator",
+    name: "Ms. Hemalatha Balakrishnan",
+    qualifications: "M.E.",
+    role: "Incubation Coordinator & Assistant Professor",
     affiliation: "Department of ECE, MAMCET & MIF",
+    dateOfJoining: "09.06.2023",
+    experience: "21 Years",
+    innovatorsGuided: 50,
     bio: "Spearheads student ideation, hardware & IoT prototyping benches, patent prior-art review, design hackathons, and interdisciplinary engineering research translation.",
     image: "/images/incubation/incubation-coordinator-hemalatha.jpeg",
     phone: "+91 6381945574",
     email: "hemalathabalakrishnan.ece@mamcet.com",
+    category: "Hardware & IoT",
   },
 ];
 
 function FacultyMarqueeCard({
   mentor,
   compact = false,
+  onSelect,
 }: {
   mentor: FacultyMentorItem;
   compact?: boolean;
+  onSelect: (mentor: FacultyMentorItem) => void;
 }) {
+  const [imgFailed, setImgFailed] = useState(false);
+  const hasPhoto = Boolean(mentor.image) && !imgFailed;
+
   return (
-    <Link
-      href={`/contact?subject=${encodeURIComponent(`Request for Mentorship - ${mentor.name}`)}`}
-      className={`group/card ${
-        compact ? "w-full" : "w-[196px] sm:w-[224px] shrink-0"
-      } rounded-2xl bg-[#0c1d3d] border border-slate-700/70 hover:border-sky-300/60 overflow-hidden shadow-lg hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between`}
+    <button
+      type="button"
+      onClick={() => onSelect(mentor)}
+      className={`group/card text-left ${
+        compact ? "w-full" : "w-[228px] sm:w-[252px] shrink-0"
+      } rounded-2xl bg-[#0c1d3d] border border-slate-700/75 hover:border-sky-300/70 overflow-hidden shadow-lg hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between cursor-pointer`}
     >
-      <div className="relative aspect-[4/4.35] w-full overflow-hidden bg-slate-100">
-        <img
-          src={mentor.image}
-          alt={mentor.name}
-          loading="lazy"
-          decoding="async"
-          className="w-full h-full object-cover object-top scale-[1.03] group-hover/card:scale-[1.07] transition-transform duration-500 ease-out"
-          onError={(e) => {
-            (e.target as HTMLImageElement).src = "/logos/official-mif-logo.png";
-          }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0c1d3d] via-[#0c1d3d]/10 to-transparent pointer-events-none" />
+      <div className="relative aspect-[4/4.1] w-full overflow-hidden bg-gradient-to-br from-[#102954] via-[#0c1d3d] to-[#271528]">
+        {hasPhoto ? (
+          <img
+            src={mentor.image}
+            alt={mentor.name}
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-cover object-top scale-[1.03] group-hover/card:scale-[1.07] transition-transform duration-500 ease-out"
+            onError={() => setImgFailed(true)}
+          />
+        ) : (
+          <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center relative">
+            <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-sky-400/20 via-white/10 to-[#772b38]/35 border border-white/20 flex items-center justify-center shadow-inner mb-2">
+              <span className="text-2xl font-black tracking-tight text-white font-display">
+                {getInitials(mentor.name)}
+              </span>
+            </div>
+            <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-sky-200/80">
+              MIF · MAMCET Panel
+            </span>
+          </div>
+        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0c1d3d] via-[#0c1d3d]/15 to-transparent pointer-events-none" />
+
+        {/* Experience Pill */}
+        <div className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-[#071530]/85 border border-white/15 text-[10px] font-bold text-sky-200 backdrop-blur-xs">
+          {mentor.experience}
+        </div>
       </div>
 
-      <div className="p-3.5 sm:p-4 -mt-2 relative z-10 space-y-0.5">
-        <div className="text-[10px] font-bold uppercase tracking-[0.12em] text-sky-300 truncate">
-          {mentor.role}
+      <div className="p-3.5 sm:p-4 -mt-2 relative z-10 flex-1 flex flex-col justify-between space-y-2">
+        <div className="space-y-0.5">
+          <div className="text-[10px] font-bold uppercase tracking-[0.11em] text-sky-300 truncate">
+            {mentor.role}
+          </div>
+          <h3 className="text-sm sm:text-[15px] font-bold !text-white font-display tracking-tight truncate">
+            {mentor.name}
+          </h3>
+          <p className="text-[11px] font-medium text-slate-300 truncate">
+            {mentor.qualifications}
+          </p>
         </div>
-        <h3 className="text-sm sm:text-base font-bold !text-white font-display tracking-tight truncate">
-          {mentor.name}
-        </h3>
-        <p className="text-[11px] text-slate-300 truncate">{mentor.department}</p>
+
+        <div className="pt-2 border-t border-white/10 flex items-center justify-between text-[10.5px] text-slate-300">
+          <span className="font-semibold text-emerald-300">
+            {mentor.innovatorsGuided} Innovators Guided
+          </span>
+          <span className="text-slate-400">Since {mentor.dateOfJoining.split(".").pop()}</span>
+        </div>
       </div>
-    </Link>
+    </button>
   );
 }
 
@@ -270,6 +516,7 @@ export default function MentorsPage() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All Domains");
   const [mentorsList, setMentorsList] = useState<MentorProfileItem[]>(MENTORS_LIST);
+  const [selectedPanelMentor, setSelectedPanelMentor] = useState<FacultyMentorItem | null>(null);
   const directoryRef = useRef<HTMLDivElement>(null);
 
   const coreTeamMembers = useMemo<CoreTeamMember[]>(() => {
@@ -289,6 +536,19 @@ export default function MentorsPage() {
       },
     ];
   }, [content?.contact]);
+
+  // Verified aggregate metrics across the 28 official MIF – MAMCET Mentors
+  const totalGuidedCount = useMemo(() => {
+    const executiveGuided = MENTORS_LIST.reduce(
+      (sum, m) => sum + (m.innovatorsGuided || 0),
+      0
+    );
+    const panelGuided = INSTITUTIONAL_MENTORS.reduce(
+      (sum, m) => sum + m.innovatorsGuided,
+      0
+    );
+    return executiveGuided + panelGuided;
+  }, []);
 
   useEffect(() => {
     async function loadDynamicMentors() {
@@ -354,6 +614,7 @@ export default function MentorsPage() {
         (mentor.qualifications || "").toLowerCase().includes(q) ||
         mentor.role.toLowerCase().includes(q) ||
         mentor.organization.toLowerCase().includes(q) ||
+        (mentor.experience || "").toLowerCase().includes(q) ||
         mentor.expertise.some((e) => e.toLowerCase().includes(q)) ||
         mentor.bio.toLowerCase().includes(q);
 
@@ -366,21 +627,45 @@ export default function MentorsPage() {
     });
   }, [mentorsList, searchTerm, selectedCategory]);
 
+  const filteredCoreTeam = useMemo(() => {
+    const q = searchTerm.trim().toLowerCase();
+    return coreTeamMembers.filter((member) => {
+      const matchesSearch =
+        q === "" ||
+        member.name.toLowerCase().includes(q) ||
+        member.qualifications.toLowerCase().includes(q) ||
+        member.role.toLowerCase().includes(q) ||
+        member.affiliation.toLowerCase().includes(q) ||
+        member.bio.toLowerCase().includes(q);
+      const matchesCategory =
+        selectedCategory === "All Domains" || member.category === selectedCategory;
+      return matchesSearch && matchesCategory;
+    });
+  }, [coreTeamMembers, searchTerm, selectedCategory]);
+
   const filteredFacultyMentors = useMemo(() => {
     const q = searchTerm.trim().toLowerCase();
-    if (!q) return INSTITUTIONAL_MENTORS;
-    return INSTITUTIONAL_MENTORS.filter(
-      (m) =>
+    return INSTITUTIONAL_MENTORS.filter((m) => {
+      const matchesSearch =
+        q === "" ||
         m.name.toLowerCase().includes(q) ||
+        m.qualifications.toLowerCase().includes(q) ||
         m.role.toLowerCase().includes(q) ||
-        m.department.toLowerCase().includes(q)
-    );
-  }, [searchTerm]);
+        m.department.toLowerCase().includes(q) ||
+        m.focus.toLowerCase().includes(q) ||
+        m.dateOfJoining.includes(q);
+      const matchesCategory =
+        selectedCategory === "All Domains" || m.category === selectedCategory;
+      return matchesSearch && matchesCategory;
+    });
+  }, [searchTerm, selectedCategory]);
 
-  const marqueeRow1 = useMemo(() => INSTITUTIONAL_MENTORS.slice(0, 9), []);
-  const marqueeRow2 = useMemo(() => INSTITUTIONAL_MENTORS.slice(9), []);
+  const isFilteredView = searchTerm.trim() !== "" || selectedCategory !== "All Domains";
 
-  // Comprehensive, GPU-smooth bidirectional GSAP ScrollTrigger choreography across the entire page
+  const marqueeRow1 = useMemo(() => INSTITUTIONAL_MENTORS.slice(0, 12), []);
+  const marqueeRow2 = useMemo(() => INSTITUTIONAL_MENTORS.slice(12), []);
+
+  // Bidirectional GPU-smooth GSAP ScrollTrigger choreography
   useEffect(() => {
     if (typeof window === "undefined" || !directoryRef.current) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -388,7 +673,6 @@ export default function MentorsPage() {
     gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {
-      // 1. Alternating Executive & Core Team Rows (L->R & R->L, reversing cleanly on scroll up)
       const rows = gsap.utils.toArray<HTMLElement>("[data-mentor-row]");
       rows.forEach((row) => {
         const leftPanel = row.querySelector<HTMLElement>('[data-mentor-panel="left"]');
@@ -456,7 +740,6 @@ export default function MentorsPage() {
         }
       });
 
-      // 2. Smooth Staggered Cards (Hero Metrics + 4-Pillar Mentorship Framework)
       const staggerGroups = gsap.utils.toArray<HTMLElement>("[data-mentor-stagger-group]");
       staggerGroups.forEach((group) => {
         const items = group.querySelectorAll<HTMLElement>("[data-mentor-stagger-item]");
@@ -483,7 +766,6 @@ export default function MentorsPage() {
         );
       });
 
-      // 3. Smooth Section & Marquee Reveal Blocks
       const revealBlocks = gsap.utils.toArray<HTMLElement>("[data-mentor-reveal]");
       revealBlocks.forEach((block) => {
         gsap.fromTo(
@@ -513,7 +795,7 @@ export default function MentorsPage() {
     }, directoryRef);
 
     return () => ctx.revert();
-  }, [filteredMentors, coreTeamMembers, filteredFacultyMentors]);
+  }, [filteredMentors, filteredCoreTeam, filteredFacultyMentors]);
 
   return (
     <div ref={directoryRef} className="pt-24 sm:pt-28 pb-0 min-h-screen bg-slate-50 text-slate-800 overflow-x-hidden">
@@ -532,13 +814,16 @@ export default function MentorsPage() {
           </div>
 
           <div className="max-w-3xl">
+            <span className="inline-block text-[11px] font-bold uppercase tracking-[0.16em] text-[#772b38] mb-2">
+              Official MIF – MAMCET Mentor Registry
+            </span>
             <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 font-display tracking-tight leading-tight">
               Leadership Council &amp;{" "}
               <span className="text-[#772b38]">Startup Mentors</span>
             </h1>
 
             <p className="text-sm sm:text-base text-slate-600 mt-3.5 leading-relaxed font-normal">
-              Guided by institutional patrons, academic directors, and faculty advisors steering student innovators and early-stage ventures from ideation to seed funding at MAMCET Campus.
+              28 empaneled institutional patrons, academic directors, professors, and venture coordinators guiding MAMCET student innovators from ideation and prototype fabrication to seed grants.
             </p>
           </div>
 
@@ -551,29 +836,31 @@ export default function MentorsPage() {
               data-mentor-stagger-item
               className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:-translate-y-0.5 hover:border-[#0f2c59]/30 transition-all"
             >
-              <div className="text-2xl sm:text-3xl font-black text-slate-900 font-display">24+</div>
-              <div className="text-xs font-semibold text-slate-500 mt-0.5">Empaneled Mentors</div>
+              <div className="text-2xl sm:text-3xl font-black text-slate-900 font-display">28</div>
+              <div className="text-xs font-semibold text-slate-500 mt-0.5">Official MIF Mentors</div>
             </div>
             <div
               data-mentor-stagger-item
               className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:-translate-y-0.5 hover:border-[#772b38]/30 transition-all"
             >
-              <div className="text-2xl sm:text-3xl font-black text-[#772b38] font-display">100+</div>
-              <div className="text-xs font-semibold text-slate-500 mt-0.5">1-on-1 Clinic Hours</div>
+              <div className="text-2xl sm:text-3xl font-black text-[#772b38] font-display">
+                {totalGuidedCount.toLocaleString()}+
+              </div>
+              <div className="text-xs font-semibold text-slate-500 mt-0.5">Innovators Guided</div>
             </div>
             <div
               data-mentor-stagger-item
               className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:-translate-y-0.5 hover:border-[#0f2c59]/30 transition-all"
             >
-              <div className="text-2xl sm:text-3xl font-black text-slate-900 font-display">₹15L</div>
-              <div className="text-xs font-semibold text-slate-500 mt-0.5">MSME &amp; TANSEED Support</div>
+              <div className="text-2xl sm:text-3xl font-black text-slate-900 font-display">500+</div>
+              <div className="text-xs font-semibold text-slate-500 mt-0.5">Years Combined Experience</div>
             </div>
             <div
               data-mentor-stagger-item
               className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:-translate-y-0.5 hover:border-blue-600/30 transition-all"
             >
-              <div className="text-2xl sm:text-3xl font-black text-blue-700 font-display">8+</div>
-              <div className="text-xs font-semibold text-slate-500 mt-0.5">Bilateral Industry MoUs</div>
+              <div className="text-2xl sm:text-3xl font-black text-blue-700 font-display">₹15L</div>
+              <div className="text-xs font-semibold text-slate-500 mt-0.5">MSME &amp; TANSEED Support</div>
             </div>
           </div>
         </div>
@@ -589,10 +876,10 @@ export default function MentorsPage() {
               <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
               <Input
                 type="text"
-                placeholder="Search mentors by name, designation, or department..."
+                placeholder="Search by mentor name, qualification (Ph.D., M.E.), or role..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-10 pr-4 py-2 text-sm bg-slate-50 border-slate-200 focus:bg-white rounded-xl h-10"
+                className="pl-10 pr-14 py-2 text-sm bg-slate-50 border-slate-200 focus:bg-white rounded-xl h-10"
               />
               {searchTerm && (
                 <button
@@ -632,7 +919,7 @@ export default function MentorsPage() {
       {/* =========================================================================
           01. LEADERSHIP COUNCIL SHOWCASE (COMPACT & REFINED ALTERNATING CARDS)
          ========================================================================= */}
-      {(filteredMentors.length > 0 || filteredFacultyMentors.length === 0) && (
+      {(filteredMentors.length > 0 || (filteredFacultyMentors.length === 0 && filteredCoreTeam.length === 0)) && (
         <section className="relative py-12 sm:py-16 bg-gradient-to-b from-[#071530] via-[#091c40] to-[#0c2450] overflow-hidden">
           <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6">
             {filteredMentors.length === 0 ? (
@@ -681,7 +968,7 @@ export default function MentorsPage() {
                     >
                       <div
                         data-mentor-panel={portraitPanelSide}
-                        className={`md:col-span-4 relative aspect-[4/3.8] md:aspect-auto md:min-h-[245px] overflow-hidden ${
+                        className={`md:col-span-4 relative aspect-[4/3.8] md:aspect-auto md:min-h-[255px] overflow-hidden ${
                           isPhotoLeft ? "md:order-1" : "md:order-2"
                         }`}
                       >
@@ -705,7 +992,7 @@ export default function MentorsPage() {
 
                       <div
                         data-mentor-panel={contentPanelSide}
-                        className={`md:col-span-8 p-5 sm:p-6 lg:p-7 flex flex-col justify-center space-y-2.5 ${
+                        className={`md:col-span-8 p-5 sm:p-6 lg:p-7 flex flex-col justify-center space-y-3 ${
                           isPhotoLeft ? "md:order-2" : "md:order-1"
                         }`}
                       >
@@ -733,11 +1020,34 @@ export default function MentorsPage() {
                           )}
                         </div>
 
+                        {(mentor.experience || mentor.innovatorsGuided || mentor.dateOfJoining) && (
+                          <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
+                            {mentor.experience && (
+                              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-sky-200">
+                                <Briefcase className="w-3 h-3" />
+                                <span>{mentor.experience} Experience</span>
+                              </span>
+                            )}
+                            {typeof mentor.innovatorsGuided === "number" && (
+                              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/25 text-emerald-200">
+                                <Award className="w-3 h-3" />
+                                <span>{mentor.innovatorsGuided} Innovators Guided</span>
+                              </span>
+                            )}
+                            {mentor.dateOfJoining && (
+                              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-300">
+                                <Calendar className="w-3 h-3" />
+                                <span>Joined {mentor.dateOfJoining}</span>
+                              </span>
+                            )}
+                          </div>
+                        )}
+
                         <p className="text-xs sm:text-sm leading-relaxed font-normal text-slate-200/90 max-w-2xl">
                           {mentor.bio}
                         </p>
 
-                        <div className="pt-1.5 flex flex-wrap items-center gap-2.5">
+                        <div className="pt-1 flex flex-wrap items-center gap-2.5">
                           <Link
                             href={`/contact?subject=${encodeURIComponent(`Request for Mentorship - ${mentor.name}`)}`}
                           >
@@ -901,130 +1211,151 @@ export default function MentorsPage() {
       {/* =========================================================================
           04. OUR CORE TEAM (COMPACT ALTERNATING FULL-WIDTH CARDS)
          ========================================================================= */}
-      <section className="relative py-12 sm:py-16 bg-gradient-to-b from-[#071530] via-[#091c40] to-[#0b2048] border-t border-white/10 overflow-hidden">
-        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6">
-          <div data-mentor-reveal className="max-w-2xl mx-auto text-center mb-10">
-            <h2 className="text-2xl sm:text-3xl font-black !text-white font-display tracking-tight">
-              Our Core <span className="text-[#ff8097]">Team</span>
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-300 mt-2 font-normal leading-relaxed">
-              Dedicated incubation management and technical coordination personnel guiding cohorts from intake to grant execution.
-            </p>
-          </div>
+      {filteredCoreTeam.length > 0 && (
+        <section className="relative py-12 sm:py-16 bg-gradient-to-b from-[#071530] via-[#091c40] to-[#0b2048] border-t border-white/10 overflow-hidden">
+          <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6">
+            <div data-mentor-reveal className="max-w-2xl mx-auto text-center mb-10">
+              <h2 className="text-2xl sm:text-3xl font-black !text-white font-display tracking-tight">
+                Our Core <span className="text-[#ff8097]">Team</span>
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-300 mt-2 font-normal leading-relaxed">
+                Dedicated incubation management and technical coordination personnel guiding cohorts from intake to grant execution.
+              </p>
+            </div>
 
-          <div className="space-y-5 sm:space-y-6">
-            {coreTeamMembers.map((member, idx) => {
-              const isPhotoLeft = idx % 2 === 0;
-              const portraitPanelSide = isPhotoLeft ? "left" : "right";
-              const contentPanelSide = isPhotoLeft ? "right" : "left";
+            <div className="space-y-5 sm:space-y-6">
+              {filteredCoreTeam.map((member, idx) => {
+                const isPhotoLeft = idx % 2 === 0;
+                const portraitPanelSide = isPhotoLeft ? "left" : "right";
+                const contentPanelSide = isPhotoLeft ? "right" : "left";
 
-              const cardThemeClass = isPhotoLeft
-                ? "bg-gradient-to-r from-[#091c3e] via-[#0d2858] to-[#133673] border border-slate-600/35 hover:border-sky-400/40 shadow-lg"
-                : "bg-gradient-to-r from-[#2c1221] via-[#1b1c40] to-[#0c2046] border border-slate-600/35 hover:border-rose-300/40 shadow-lg";
+                const cardThemeClass = isPhotoLeft
+                  ? "bg-gradient-to-r from-[#091c3e] via-[#0d2858] to-[#133673] border border-slate-600/35 hover:border-sky-400/40 shadow-lg"
+                  : "bg-gradient-to-r from-[#2c1221] via-[#1b1c40] to-[#0c2046] border border-slate-600/35 hover:border-rose-300/40 shadow-lg";
 
-              const imageEdgeBlendClass = isPhotoLeft
-                ? "bg-gradient-to-r from-transparent to-[#0c2653]"
-                : "bg-gradient-to-l from-transparent to-[#141f43]";
+                const imageEdgeBlendClass = isPhotoLeft
+                  ? "bg-gradient-to-r from-transparent to-[#0c2653]"
+                  : "bg-gradient-to-l from-transparent to-[#141f43]";
 
-              const imageBottomBlendClass = isPhotoLeft
-                ? "bg-gradient-to-t from-[#091c3e]/75 via-transparent to-transparent"
-                : "bg-gradient-to-t from-[#0c2046]/75 via-transparent to-transparent";
+                const imageBottomBlendClass = isPhotoLeft
+                  ? "bg-gradient-to-t from-[#091c3e]/75 via-transparent to-transparent"
+                  : "bg-gradient-to-t from-[#0c2046]/75 via-transparent to-transparent";
 
-              return (
-                <div
-                  key={member.id}
-                  data-mentor-row
-                  className={`rounded-2xl ${cardThemeClass} overflow-hidden transition-colors duration-300 grid grid-cols-1 md:grid-cols-12 items-stretch group`}
-                >
+                return (
                   <div
-                    data-mentor-panel={portraitPanelSide}
-                    className={`md:col-span-4 relative aspect-[4/3.8] md:aspect-auto md:min-h-[245px] overflow-hidden ${
-                      isPhotoLeft ? "md:order-1" : "md:order-2"
-                    }`}
+                    key={member.id}
+                    data-mentor-row
+                    className={`rounded-2xl ${cardThemeClass} overflow-hidden transition-colors duration-300 grid grid-cols-1 md:grid-cols-12 items-stretch group`}
                   >
-                    <img
-                      src={member.image}
-                      alt={member.name}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700 ease-out"
-                      onError={(e) => {
-                        (e.target as HTMLImageElement).src = "/logos/official-mif-logo.png";
-                      }}
-                    />
                     <div
-                      className={`hidden md:block absolute inset-y-0 ${
-                        isPhotoLeft ? "right-0" : "left-0"
-                      } w-20 pointer-events-none ${imageEdgeBlendClass}`}
-                    />
-                    <div className={`absolute inset-0 pointer-events-none ${imageBottomBlendClass}`} />
-                  </div>
-
-                  <div
-                    data-mentor-panel={contentPanelSide}
-                    className={`md:col-span-8 p-5 sm:p-6 lg:p-7 flex flex-col justify-center space-y-2.5 ${
-                      isPhotoLeft ? "md:order-2" : "md:order-1"
-                    }`}
-                  >
-                    <div className="space-y-0.5">
+                      data-mentor-panel={portraitPanelSide}
+                      className={`md:col-span-4 relative aspect-[4/3.8] md:aspect-auto md:min-h-[255px] overflow-hidden ${
+                        isPhotoLeft ? "md:order-1" : "md:order-2"
+                      }`}
+                    >
+                      <img
+                        src={member.image}
+                        alt={member.name}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700 ease-out"
+                        onError={(e) => {
+                          (e.target as HTMLImageElement).src = "/logos/official-mif-logo.png";
+                        }}
+                      />
                       <div
-                        className={`text-[10.5px] font-bold uppercase tracking-[0.14em] ${
-                          isPhotoLeft ? "text-sky-300" : "text-rose-200"
-                        }`}
-                      >
-                        {member.affiliation}
-                      </div>
-
-                      <h3 className="text-xl sm:text-2xl font-black !text-white font-display tracking-tight leading-snug">
-                        {member.name}
-                      </h3>
-
-                      <div className="text-xs sm:text-sm font-bold text-slate-100">
-                        {member.role}
-                      </div>
+                        className={`hidden md:block absolute inset-y-0 ${
+                          isPhotoLeft ? "right-0" : "left-0"
+                        } w-20 pointer-events-none ${imageEdgeBlendClass}`}
+                      />
+                      <div className={`absolute inset-0 pointer-events-none ${imageBottomBlendClass}`} />
                     </div>
 
-                    <p className="text-xs sm:text-sm leading-relaxed font-normal text-slate-200/90 max-w-2xl">
-                      {member.bio}
-                    </p>
-
-                    <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 pt-0.5 text-xs font-medium text-slate-200">
-                      <a
-                        href={`tel:${member.phone.replace(/\s+/g, "")}`}
-                        className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
-                      >
-                        <Phone className={`w-3.5 h-3.5 ${isPhotoLeft ? "text-sky-300" : "text-rose-300"}`} />
-                        <span>{member.phone}</span>
-                      </a>
-                      <a
-                        href={`mailto:${member.email}`}
-                        className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
-                      >
-                        <Mail className={`w-3.5 h-3.5 ${isPhotoLeft ? "text-sky-300" : "text-rose-300"}`} />
-                        <span>{member.email}</span>
-                      </a>
-                    </div>
-
-                    <div className="pt-1.5">
-                      <Link
-                        href={`/contact?subject=${encodeURIComponent(`Request for Mentorship - ${member.name}`)}`}
-                      >
-                        <Button
-                          size="sm"
-                          className="bg-white hover:bg-slate-100 text-[#0f2c59] rounded-xl text-xs font-bold h-9 px-4 transition-colors shadow-xs cursor-pointer gap-1.5 border-0"
+                    <div
+                      data-mentor-panel={contentPanelSide}
+                      className={`md:col-span-8 p-5 sm:p-6 lg:p-7 flex flex-col justify-center space-y-3 ${
+                        isPhotoLeft ? "md:order-2" : "md:order-1"
+                      }`}
+                    >
+                      <div className="space-y-0.5">
+                        <div
+                          className={`text-[10.5px] font-bold uppercase tracking-[0.14em] ${
+                            isPhotoLeft ? "text-sky-300" : "text-rose-200"
+                          }`}
                         >
-                          <span>Request for Mentorship</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </Button>
-                      </Link>
+                          {member.affiliation}
+                        </div>
+
+                        <h3 className="text-xl sm:text-2xl font-black !text-white font-display tracking-tight leading-snug">
+                          {member.name}
+                        </h3>
+
+                        <div className="text-xs sm:text-sm font-bold text-slate-100">
+                          {member.role}
+                        </div>
+
+                        <div className="text-xs font-medium text-slate-300">
+                          {member.qualifications}
+                        </div>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-sky-200">
+                          <Briefcase className="w-3 h-3" />
+                          <span>{member.experience} Experience</span>
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/25 text-emerald-200">
+                          <Award className="w-3 h-3" />
+                          <span>{member.innovatorsGuided} Innovators Guided</span>
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-300">
+                          <Calendar className="w-3 h-3" />
+                          <span>Joined {member.dateOfJoining}</span>
+                        </span>
+                      </div>
+
+                      <p className="text-xs sm:text-sm leading-relaxed font-normal text-slate-200/90 max-w-2xl">
+                        {member.bio}
+                      </p>
+
+                      <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 pt-0.5 text-xs font-medium text-slate-200">
+                        <a
+                          href={`tel:${member.phone.replace(/\s+/g, "")}`}
+                          className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+                        >
+                          <Phone className={`w-3.5 h-3.5 ${isPhotoLeft ? "text-sky-300" : "text-rose-300"}`} />
+                          <span>{member.phone}</span>
+                        </a>
+                        <a
+                          href={`mailto:${member.email}`}
+                          className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+                        >
+                          <Mail className={`w-3.5 h-3.5 ${isPhotoLeft ? "text-sky-300" : "text-rose-300"}`} />
+                          <span>{member.email}</span>
+                        </a>
+                      </div>
+
+                      <div className="pt-1">
+                        <Link
+                          href={`/contact?subject=${encodeURIComponent(`Request for Mentorship - ${member.name}`)}`}
+                        >
+                          <Button
+                            size="sm"
+                            className="bg-white hover:bg-slate-100 text-[#0f2c59] rounded-xl text-xs font-bold h-9 px-4 transition-colors shadow-xs cursor-pointer gap-1.5 border-0"
+                          >
+                            <span>Request for Mentorship</span>
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </Button>
+                        </Link>
+                      </div>
                     </div>
                   </div>
-                </div>
-              );
-            })}
+                );
+              })}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* =========================================================================
           05. INSTITUTIONAL MENTOR PANEL (RUNNING MARQUEE DIRECTLY ABOVE FOOTER)
@@ -1034,25 +1365,33 @@ export default function MentorsPage() {
           data-mentor-reveal
           className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 text-center mb-9 sm:mb-11"
         >
+          <span className="inline-block text-[11px] font-bold uppercase tracking-[0.16em] text-sky-300 mb-2">
+            MAMCET Academic &amp; Research Mentors ({INSTITUTIONAL_MENTORS.length} Empaneled Faculty)
+          </span>
           <h2 className="text-2xl sm:text-3xl font-black !text-white font-display tracking-tight">
             Institutional <span className="text-sky-300">Mentor Panel</span>
           </h2>
           <p className="text-xs sm:text-sm text-slate-300 mt-2 max-w-2xl mx-auto font-normal leading-relaxed">
-            Academic directors and department faculty guiding MAMCET innovators across research validation, business strategy, and engineering execution.
+            Academic principals, founders, professors, and faculty mentors guiding MAMCET innovators. Click any mentor card to inspect full credentials or book a mentorship session.
           </p>
         </div>
 
         <div data-mentor-reveal className="relative z-10">
-          {searchTerm.trim() !== "" ? (
+          {isFilteredView ? (
             <div className="max-w-6xl mx-auto px-4 sm:px-6">
               {filteredFacultyMentors.length === 0 ? (
                 <div className="text-center py-8 rounded-2xl bg-white/5 border border-white/10 text-slate-300 text-xs sm:text-sm">
-                  No faculty mentors matched &ldquo;{searchTerm}&rdquo;.
+                  No institutional panel mentors matched &ldquo;{searchTerm || selectedCategory}&rdquo;.
                 </div>
               ) : (
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                   {filteredFacultyMentors.map((mentor) => (
-                    <FacultyMarqueeCard key={mentor.id} mentor={mentor} compact />
+                    <FacultyMarqueeCard
+                      key={mentor.id}
+                      mentor={mentor}
+                      compact
+                      onSelect={setSelectedPanelMentor}
+                    />
                   ))}
                 </div>
               )}
@@ -1069,6 +1408,7 @@ export default function MentorsPage() {
                   <FacultyMarqueeCard
                     key={`mr1-${mentor.id}-${idx}`}
                     mentor={mentor}
+                    onSelect={setSelectedPanelMentor}
                   />
                 ))}
               </div>
@@ -1079,6 +1419,7 @@ export default function MentorsPage() {
                   <FacultyMarqueeCard
                     key={`mr2-${mentor.id}-${idx}`}
                     mentor={mentor}
+                    onSelect={setSelectedPanelMentor}
                   />
                 ))}
               </div>
@@ -1086,6 +1427,118 @@ export default function MentorsPage() {
           )}
         </div>
       </section>
+
+      {/* =========================================================================
+          MENTOR CREDENTIAL PROFILE MODAL
+         ========================================================================= */}
+      {selectedPanelMentor && (
+        <div
+          className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={() => setSelectedPanelMentor(null)}
+        >
+          <div
+            className="w-full max-w-lg rounded-3xl bg-[#0c1d3d] border border-slate-700/80 text-white shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="relative flex items-center gap-4 p-5 sm:p-6 border-b border-white/10 bg-gradient-to-r from-[#091c3e] via-[#0f2c59] to-[#271528]">
+              <button
+                type="button"
+                aria-label="Close mentor details"
+                onClick={() => setSelectedPanelMentor(null)}
+                className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-200 transition-colors cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+
+              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border border-white/20 bg-[#102954] shrink-0 flex items-center justify-center">
+                {selectedPanelMentor.image ? (
+                  <img
+                    src={selectedPanelMentor.image}
+                    alt={selectedPanelMentor.name}
+                    className="w-full h-full object-cover object-top"
+                  />
+                ) : (
+                  <span className="text-xl font-black text-white font-display">
+                    {getInitials(selectedPanelMentor.name)}
+                  </span>
+                )}
+              </div>
+
+              <div className="min-w-0 pr-8">
+                <div className="text-[10.5px] font-bold uppercase tracking-[0.13em] text-sky-300">
+                  {selectedPanelMentor.role}
+                </div>
+                <h3 className="text-lg sm:text-xl font-black !text-white font-display leading-snug">
+                  {selectedPanelMentor.name}
+                </h3>
+                <div className="text-xs text-slate-300 flex items-center gap-1.5 mt-0.5">
+                  <GraduationCap className="w-3.5 h-3.5 text-rose-300 shrink-0" />
+                  <span>{selectedPanelMentor.qualifications}</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="p-5 sm:p-6 space-y-4">
+              <div className="grid grid-cols-3 gap-2.5">
+                <div className="p-3 rounded-xl bg-white/5 border border-white/10">
+                  <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                    Experience
+                  </div>
+                  <div className="text-sm font-bold text-white mt-0.5">
+                    {selectedPanelMentor.experience}
+                  </div>
+                </div>
+                <div className="p-3 rounded-xl bg-white/5 border border-white/10">
+                  <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                    Guided
+                  </div>
+                  <div className="text-sm font-bold text-emerald-300 mt-0.5">
+                    {selectedPanelMentor.innovatorsGuided} Innovators
+                  </div>
+                </div>
+                <div className="p-3 rounded-xl bg-white/5 border border-white/10">
+                  <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                    Date Joined
+                  </div>
+                  <div className="text-sm font-bold text-sky-200 mt-0.5">
+                    {selectedPanelMentor.dateOfJoining}
+                  </div>
+                </div>
+              </div>
+
+              <div className="p-3.5 rounded-xl bg-white/5 border border-white/10 space-y-1">
+                <div className="text-[10px] font-bold uppercase tracking-wider text-sky-300">
+                  Mentorship Focus · {selectedPanelMentor.category}
+                </div>
+                <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                  {selectedPanelMentor.focus}
+                </p>
+              </div>
+
+              <div className="flex items-center justify-end gap-2.5 pt-1">
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => setSelectedPanelMentor(null)}
+                  className="border-white/20 bg-white/5 hover:bg-white/10 text-white rounded-xl text-xs h-9 px-4 cursor-pointer"
+                >
+                  Close
+                </Button>
+                <Link
+                  href={`/contact?subject=${encodeURIComponent(
+                    `Request for Mentorship - ${selectedPanelMentor.name}`
+                  )}`}
+                >
+                  <Button className="bg-white hover:bg-slate-100 text-[#0f2c59] font-bold rounded-xl text-xs h-9 px-4 gap-1.5 cursor-pointer">
+                    <span>Request for Mentorship</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </Button>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
