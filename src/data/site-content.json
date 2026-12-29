@@ -225,154 +225,45 @@
       "location": "Mechanical Lab, MAMCET"
     }
   ],
+  "featureFlags": {
+    "enableEcosystem": false,
+    "enableDigitalPassport": false,
+    "enableFounderDashboard": false,
+    "enablePassportVerification": false
+  },
   "startups": [
     {
-      "name": "AeroDrone AI Labs",
-      "category": "ELECTRONICS_IOT_SMART",
-      "stage": "PROTOTYPE_MVP",
-      "oneLiner": "Autonomous precision agriculture drones with multi-spectral NIR payload for delta crop surveillance.",
-      "founders": "Karthik R. & MAMCET Aerospace Club",
-      "cohort": "Cohort 2026",
-      "logo": "",
-      "website": "https://",
-      "linkedin": "https://linkedin.com/company/",
-      "email": "",
-      "phone": "+91 ",
-      "funding": "TANSEED / MSME Applicant",
-      "impactMetric": "",
-      "tagsInput": "Hardware, IoT, DeepTech",
-      "tags": [
-        "Hardware",
-        "IoT",
-        "DeepTech"
-      ],
-      "id": "s_1795332004112"
-    },
-    {
-      "website": "https://roboagri.example.com",
-      "id": "s_test_1",
-      "category": "ELECTRONICS_IOT_SMART",
-      "stage": "EARLY_TRACTION",
-      "tags": [
-        "Robotics",
-        "IoT",
-        "AgriTech"
-      ],
-      "name": "RoboAgri Telemetry",
-      "founders": "Karthik R. & MAMCET Robotics Club",
-      "impactMetric": "12 Acres Tested",
-      "cohort": "Cohort 2026",
-      "linkedin": "https://linkedin.com/company/roboagri",
-      "oneLiner": "Autonomous irrigation rover equipped with multispectral weed identification.",
-      "funding": "TANSEED ₹10L Recommended",
-      "phone": "+91 98421 99999",
-      "email": "karthik@roboagri.example.com",
-      "logo": "/logos/startups/roboagri.svg"
-    },
-    {
-      "id": "s1",
-      "name": "AgroSens Telemetry",
-      "category": "ELECTRONICS_IOT_SMART",
-      "stage": "PROTOTYPE_MVP",
-      "oneLiner": "Solar-powered LoRa soil hydration and macronutrient telemetry nodes for delta farmers.",
-      "founders": "Arun K. & ECE Team",
-      "cohort": "Cohort 2026",
-      "website": "https://agrosens.example.com",
-      "linkedin": "https://linkedin.com/company/agrosens-telemetry",
-      "email": "contact@agrosens.example.com",
-      "phone": "+91 9842100001",
-      "funding": "TANSEED ₹10L Shortlisted",
-      "impactMetric": "8 Field Pilots in Trichy District",
-      "tags": [
-        "IoT",
-        "Agriculture",
-        "LoRaWAN"
-      ],
-      "logo": "/logos/startups/agrosens.svg"
-    },
-    {
-      "id": "s2",
-      "name": "ThermaGrid Analytics",
-      "category": "RENEWABLE_ENERGY_CLEAN_TECH",
-      "stage": "PROOF_OF_CONCEPT",
-      "oneLiner": "Edge AI camera for rooftop photovoltaic thermal fault identification and cleaning schedules.",
-      "founders": "Sivaram M. & K. Divya",
-      "cohort": "Cohort 2026",
-      "website": "https://thermagrid.example.com",
-      "linkedin": "https://linkedin.com/company/thermagrid",
-      "email": "sivaram@thermagrid.example.com",
-      "phone": "+91 9842100002",
-      "funding": "MSME ₹15L Applicant",
-      "impactMetric": "14% Energy Yield Improvement",
-      "tags": [
-        "CleanTech",
-        "Edge AI",
-        "Solar"
-      ],
-      "logo": "/logos/startups/thermagrid.svg"
-    },
-    {
-      "id": "s3",
-      "name": "AeroInspect Drone Tech",
-      "category": "ADVANCED_MANUFACTURING",
-      "stage": "EARLY_TRACTION",
-      "oneLiner": "Autonomous obstacle-avoidance quadcopters for high-tension transmission line inspection.",
-      "founders": "Mohammed R. & Mechanical Team",
-      "cohort": "Cohort 2025",
-      "website": "https://aeroinspect.example.com",
-      "linkedin": "https://linkedin.com/company/aeroinspect",
-      "email": "info@aeroinspect.example.com",
-      "phone": "+91 9842100003",
-      "funding": "EDII-TN IVP Voucher B (₹5L)",
-      "impactMetric": "2 MoUs Signed with Regional Utilities",
-      "tags": [
-        "Drones",
-        "Robotics",
-        "Inspection"
-      ],
-      "logo": "/logos/startups/aeroinspect.svg"
-    },
-    {
-      "id": "s4",
-      "name": "AquaCycle Bio-Filters",
-      "category": "SUSTAINABLE_INFRASTRUCTURE",
-      "stage": "PROTOTYPE_MVP",
-      "oneLiner": "Activated agricultural-waste based bio-filtration media for textile dye effluent treatment.",
-      "founders": "Kavitha R. (Civil/Env)",
-      "cohort": "Cohort 2026",
-      "website": "https://aquacycle.example.com",
-      "linkedin": "https://linkedin.com/company/aquacycle",
-      "email": "kavitha@aquacycle.example.com",
-      "phone": "+91 9842100004",
-      "funding": "Seed Facilitation",
-      "impactMetric": "92% Turbidity Reduction Achieved",
-      "tags": [
-        "CleanWater",
-        "Sustainability",
-        "BioMaterials"
-      ],
-      "logo": "/logos/startups/aquacycle.svg"
-    },
-    {
-      "id": "s5",
-      "name": "MedPulse Edge Telecare",
+      "id": "f5coders",
+      "slug": "f5coders-technologies-private-limited",
+      "name": "F5coders Technologies Private Limited",
       "category": "AI_DATA_SCIENCE",
-      "stage": "IDEATION",
-      "oneLiner": "Non-invasive optical pulse transit time biomarker sensor for rural healthcare centers.",
-      "founders": "Naveen V.",
-      "cohort": "Cohort 2026",
-      "website": "https://medpulse.example.com",
-      "linkedin": "https://linkedin.com/company/medpulse",
-      "email": "naveen@medpulse.example.com",
-      "phone": "+91 9842100005",
-      "funding": "Provisional Patent Supported",
-      "impactMetric": "Provisional Patent in Progress",
-      "tags": [
-        "Healthcare",
-        "Sensors",
-        "Telemetry"
+      "stage": "EARLY_TRACTION",
+      "oneLiner": "Enterprise software engineering, applied AI automation, and scalable full-stack web & ERP systems built by founders incubated at MASTeR Incubation Foundation.",
+      "founders": "JASIM FAWAZ U & MOHAMED YUNUS A",
+      "founderProfiles": [
+        {
+          "name": "JASIM FAWAZ U",
+          "role": "Founder",
+          "phone": "+91 94431 92318"
+        },
+        {
+          "name": "MOHAMED YUNUS A",
+          "role": "Co-Founder",
+          "phone": "+91 9597214527"
+        }
       ],
-      "logo": "/logos/startups/medpulse.svg"
+      "cohort": "Incubated Venture",
+      "website": "https://f5coders.com",
+      "linkedin": "https://www.linkedin.com/company/f5coders-technologies-private-limited/",
+      "email": "innovate@f5coders.com",
+      "phone": "+91 94431 92318",
+      "impactMetric": "Custom ERP, AI Automation & Digital Solutions",
+      "tags": [
+        "AI & Digital Technologies",
+        "Enterprise ERP",
+        "Full-Stack Software"
+      ],
+      "logo": "/logos/startups/f5coders.png"
     }
   ],
   "events": [

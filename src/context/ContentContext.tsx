@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from "react";
 import initialContent from "@/data/site-content.json";
 
 export interface FeatureFlags {
@@ -28,16 +28,19 @@ const ContentContext = createContext<ContentContextType>({
   loading: false,
 });
 
-const STORAGE_KEY = "mif_site_content_v3";
-const STORAGE_TIME_KEY = "mif_site_content_updated_at_v3";
+const STORAGE_KEY = "mif_site_content_v4";
+const STORAGE_TIME_KEY = "mif_site_content_updated_at_v4";
 
 export function ContentProvider({ children }: { children: React.ReactNode }) {
   const [content, setContent] = useState<SiteContent>(initialContent);
   const [loading, setLoading] = useState(false);
+  const lastFetchedAtRef = useRef<number>(0);
 
-  // Load from localStorage on client mount as instant cache
+  // Hydrate cached updates cleanly on mount while removing stale v3 cache
   useEffect(() => {
     try {
+      localStorage.removeItem("mif_site_content_v3");
+      localStorage.removeItem("mif_site_content_updated_at_v3");
       const cached = localStorage.getItem(STORAGE_KEY);
       if (cached) {
         const parsed = JSON.parse(cached);
@@ -45,14 +48,18 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
           setContent((prev) => ({ ...prev, ...parsed }));
         }
       }
-    } catch (e) {
-      // ignore
+    } catch {
+      // ignore storage access issues
     }
   }, []);
 
-  const fetchContent = async () => {
+  const fetchContent = useCallback(async (force = false) => {
+    const now = Date.now();
+    if (!force && now - lastFetchedAtRef.current < 60000) return;
+
     try {
       setLoading(true);
+      lastFetchedAtRef.current = now;
       const res = await fetch("/api/admin/content");
       const json = await res.json();
       if (json.success && json.data) {
@@ -62,24 +69,27 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
           if (json.timestamp) {
             localStorage.setItem(STORAGE_TIME_KEY, json.timestamp.toString());
           }
-        } catch (e) {}
+        } catch {
+          // ignore
+        }
       }
     } catch (err) {
       console.warn("Failed to fetch dynamic content, using bundled fallback:", err);
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
-    fetchContent();
+    fetchContent(true);
 
-    // Listen for cross-tab or cross-component updates
     const handleStorageChange = (e: StorageEvent) => {
       if (e.key === STORAGE_KEY && e.newValue) {
         try {
           setContent(JSON.parse(e.newValue));
-        } catch (err) {}
+        } catch {
+          // ignore
+        }
       }
     };
 
@@ -89,35 +99,25 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
       }
     };
 
-    window.addEventListener("storage", handleStorageChange);
-    window.addEventListener("mif_content_changed", handleCustomChange);
-
-    // Revalidate with server whenever user refocuses tab or becomes visible
     const handleVisibilityChange = () => {
       if (typeof document !== "undefined" && document.visibilityState === "visible") {
-        fetchContent();
+        fetchContent(false);
       }
     };
-    window.addEventListener("visibilitychange", handleVisibilityChange);
-    window.addEventListener("focus", fetchContent);
 
-    // Continuous 20-second background synchronization between Admin & Live pages
-    const syncInterval = setInterval(() => {
-      fetchContent();
-    }, 20000);
+    window.addEventListener("storage", handleStorageChange);
+    window.addEventListener("mif_content_changed", handleCustomChange);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
 
     return () => {
       window.removeEventListener("storage", handleStorageChange);
       window.removeEventListener("mif_content_changed", handleCustomChange);
-      window.removeEventListener("visibilitychange", handleVisibilityChange);
-      window.removeEventListener("focus", fetchContent);
-      clearInterval(syncInterval);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
     };
-  }, []);
+  }, [fetchContent]);
 
   const updateSection = async (section: keyof SiteContent, data: any): Promise<boolean> => {
     const now = Date.now();
-    // 1. Optimistically update local state immediately
     const updated = {
       ...content,
       [section]: data,
@@ -128,9 +128,10 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
       localStorage.setItem(STORAGE_TIME_KEY, now.toString());
       window.dispatchEvent(new CustomEvent("mif_content_changed", { detail: updated }));
-    } catch (e) {}
+    } catch {
+      // ignore
+    }
 
-    // 2. Persist to API
     try {
       const res = await fetch("/api/admin/content", {
         method: "POST",
@@ -143,10 +144,12 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(json.data));
           localStorage.setItem(STORAGE_TIME_KEY, now.toString());
-        } catch (e) {}
+        } catch {
+          // ignore
+        }
         return true;
       }
-      return true; // Return true as local state & localStorage are already updated
+      return true;
     } catch (err) {
       console.error("Failed to update section on server, kept in local storage:", err);
       return true;
@@ -158,7 +161,7 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
       value={{
         content,
         updateSection,
-        refreshContent: fetchContent,
+        refreshContent: () => fetchContent(true),
         loading,
       }}
     >

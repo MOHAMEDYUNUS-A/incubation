@@ -25,13 +25,21 @@ export interface IncubationProgramStage {
   milestones: string[];
 }
 
+export interface StartupFounderInfo {
+  name: string;
+  role?: string;
+  phone: string;
+}
+
 export interface StartupShowcaseItem {
   id: string;
+  slug?: string;
   name: string;
   category: string;
   stage: string;
   oneLiner: string;
   founders: string;
+  founderProfiles?: StartupFounderInfo[];
   cohort: string;
   tags: string[];
   impactMetric: string;
@@ -284,109 +292,28 @@ export const FOUNDATION_INFO = {
   ],
 };
 
-// Cohort & Demo Startups (Clearly designated as cohort showcase)
+// Incubated Venture Directory — Primary Incubatee
 export const STARTUP_SHOWCASE: StartupShowcaseItem[] = [
   {
-    id: "s1",
-    name: "AgroSens Telemetry",
-    category: "ELECTRONICS_IOT_SMART",
-    stage: "PROTOTYPE_MVP",
-    oneLiner: "Solar-powered LoRa soil hydration and macronutrient telemetry nodes for delta farmers.",
-    founders: "Arun K. & ECE Team",
-    cohort: "Cohort 2026",
-    tags: ["IoT", "Agriculture", "Hardware"],
-    impactMetric: "8 Field Pilots in Trichy District",
-    logo: "/logos/startups/agrosens.svg",
-    website: "https://agrosens.example.com",
-    linkedin: "https://linkedin.com/company/agrosens-telemetry",
-    email: "contact@agrosens.example.com",
-    phone: "+91 9842100001",
-    funding: "TANSEED ₹10L Shortlisted",
-  },
-  {
-    id: "s2",
-    name: "ThermaGrid Analytics",
-    category: "RENEWABLE_ENERGY_CLEAN_TECH",
-    stage: "PROOF_OF_CONCEPT",
-    oneLiner: "Edge AI camera for rooftop photovoltaic thermal fault identification and cleaning schedules.",
-    founders: "Sivaram M. & K. Divya",
-    cohort: "Cohort 2026",
-    tags: ["CleanTech", "Edge AI", "Solar"],
-    impactMetric: "14% Energy Yield Improvement",
-    logo: "/logos/startups/thermagrid.svg",
-    website: "https://thermagrid.example.com",
-    linkedin: "https://linkedin.com/company/thermagrid",
-    email: "sivaram@thermagrid.example.com",
-    phone: "+91 9842100002",
-    funding: "MSME ₹15L Applicant",
-  },
-  {
-    id: "s3",
-    name: "AeroInspect Drone Tech",
-    category: "ADVANCED_MANUFACTURING",
-    stage: "EARLY_TRACTION",
-    oneLiner: "Autonomous obstacle-avoidance quadcopters for high-tension transmission line inspection.",
-    founders: "Mohammed R. & Team",
-    cohort: "Cohort 2025",
-    tags: ["Drones", "Manufacturing", "Robotics"],
-    impactMetric: "2 MoUs Signed with Regional Utilities",
-    logo: "/logos/startups/aeroinspect.svg",
-    website: "https://aeroinspect.example.com",
-    linkedin: "https://linkedin.com/company/aeroinspect",
-    email: "info@aeroinspect.example.com",
-    phone: "+91 9842100003",
-    funding: "EDII-TN IVP Voucher B (₹5L)",
-  },
-  {
-    id: "s4",
-    name: "AquaCycle Bio-Filters",
-    category: "SUSTAINABLE_INFRASTRUCTURE",
-    stage: "PROTOTYPE_MVP",
-    oneLiner: "Activated agricultural-waste based bio-filtration media for textile dye effluent treatment.",
-    founders: "Kavitha R. (Civil/Env)",
-    cohort: "Cohort 2026",
-    tags: ["Sustainability", "CleanWater", "BioMaterials"],
-    impactMetric: "92% Turbidity Reduction Achieved",
-    logo: "/logos/startups/aquacycle.svg",
-    website: "https://aquacycle.example.com",
-    linkedin: "https://linkedin.com/company/aquacycle",
-    email: "kavitha@aquacycle.example.com",
-    phone: "+91 9842100004",
-    funding: "Seed Facilitation",
-  },
-  {
-    id: "s5",
-    name: "MedPulse Edge Telecare",
+    id: "f5coders",
+    slug: "f5coders-technologies-private-limited",
+    name: "F5coders Technologies Private Limited",
     category: "AI_DATA_SCIENCE",
-    stage: "IDEATION",
-    oneLiner: "Non-invasive optical pulse transit time biomarker sensor for rural healthcare centers.",
-    founders: "Naveen V.",
-    cohort: "Cohort 2026",
-    tags: ["Healthcare", "AI", "Sensors"],
-    impactMetric: "Provisional Patent in Progress",
-    logo: "/logos/startups/medpulse.svg",
-    website: "https://medpulse.example.com",
-    linkedin: "https://linkedin.com/company/medpulse",
-    email: "naveen@medpulse.example.com",
-    phone: "+91 9842100005",
-    funding: "Provisional Patent Supported",
-  },
-  {
-    id: "s6",
-    name: "RoboAgri Telemetry",
-    category: "ELECTRONICS_IOT_SMART",
     stage: "EARLY_TRACTION",
-    oneLiner: "Autonomous irrigation rover equipped with multispectral weed identification.",
-    founders: "Karthik R. & MAMCET Robotics Club",
-    cohort: "Cohort 2026",
-    tags: ["Robotics", "IoT", "AgriTech"],
-    impactMetric: "12 Acres Tested",
-    logo: "/logos/startups/roboagri.svg",
-    website: "https://roboagri.example.com",
-    linkedin: "https://linkedin.com/company/roboagri",
-    email: "karthik@roboagri.example.com",
-    phone: "+91 98421 99999",
-    funding: "TANSEED ₹10L Recommended",
+    oneLiner: "Enterprise software engineering, applied AI automation, and scalable full-stack web & ERP systems built by founders incubated at MASTeR Incubation Foundation.",
+    founders: "JASIM FAWAZ U & MOHAMED YUNUS A",
+    founderProfiles: [
+      { name: "JASIM FAWAZ U", role: "Founder", phone: "+91 94431 92318" },
+      { name: "MOHAMED YUNUS A", role: "Co-Founder", phone: "+91 9597214527" },
+    ],
+    cohort: "Incubated Venture",
+    tags: ["AI & Digital Technologies", "Enterprise ERP", "Full-Stack Software"],
+    impactMetric: "Custom ERP, AI Automation & Digital Solutions",
+    logo: "/logos/startups/f5coders.png",
+    website: "https://f5coders.com",
+    linkedin: "https://www.linkedin.com/company/f5coders-technologies-private-limited/",
+    email: "innovate@f5coders.com",
+    phone: "+91 94431 92318",
   },
 ];
 

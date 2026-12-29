@@ -24,15 +24,6 @@ export default function Navbar() {
       { name: "Startup Directory", href: "/startups" },
       { name: "Our Mentors", href: "/mentors" },
     ];
-    if (flags.enableDigitalPassport) {
-      startupsSubmenu.push({ name: "Digital Startup Passport", href: "/startup-passport/MASTER-SP-2026-0001" });
-    }
-    if (flags.enablePassportVerification) {
-      startupsSubmenu.push({ name: "Passport Verification", href: "/startup-passport/verify/MASTER-SP-2026-0001" });
-    }
-    if (flags.enableFounderDashboard) {
-      startupsSubmenu.push({ name: "Founder Dashboard", href: "/dashboard/startup-passport" });
-    }
 
     const links = [
       { name: "Home", href: "/" },

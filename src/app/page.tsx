@@ -1,7 +1,6 @@
 "use client";
 
-import React, { useState, useCallback, useEffect } from "react";
-import { motion } from "framer-motion";
+import React from "react";
 import SplashScreen from "@/components/ui/SplashScreen";
 import Hero from "@/components/hero/Hero";
 import WelcomeSection from "@/components/sections/WelcomeSection";
@@ -16,84 +15,23 @@ import BrochureOverviewSection from "@/components/sections/BrochureOverviewSecti
 import ApplicationCTA from "@/components/sections/ApplicationCTA";
 
 export default function HomePage() {
-  const [isZooming, setIsZooming] = useState(false);
-  const [splashFinished, setSplashFinished] = useState(false);
-
-  // Check optional ?skip_splash=true parameter
-  useEffect(() => {
-    try {
-      const urlParams = new URLSearchParams(window.location.search);
-      if (urlParams.get("skip_splash") === "true") {
-        setSplashFinished(true);
-      }
-    } catch {
-      // Ignore if window undefined
-    }
-  }, []);
-
-  const handleZoomStart = useCallback(() => {
-    setIsZooming(true);
-  }, []);
-
-  const handleComplete = useCallback(() => {
-    setIsZooming(true);
-    setSplashFinished(true);
-  }, []);
-
   return (
     <>
-      {/* 00. Institutional Opening Splash Screen with Dramatic Zoom-in Transition */}
-      <SplashScreen onZoomStart={handleZoomStart} onComplete={handleComplete} />
+      <SplashScreen />
 
-      <motion.div
-        initial={false}
-        animate={
-          splashFinished || isZooming
-            ? {
-                scale: 1,
-                opacity: 1,
-                transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] },
-              }
-            : {
-                scale: 0.98,
-                opacity: 0.9,
-              }
-        }
-        className="flex flex-col min-h-screen origin-center"
-      >
-        {/* 01. Dynamic Hero Section (Zero Opacity Campus Slider, Minimized Fonts, Clean Typography) */}
+      <div className="flex flex-col min-h-screen">
         <Hero />
-
-        {/* 02. Welcome to MASTeR Incubation Foundation (Prominent Accredited Logos & 3-Card Value Pillar) */}
         <WelcomeSection />
-
-        {/* 03. The Epicenter of Disruptive Breakthroughs (3D Animated Floating Box with Interactive Personas) */}
         <DisruptiveEpicenter />
-
-        {/* 04. MIF Ecosystem Impact (Positioned Immediately After Epicenter with Live Animated Counters) */}
         <EcosystemImpact />
-
-        {/* 05. INFRASTRUCTURE DETAILS (Floating in Air Facility Showcase & Orange Verified Checklist) */}
         <InfrastructureDetails />
-
-        {/* 06. 5 Priority Focus Areas (Rural Technology & Renewable Energy) */}
         <FocusAreas />
-
-        {/* 07. "Moments That Matter" Running Gallery (Flowing Left to Right + 4-Column Photo Grid Toggle) */}
         <CampusPhotoGallery />
-
-        {/* 08. Join Us — Be Part of Our Growing Innovation Ecosystem */}
         <JoinUsEcosystem />
-
-        {/* 09. Upcoming Workshops, Bootcamps & News Events */}
         <EventsNews />
-
-        {/* 10. Official Pre-Incubation Centre Overview & Downloadable PDF Brochure */}
         <BrochureOverviewSection />
-
-        {/* 11. Final Application & Call to Action */}
         <ApplicationCTA />
-      </motion.div>
+      </div>
     </>
   );
 }
