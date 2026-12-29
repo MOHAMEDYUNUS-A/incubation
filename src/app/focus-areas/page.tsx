@@ -2,58 +2,55 @@
 
 import React from "react";
 import Link from "next/link";
-import { FOCUS_AREAS } from "@/lib/db/mockData";
+import { FOCUS_AREAS, PRIMARY_FOCUS_DOMAIN } from "@/lib/db/mockData";
 import {
+  Sun,
+  Wrench,
+  Sprout,
   BrainCircuit,
-  Zap,
-  Code2,
-  Cpu,
-  Radio,
   Building2,
-  Sparkles,
   CheckCircle2,
   ArrowRight,
-  Layers,
+  Compass,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FadeUp, RevealLeft, RevealRight, XYZCard } from "@/components/animations/LightAnimations";
 
 const ICON_MAP: Record<string, React.ElementType> = {
+  Sun,
+  Wrench,
+  Sprout,
   BrainCircuit,
-  Zap,
-  Code2,
-  Cpu,
-  Radio,
   Building2,
-  Sparkles,
 };
 
 const TRACK_IMAGES: Record<string, string> = {
-  "ai-ds": "/images/focus-areas/ai-edge-compute.jpg",
-  "clean-energy": "/images/focus-areas/renewable-energy-cleantech.jpg",
-  "digital-tech": "/images/focus-areas/cloud-saas-cybersecurity.jpg",
-  "adv-mfg": "/images/focus-areas/robotics-drones.jpg",
-  "iot-smart": "/images/focus-areas/iot-telemetry.jpg",
-  "sustainable-infra": "/images/focus-areas/agritech-biomaterial.jpg",
-  "other-eng": "/images/focus-areas/healthcare-medcare.jpg",
+  "solar-renewable": "/images/focus-areas/renewable-energy-cleantech.jpg",
+  "product-engineering": "/images/focus-areas/robotics-drones.jpg",
+  "smart-agriculture": "/images/focus-areas/agritech-biomaterial.jpg",
+  "ai-digital": "/images/focus-areas/ai-edge-compute.jpg",
+  "environmental-infra": "/images/focus-areas/iot-telemetry.jpg",
 };
 
 export default function FocusAreasPage() {
   return (
     <div className="pt-32 sm:pt-36 pb-24 bg-slate-50 min-h-screen">
       <div className="container max-w-7xl mx-auto px-4 sm:px-6">
-        <FadeUp className="max-w-3xl mb-16">
-          <h1 className="text-4xl sm:text-6xl font-black text-slate-900 tracking-tight font-display">
-            7 Core Engineering Focus Areas
+        <FadeUp className="max-w-3xl mb-14">
+          <span className="inline-block text-xs font-bold uppercase tracking-[0.16em] text-[#772b38] mb-2">
+            Primary Domain · {PRIMARY_FOCUS_DOMAIN}
+          </span>
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-slate-900 tracking-tight font-display">
+            5 Core Focus Areas
           </h1>
           <p className="text-base sm:text-lg text-slate-600 mt-4 leading-relaxed font-normal">
-            Our specialized infrastructure, rapid prototyping maker laboratories, and faculty mentors are purpose-built to accelerate engineering innovations across these 7 strategic domains.
+            Under our primary domain of <strong className="text-slate-900">{PRIMARY_FOCUS_DOMAIN}</strong>, our prototyping maker labs and faculty mentors accelerate ventures across 5 focused engineering tracks.
           </p>
         </FadeUp>
 
         <div className="space-y-8">
           {FOCUS_AREAS.map((area, idx) => {
-            const Icon = ICON_MAP[area.iconName] || Sparkles;
+            const Icon = ICON_MAP[area.iconName] || Compass;
             const trackImage = TRACK_IMAGES[area.id] || "/images/incubation/incubation-workspace.jpeg";
             const Wrapper = idx % 2 === 0 ? RevealLeft : RevealRight;
 
@@ -64,7 +61,7 @@ export default function FocusAreasPage() {
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                       <div className="lg:col-span-8 space-y-5">
                         <div className="flex items-center gap-3">
-                          <div className="w-12 h-12 rounded-2xl bg-[#772b38]/10 border border-[#772b38]/20 flex items-center justify-center text-[#772b38] shadow-xs">
+                          <div className="w-12 h-12 rounded-2xl bg-[#772b38]/10 border border-[#772b38]/20 flex items-center justify-center text-[#772b38] shadow-xs shrink-0">
                             <Icon className="w-6 h-6" />
                           </div>
                           <div>
@@ -81,7 +78,7 @@ export default function FocusAreasPage() {
 
                         <div className="pt-2">
                           <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-3 font-mono">
-                            Specialized Sub-Tracks & Focus Domains:
+                            Specialized Sub-Tracks &amp; Applications:
                           </span>
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                             {area.subtracks.map((sub, i) => (
@@ -103,9 +100,11 @@ export default function FocusAreasPage() {
                             <img
                               src={trackImage}
                               alt={area.title}
+                              loading="lazy"
+                              decoding="async"
                               className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500"
                             />
-                            <div className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-slate-950/75 backdrop-blur-xs text-[10px] font-mono font-bold text-white border border-white/20">
+                            <div className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-slate-950/85 text-[10px] font-mono font-bold text-white border border-white/20">
                               Track 0{idx + 1}
                             </div>
                           </div>
@@ -113,14 +112,14 @@ export default function FocusAreasPage() {
                             Dedicated Mentorship Bay
                           </span>
                           <h4 className="text-sm font-bold text-slate-900 mt-1 mb-2 font-display">
-                            Faculty Guidance & Maker Labs
+                            Faculty Guidance &amp; Maker Labs
                           </h4>
                           <p className="text-xs text-slate-600 leading-relaxed mb-4 font-normal">
-                            Access specialized departmental research labs, high-precision test benches, and provisional patent assistance.
+                            Access specialized departmental research labs, field testing benches, and grant proposal mentorship.
                           </p>
                         </div>
 
-                        <Link href={`/apply?track=${area.categoryKey}`}>
+                        <Link href={`/apply?track=${area.categoryKey}`} prefetch={false}>
                           <Button className="w-full bg-[#772b38] hover:bg-[#5e212b] text-white font-bold text-xs h-10 gap-1.5 shadow-sm">
                             <span>Apply in this Track</span>
                             <ArrowRight className="w-3.5 h-3.5" />

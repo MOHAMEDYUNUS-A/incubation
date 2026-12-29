@@ -85,42 +85,32 @@ const MARQUEE_ROW_3 = [
   { img: "/images/incubation/img-54.jpeg", label: "Hackathon Testing" },
 ];
 
-// Interactive Track Highlights
+// Interactive Track Highlights — Primary Domain: Rural Technology & Renewable Energy
 const TRACK_BENEFITS: Record<string, { grant: string; labs: string; mentor: string }> = {
-  AI_DATA_SCIENCE: {
-    grant: "TANSEED ₹10L & IVP-A ₹2L",
-    labs: "High-Throughput Computing & AI Lab",
-    mentor: "Dr. P. Lilly Florence (AI Architecture)",
-  },
-  ELECTRONICS_IOT_SMART: {
-    grant: "TANSEED ₹10L & MSME Hackathon ₹15L",
-    labs: "LoRaWAN Gateway & Multi-Layer PCB Station",
-    mentor: "Ms. Hemalatha Balakrishnan (IoT Hardware)",
-  },
   RENEWABLE_ENERGY_CLEAN_TECH: {
     grant: "MSME Idea Hackathon ₹15L",
-    labs: "Battery Testing Bays & Solar Telemetry",
-    mentor: "CleanTech Advisory Council",
+    labs: "Solar PV Test Bench & Microgrid Lab",
+    mentor: "Solar & Renewable Power Advisory Panel",
   },
   ADVANCED_MANUFACTURING: {
     grant: "MSME Seed Support ₹15L",
-    labs: "Additive 3D Printers & CNC Machining",
-    mentor: "Dr. S. Ravimaran (Rapid Tooling)",
+    labs: "Additive 3D Printers & Precision CNC Lab",
+    mentor: "Dr. S. Rajasekaran & Fabrication Panel",
   },
-  DIGITAL_TECH_SOFTWARE: {
-    grant: "StartupTN TANSEED 4.0 (₹10L)",
-    labs: "Cloud DevSecOps & Software Lab",
-    mentor: "IITMIC Enterprise Software Network",
+  ELECTRONICS_IOT_SMART: {
+    grant: "TANSEED ₹10L & MSME Hackathon ₹15L",
+    labs: "LoRaWAN Agri-Sensor & Embedded IoT Bench",
+    mentor: "Ms. Hemalatha Balakrishnan (Agri-IoT & ECE)",
+  },
+  AI_DATA_SCIENCE: {
+    grant: "TANSEED ₹10L & IVP-A ₹2L",
+    labs: "High-Throughput Computing & AI Lab",
+    mentor: "MIF Computing & AI Faculty Advisors",
   },
   SUSTAINABLE_INFRASTRUCTURE: {
     grant: "EDII-TN IVP-B & Seed Syndicate",
-    labs: "Materials Testing & Smart Sensors",
-    mentor: "Civil & Environmental Advisory",
-  },
-  OTHER_ENGINEERING_INNOVATION: {
-    grant: "TANSEED Pre-Seed ₹10L",
-    labs: "Multi-Disciplinary Prototyping Bay",
-    mentor: "Incubation Directorate Panel",
+    labs: "Environmental Testing & Water Analysis Lab",
+    mentor: "Civil & Environmental Engineering Advisory",
   },
 };
 
@@ -658,11 +648,10 @@ export default function ApplyPage() {
                           setActiveTrackTab(fa.categoryKey);
                           setValue("category", fa.categoryKey as any);
                         }}
-                        className={`w-full p-2.5 rounded-xl text-left text-xs font-medium transition-all flex items-center justify-between cursor-pointer ${
-                          isSelected
+                        className={`w-full p-2.5 rounded-xl text-left text-xs font-medium transition-all flex items-center justify-between cursor-pointer ${isSelected
                             ? "bg-[#772b38] text-white shadow-md border border-[#ff8097]/50 font-bold"
                             : "bg-white/5 text-slate-300 hover:bg-white/10 border border-white/10"
-                        }`}
+                          }`}
                       >
                         <span className="truncate pr-2">{fa.title}</span>
                         {isSelected && <Check className="w-3.5 h-3.5 text-white shrink-0" />}
@@ -712,13 +701,12 @@ export default function ApplyPage() {
                     </span>
                   </div>
                   <span
-                    className={`text-xs font-extrabold px-2.5 py-0.5 rounded-full ${
-                      applicationStrength >= 80
+                    className={`text-xs font-extrabold px-2.5 py-0.5 rounded-full ${applicationStrength >= 80
                         ? "bg-emerald-500/20 text-emerald-300 border border-emerald-400/40"
                         : applicationStrength >= 50
-                        ? "bg-amber-500/20 text-amber-300 border border-amber-400/40"
-                        : "bg-white/10 text-slate-300"
-                    }`}
+                          ? "bg-amber-500/20 text-amber-300 border border-amber-400/40"
+                          : "bg-white/10 text-slate-300"
+                      }`}
                   >
                     {applicationStrength}%
                   </span>
@@ -727,13 +715,12 @@ export default function ApplyPage() {
                 {/* Progress bar */}
                 <div className="w-full h-2 bg-white/10 rounded-full overflow-hidden">
                   <div
-                    className={`h-full transition-all duration-500 rounded-full ${
-                      applicationStrength >= 80
+                    className={`h-full transition-all duration-500 rounded-full ${applicationStrength >= 80
                         ? "bg-emerald-400"
                         : applicationStrength >= 50
-                        ? "bg-amber-400"
-                        : "bg-[#ff8097]"
-                    }`}
+                          ? "bg-amber-400"
+                          : "bg-[#ff8097]"
+                      }`}
                     style={{ width: `${applicationStrength}%` }}
                   />
                 </div>
@@ -847,33 +834,29 @@ export default function ApplyPage() {
                           onClick={() => {
                             if (item.s < step) setStep(item.s);
                           }}
-                          className={`flex flex-col items-center text-center group transition-all ${
-                            item.s < step ? "cursor-pointer" : ""
-                          }`}
+                          className={`flex flex-col items-center text-center group transition-all ${item.s < step ? "cursor-pointer" : ""
+                            }`}
                         >
                           <div
-                            className={`w-10 h-10 rounded-2xl flex items-center justify-center text-xs font-bold transition-all mb-2 ${
-                              isCurrent
+                            className={`w-10 h-10 rounded-2xl flex items-center justify-center text-xs font-bold transition-all mb-2 ${isCurrent
                                 ? "bg-[#772b38] text-white shadow-md shadow-[#772b38]/30 scale-105 ring-2 ring-[#772b38]/40"
                                 : isPassed
-                                ? "bg-emerald-100 text-emerald-800 border border-emerald-300"
-                                : "bg-slate-100 text-slate-400 border border-slate-200"
-                            }`}
+                                  ? "bg-emerald-100 text-emerald-800 border border-emerald-300"
+                                  : "bg-slate-100 text-slate-400 border border-slate-200"
+                              }`}
                           >
                             {isPassed ? <Check className="w-5 h-5 text-emerald-700" /> : <ItemIcon className="w-4 h-4" />}
                           </div>
 
                           <span
-                            className={`text-[10px] font-bold uppercase tracking-wider block ${
-                              isCurrent ? "text-[#772b38]" : isPassed ? "text-emerald-700" : "text-slate-400"
-                            }`}
+                            className={`text-[10px] font-bold uppercase tracking-wider block ${isCurrent ? "text-[#772b38]" : isPassed ? "text-emerald-700" : "text-slate-400"
+                              }`}
                           >
                             Step 0{item.s}
                           </span>
                           <span
-                            className={`text-xs truncate max-w-full hidden sm:inline ${
-                              isCurrent ? "text-slate-900 font-bold" : "text-slate-500 font-normal"
-                            }`}
+                            className={`text-xs truncate max-w-full hidden sm:inline ${isCurrent ? "text-slate-900 font-bold" : "text-slate-500 font-normal"
+                              }`}
                           >
                             {item.title}
                           </span>
@@ -1008,11 +991,10 @@ export default function ApplyPage() {
                                 key={num}
                                 type="button"
                                 onClick={() => setValue("coFoundersCount", num)}
-                                className={`h-11 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
-                                  formValues.coFoundersCount === num
+                                className={`h-11 rounded-xl text-xs font-bold border transition-all cursor-pointer ${formValues.coFoundersCount === num
                                     ? "bg-[#772b38] text-white border-[#772b38] shadow-xs"
                                     : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
-                                }`}
+                                  }`}
                               >
                                 {num === 1 ? "Solo" : `${num} Team`}
                               </button>
@@ -1093,11 +1075,10 @@ export default function ApplyPage() {
                                   setValue("category", fa.categoryKey as any);
                                   setActiveTrackTab(fa.categoryKey);
                                 }}
-                                className={`p-3 rounded-xl border text-left text-xs transition-all flex items-center justify-between cursor-pointer ${
-                                  isChosen
+                                className={`p-3 rounded-xl border text-left text-xs transition-all flex items-center justify-between cursor-pointer ${isChosen
                                     ? "bg-[#772b38]/10 border-[#772b38] text-[#772b38] font-bold shadow-2xs"
                                     : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100"
-                                }`}
+                                  }`}
                               >
                                 <span>{fa.title}</span>
                                 {isChosen && <Check className="w-4 h-4 text-[#772b38] shrink-0" />}
@@ -1128,46 +1109,41 @@ export default function ApplyPage() {
                               <div
                                 key={t.key}
                                 onClick={() => setValue("stage", t.key as any)}
-                                className={`p-3 rounded-xl border transition-all cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${
-                                  isChosen
+                                className={`p-3 rounded-xl border transition-all cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${isChosen
                                     ? "bg-slate-900 text-white border-slate-900 shadow-sm"
                                     : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100"
-                                }`}
+                                  }`}
                               >
                                 <div>
                                   <div className="flex items-center gap-2">
                                     <span
-                                      className={`text-xs font-bold ${
-                                        isChosen ? "text-white" : "text-slate-900"
-                                      }`}
+                                      className={`text-xs font-bold ${isChosen ? "text-white" : "text-slate-900"
+                                        }`}
                                     >
                                       {t.title}
                                     </span>
                                     <span
-                                      className={`text-[10px] font-mono px-2 py-0.5 rounded-md font-bold ${
-                                        isChosen
+                                      className={`text-[10px] font-mono px-2 py-0.5 rounded-md font-bold ${isChosen
                                           ? "bg-white/20 text-white"
                                           : "bg-slate-200 text-slate-700"
-                                      }`}
+                                        }`}
                                     >
                                       {t.trl}
                                     </span>
                                   </div>
                                   <p
-                                    className={`text-[11px] mt-0.5 ${
-                                      isChosen ? "text-slate-300" : "text-slate-500"
-                                    }`}
+                                    className={`text-[11px] mt-0.5 ${isChosen ? "text-slate-300" : "text-slate-500"
+                                      }`}
                                   >
                                     {t.desc}
                                   </p>
                                 </div>
 
                                 <span
-                                  className={`text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-md self-start sm:self-auto shrink-0 ${
-                                    isChosen
+                                  className={`text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-md self-start sm:self-auto shrink-0 ${isChosen
                                       ? "bg-[#ff8097] text-slate-950 font-black"
                                       : "bg-slate-200 text-slate-600"
-                                  }`}
+                                    }`}
                                 >
                                   {t.badge}
                                 </span>
@@ -1209,11 +1185,10 @@ export default function ApplyPage() {
                             Problem Statement * (Friction / Inefficiency / Unmet Need)
                           </label>
                           <span
-                            className={`text-[11px] font-mono font-bold ${
-                              (formValues.problemStatement?.length || 0) >= 30
+                            className={`text-[11px] font-mono font-bold ${(formValues.problemStatement?.length || 0) >= 30
                                 ? "text-emerald-700"
                                 : "text-slate-400"
-                            }`}
+                              }`}
                           >
                             {formValues.problemStatement?.length || 0} / 30 chars min
                           </span>
@@ -1237,11 +1212,10 @@ export default function ApplyPage() {
                             Proposed Technical Solution & Architecture *
                           </label>
                           <span
-                            className={`text-[11px] font-mono font-bold ${
-                              (formValues.proposedSolution?.length || 0) >= 30
+                            className={`text-[11px] font-mono font-bold ${(formValues.proposedSolution?.length || 0) >= 30
                                 ? "text-emerald-700"
                                 : "text-slate-400"
-                            }`}
+                              }`}
                           >
                             {formValues.proposedSolution?.length || 0} / 30 chars min
                           </span>
@@ -1265,11 +1239,10 @@ export default function ApplyPage() {
                             Target Market & Commercial Beneficiaries *
                           </label>
                           <span
-                            className={`text-[11px] font-mono font-bold ${
-                              (formValues.targetMarket?.length || 0) >= 20
+                            className={`text-[11px] font-mono font-bold ${(formValues.targetMarket?.length || 0) >= 20
                                 ? "text-emerald-700"
                                 : "text-slate-400"
-                            }`}
+                              }`}
                           >
                             {formValues.targetMarket?.length || 0} / 20 chars min
                           </span>
@@ -1319,11 +1292,10 @@ export default function ApplyPage() {
                                 key={lab}
                                 type="button"
                                 onClick={() => toggleLabOption(lab)}
-                                className={`p-2.5 rounded-xl border text-left text-xs transition-all flex items-center justify-between cursor-pointer ${
-                                  isSelected
+                                className={`p-2.5 rounded-xl border text-left text-xs transition-all flex items-center justify-between cursor-pointer ${isSelected
                                     ? "bg-[#772b38]/10 border-[#772b38] text-[#772b38] font-bold"
                                     : "bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100"
-                                }`}
+                                  }`}
                               >
                                 <span>{lab}</span>
                                 {isSelected ? (
@@ -1442,9 +1414,8 @@ export default function ApplyPage() {
                         >
                           <span>{faq.q}</span>
                           <ChevronDown
-                            className={`w-4 h-4 text-slate-400 transition-transform ${
-                              isOpen ? "rotate-180 text-white" : ""
-                            }`}
+                            className={`w-4 h-4 text-slate-400 transition-transform ${isOpen ? "rotate-180 text-white" : ""
+                              }`}
                           />
                         </button>
                         {isOpen && (

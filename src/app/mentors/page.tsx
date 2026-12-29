@@ -145,6 +145,7 @@ const INSTITUTIONAL_MENTORS: FacultyMentorItem[] = [
     experience: "22 Years",
     innovatorsGuided: 90,
     focus: "Product Design, Prototyping Standards & Industrial R&D",
+    image: "/images/mentors/faculty/ramesh-kumar.jpg",
   },
   {
     id: "fm_roseline",
@@ -482,7 +483,7 @@ function FacultyMarqueeCard({
         <div className="absolute inset-0 bg-gradient-to-t from-[#0c1d3d] via-[#0c1d3d]/15 to-transparent pointer-events-none" />
 
         {/* Experience Pill */}
-        <div className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-[#071530]/85 border border-white/15 text-[10px] font-bold text-sky-200 backdrop-blur-xs">
+        <div className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-[#071530]/95 border border-white/15 text-[10px] font-bold text-sky-200">
           {mentor.experience}
         </div>
       </div>
@@ -869,7 +870,7 @@ export default function MentorsPage() {
       {/* =========================================================================
           SEARCH & FILTER CONTROLS
          ========================================================================= */}
-      <section className="py-4 sm:py-5 bg-white/95 border-b border-slate-200/80 sticky top-[56px] md:top-[84px] z-30 shadow-xs backdrop-blur-md">
+      <section className="py-4 sm:py-5 bg-white border-b border-slate-200/80 sticky top-[56px] md:top-[84px] z-30 shadow-xs">
         <div className="container max-w-6xl mx-auto px-4 sm:px-6">
           <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3.5">
             <div className="relative flex-1 max-w-md">
@@ -1433,7 +1434,7 @@ export default function MentorsPage() {
          ========================================================================= */}
       {selectedPanelMentor && (
         <div
-          className="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-slate-950/80 flex items-center justify-center p-4"
           onClick={() => setSelectedPanelMentor(null)}
         >
           <div

@@ -262,19 +262,17 @@ Explore all facilities and high-res on-campus photos at **/facilities** and **/#
       lower.includes("area") ||
       lower.includes("track")
     ) {
-      return `### 7 Priority Engineering Focus Areas at MIF
+      return `### Primary Domain: Rural Technology & Renewable Energy
 
-Our incubation cohorts are structured around MAMCET's interdisciplinary research departments:
+Our incubation cohorts are focused on 5 priority tracks:
 
-1. **Artificial Intelligence & Data Science**: Computer vision, predictive industrial analytics, edge AI.
-2. **Renewable Energy & Clean Technologies**: Solar-thermal systems, battery management (BMS), EV chargers.
-3. **Digital Technologies & Software Solutions**: Cloud architectures, SaaS, enterprise cybersecurity.
-4. **Advanced Manufacturing & Product Engineering**: Robotics, CNC precision tooling, lightweight materials.
-5. **Electronics, IoT & Smart Systems**: Microcontroller telemetry, LoRa mesh, sensors.
-6. **Sustainable Infrastructure & Environmental Tech**: Water filtration, green building materials, waste-to-energy.
-7. **Innovations in Engineering Ecosystem**: Cross-disciplinary student prototypes and frugal innovations.
+1. **Solar Energy & Renewable Power Systems**: Solar PV optimization, microgrids, and clean energy storage.
+2. **Product Engineering & Manufacturing**: Rapid 3D prototyping, CNC tooling, and durable machinery.
+3. **Smart Agriculture & Farm Automation**: Soil/irrigation telemetry, farm mechanization, and agri-IoT.
+4. **AI & Digital Technologies**: Applied Edge AI, predictive analytics, and digital enterprise solutions.
+5. **Environmental & Sustainable Infrastructure Technologies**: Water treatment, waste-to-energy, and eco-materials.
 
-Which domain does your project align with?`;
+Which focus track does your venture align with?`;
     }
 
     // 5. Contacts & Leadership

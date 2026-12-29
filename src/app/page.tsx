@@ -76,7 +76,7 @@ export default function HomePage() {
         {/* 05. INFRASTRUCTURE DETAILS (Floating in Air Facility Showcase & Orange Verified Checklist) */}
         <InfrastructureDetails />
 
-        {/* 06. 7 Priority Focus Areas (Real Lab Imagery + Minimal Clean Content) */}
+        {/* 06. 5 Priority Focus Areas (Rural Technology & Renewable Energy) */}
         <FocusAreas />
 
         {/* 07. "Moments That Matter" Running Gallery (Flowing Left to Right + 4-Column Photo Grid Toggle) */}

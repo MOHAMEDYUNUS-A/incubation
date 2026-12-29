@@ -143,7 +143,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/focus-areas" prefetch={false} className="hover:text-rose-300 transition-colors">
-                  7 Focus Areas
+                  5 Focus Areas
                 </Link>
               </li>
               <li>

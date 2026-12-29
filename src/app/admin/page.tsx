@@ -1573,29 +1573,29 @@ export default function AdminPage() {
                 {[
                   { id: "ALL", label: "All Ventures", count: startupsList.length },
                   {
-                    id: "ELECTRONICS_IOT_SMART",
-                    label: "Electronics & IoT",
-                    count: startupsList.filter((s: any) => s.category === "ELECTRONICS_IOT_SMART").length,
-                  },
-                  {
                     id: "RENEWABLE_ENERGY_CLEAN_TECH",
-                    label: "Renewable Energy",
+                    label: "Solar & Renewable",
                     count: startupsList.filter((s: any) => s.category === "RENEWABLE_ENERGY_CLEAN_TECH").length,
                   },
                   {
                     id: "ADVANCED_MANUFACTURING",
-                    label: "Adv. Manufacturing",
+                    label: "Product Eng & Mfg",
                     count: startupsList.filter((s: any) => s.category === "ADVANCED_MANUFACTURING").length,
                   },
                   {
-                    id: "SUSTAINABLE_INFRASTRUCTURE",
-                    label: "Sustainable Infra",
-                    count: startupsList.filter((s: any) => s.category === "SUSTAINABLE_INFRASTRUCTURE").length,
+                    id: "ELECTRONICS_IOT_SMART",
+                    label: "Smart Agriculture",
+                    count: startupsList.filter((s: any) => s.category === "ELECTRONICS_IOT_SMART").length,
                   },
                   {
                     id: "AI_DATA_SCIENCE",
-                    label: "AI & DeepTech",
+                    label: "AI & Digital Tech",
                     count: startupsList.filter((s: any) => s.category === "AI_DATA_SCIENCE").length,
+                  },
+                  {
+                    id: "SUSTAINABLE_INFRASTRUCTURE",
+                    label: "Env & Sustainable Infra",
+                    count: startupsList.filter((s: any) => s.category === "SUSTAINABLE_INFRASTRUCTURE").length,
                   },
                 ].map((cat) => {
                   const isActive = startupCategoryFilter === cat.id;
@@ -2966,11 +2966,11 @@ export default function AdminPage() {
                       onChange={(e) => setStartupForm({ ...startupForm, category: e.target.value })}
                       className="w-full h-10 px-3 text-xs bg-slate-50 border border-slate-300 rounded-xl"
                     >
-                      <option value="ELECTRONICS_IOT_SMART">Electronics & IoT</option>
-                      <option value="RENEWABLE_ENERGY_CLEAN_TECH">Renewable Energy</option>
-                      <option value="ADVANCED_MANUFACTURING">Advanced Manufacturing</option>
-                      <option value="SUSTAINABLE_INFRASTRUCTURE">Sustainable Infrastructure</option>
-                      <option value="AI_DATA_SCIENCE">AI & Data Science</option>
+                      <option value="RENEWABLE_ENERGY_CLEAN_TECH">Solar Energy & Renewable Power Systems</option>
+                      <option value="ADVANCED_MANUFACTURING">Product Engineering & Manufacturing</option>
+                      <option value="ELECTRONICS_IOT_SMART">Smart Agriculture & Farm Automation</option>
+                      <option value="AI_DATA_SCIENCE">AI & Digital Technologies</option>
+                      <option value="SUSTAINABLE_INFRASTRUCTURE">Environmental & Sustainable Infrastructure Technologies</option>
                     </select>
                   </div>
 

@@ -35,7 +35,7 @@ const BROCHURE_HIGHLIGHTS = [
   "StartupTN Recognised Pre-Incubation Centre & Section 8 Profile",
   "Ministry of MSME Approved Host Institution (HI) Grant Pathways",
   "6 Core Pre-Incubation Services & Prototyping Infrastructure",
-  "7 Priority Deep-Tech & Engineering Focus Areas",
+  "5 Priority Focus Areas under Rural Technology & Renewable Energy",
 ];
 
 export default function BrochureOverviewSection() {

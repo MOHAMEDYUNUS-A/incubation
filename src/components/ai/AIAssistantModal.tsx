@@ -80,7 +80,7 @@ const PROMPT_CHIPS = [
   "What prototyping equipment is in labs?",
   "Who can I contact for mentoring?",
   "10-slide pitch deck format",
-  "Tell me about the 7 focus areas",
+  "Tell me about the 5 focus areas",
 ];
 
 export default function AIAssistantModal({

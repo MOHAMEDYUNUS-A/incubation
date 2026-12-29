@@ -13,7 +13,7 @@ export default function AIHub({ onOpenChat }: { onOpenChat?: () => void }) {
   // Idea Analyzer State
   const [title, setTitle] = useState("");
   const [problem, setProblem] = useState("");
-  const [category, setCategory] = useState("AI_DATA_SCIENCE");
+  const [category, setCategory] = useState("RENEWABLE_ENERGY_CLEAN_TECH");
   const [analyzing, setAnalyzing] = useState(false);
   const [analysisResult, setAnalysisResult] = useState<any>(null);
 
@@ -139,11 +139,11 @@ export default function AIHub({ onOpenChat }: { onOpenChat?: () => void }) {
                     onChange={(e) => setCategory(e.target.value)}
                     className="w-full h-11 rounded-xl border border-slate-300 bg-white px-3 text-xs text-slate-900 shadow-xs"
                   >
-                    <option value="AI_DATA_SCIENCE">Artificial Intelligence & Data Science</option>
-                    <option value="ELECTRONICS_IOT_SMART">Electronics, IoT & Smart Systems</option>
-                    <option value="RENEWABLE_ENERGY_CLEAN_TECH">Renewable Energy & Clean Tech</option>
-                    <option value="ADVANCED_MANUFACTURING">Advanced Manufacturing</option>
-                    <option value="SUSTAINABLE_INFRASTRUCTURE">Sustainable Infrastructure</option>
+                    <option value="RENEWABLE_ENERGY_CLEAN_TECH">Solar Energy & Renewable Power Systems</option>
+                    <option value="ADVANCED_MANUFACTURING">Product Engineering & Manufacturing</option>
+                    <option value="ELECTRONICS_IOT_SMART">Smart Agriculture & Farm Automation</option>
+                    <option value="AI_DATA_SCIENCE">AI & Digital Technologies</option>
+                    <option value="SUSTAINABLE_INFRASTRUCTURE">Environmental & Sustainable Infrastructure Technologies</option>
                   </select>
                 </div>
                 <div>

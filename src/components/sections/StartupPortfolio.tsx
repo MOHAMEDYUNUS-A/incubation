@@ -27,20 +27,20 @@ import { useSiteContent } from "@/context/ContentContext";
 
 const CATEGORY_NAMES: Record<string, string> = {
   ALL: "All Ventures",
-  ELECTRONICS_IOT_SMART: "IoT & Hardware",
-  RENEWABLE_ENERGY_CLEAN_TECH: "CleanTech & Energy",
-  ADVANCED_MANUFACTURING: "Robotics & Mfg",
-  SUSTAINABLE_INFRASTRUCTURE: "AgriTech & Infra",
-  AI_DATA_SCIENCE: "AI & Software",
+  RENEWABLE_ENERGY_CLEAN_TECH: "Solar & Renewable Power",
+  ADVANCED_MANUFACTURING: "Product Eng & Mfg",
+  ELECTRONICS_IOT_SMART: "Smart Agriculture & IoT",
+  AI_DATA_SCIENCE: "AI & Digital Tech",
+  SUSTAINABLE_INFRASTRUCTURE: "Env & Sustainable Infra",
 };
 
 const CATEGORY_KEYS = [
   "ALL",
-  "ELECTRONICS_IOT_SMART",
   "RENEWABLE_ENERGY_CLEAN_TECH",
   "ADVANCED_MANUFACTURING",
-  "SUSTAINABLE_INFRASTRUCTURE",
+  "ELECTRONICS_IOT_SMART",
   "AI_DATA_SCIENCE",
+  "SUSTAINABLE_INFRASTRUCTURE",
 ];
 
 export default function StartupPortfolio() {

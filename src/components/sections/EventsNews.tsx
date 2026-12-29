@@ -58,11 +58,14 @@ export default function EventsNews() {
       <div className="container max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <RevealLeft>
+            <div className="text-xs font-bold uppercase tracking-[0.14em] text-[#772b38] mb-1.5">
+              Academic Calendar · Even Semester (2026–2027)
+            </div>
             <h2 className="text-3xl sm:text-5xl md:text-6xl font-black text-slate-900 font-display tracking-tight">
-              Upcoming Workshops & Bootcamps
+              Upcoming Workshops &amp; Bootcamps
             </h2>
             <p className="text-base sm:text-lg text-slate-700 mt-2 font-normal">
-              Join hands-on maker bootcamps, grant writing masterclasses, and pitch days at MAMCET campus.
+              MASTeR SparkX webinars, IdeaForge hackathons, VentureX &amp; E-volve entrepreneurship programmes, and OpenX flagship sprints.
             </p>
           </RevealLeft>
 

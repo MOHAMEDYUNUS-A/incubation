@@ -20,15 +20,13 @@ export const startupApplicationSchema = z.object({
     .min(2, "Please state your college, department, or organization")
     .default("MAMCET"),
   category: z.enum([
-    "AI_DATA_SCIENCE",
     "RENEWABLE_ENERGY_CLEAN_TECH",
-    "DIGITAL_TECH_SOFTWARE",
     "ADVANCED_MANUFACTURING",
     "ELECTRONICS_IOT_SMART",
+    "AI_DATA_SCIENCE",
     "SUSTAINABLE_INFRASTRUCTURE",
-    "OTHER_ENGINEERING_INNOVATION",
   ], {
-    errorMap: () => ({ message: "Please select one of the 7 official focus areas" }),
+    errorMap: () => ({ message: "Please select one of the 5 priority focus areas" }),
   }),
   stage: z.enum([
     "IDEATION",
