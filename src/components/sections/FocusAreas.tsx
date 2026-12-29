@@ -33,39 +33,39 @@ const SECTORS: FocusSector[] = [
     id: "solar-renewable",
     number: "01",
     title: "Solar Energy & Renewable Power Systems",
-    image: "/images/focus-areas/renewable-energy-cleantech.jpg",
-    tag: "Solar PV · Microgrids · Storage Systems",
+    image: "/images/focus-areas/solar-renewable.jpg",
+    tag: "Solar PV · Microgrids · Energy Storage",
     icon: Sun,
   },
   {
     id: "product-engineering",
     number: "02",
     title: "Product Engineering & Manufacturing",
-    image: "/images/focus-areas/robotics-drones.jpg",
-    tag: "3D Prototyping · CNC · Rural Machinery",
+    image: "/images/focus-areas/product-engineering.jpg",
+    tag: "3D Prototyping · CNC Tooling · Rural Machinery",
     icon: Wrench,
   },
   {
     id: "smart-agriculture",
     number: "03",
     title: "Smart Agriculture & Farm Automation",
-    image: "/images/focus-areas/agritech-biomaterial.jpg",
-    tag: "Soil Telemetry · Irrigation IoT · Farm Tech",
+    image: "/images/focus-areas/smart-agriculture.jpg",
+    tag: "Precision Irrigation · Soil Telemetry · Farm Tech",
     icon: Sprout,
   },
   {
     id: "ai-digital",
     number: "04",
     title: "AI & Digital Technologies",
-    image: "/images/focus-areas/ai-edge-compute.jpg",
-    tag: "Edge AI · Computer Vision · Digital Tools",
+    image: "/images/labs/ece-lab.jpeg",
+    tag: "Applied Edge AI · Analytics · Digital Platforms",
     icon: BrainCircuit,
   },
   {
     id: "environmental-infra",
     number: "05",
     title: "Environmental & Sustainable Infrastructure Technologies",
-    image: "/images/focus-areas/iot-telemetry.jpg",
+    image: "/images/focus-areas/environmental-infra.jpg",
     tag: "Water Purification · Waste-to-Energy · Eco-Infra",
     icon: Building2,
   },
@@ -73,18 +73,15 @@ const SECTORS: FocusSector[] = [
 
 export default function FocusAreas() {
   return (
-    <section id="focus-areas" className="py-16 sm:py-24 bg-slate-50 relative">
+    <section id="focus-areas" className="py-16 sm:py-24 bg-slate-50 relative border-t border-slate-200/70">
       <div className="container max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-          <RevealLeft>
-            <div className="text-xs font-bold uppercase tracking-[0.14em] text-[#772b38] mb-1.5">
-              Primary Domain: Rural Technology &amp; Renewable Energy
-            </div>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 font-display tracking-tight uppercase">
-              5 Priority Focus Areas
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-5">
+          <RevealLeft className="max-w-3xl">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 font-display tracking-tight">
+              Rural Technology &amp; Renewable Energy
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600 mt-1.5 font-normal max-w-2xl">
-              Specialized research bays, prototyping equipment, and mentorship tracks built around rural technology and renewable energy innovation.
+            <p className="text-sm sm:text-base text-slate-600 mt-2 font-normal leading-relaxed">
+              Our primary incubation domain spans 5 core engineering tracks, backed by MAMCET prototyping labs and faculty mentorship.
             </p>
           </RevealLeft>
 
@@ -92,7 +89,7 @@ export default function FocusAreas() {
             <Link href="/focus-areas" prefetch={false}>
               <Button
                 variant="outline"
-                className="border-slate-300 text-slate-700 hover:text-slate-900 text-xs font-bold h-9 px-4 gap-1.5"
+                className="border-slate-300 bg-white text-slate-800 hover:bg-slate-100 text-xs font-bold h-10 px-5 gap-2 rounded-xl"
               >
                 <span>Explore Focus Areas</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -101,11 +98,13 @@ export default function FocusAreas() {
           </RevealRight>
         </div>
 
-        <StaggerContainer stagger={0.07} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-          {SECTORS.map((sector) => {
+        {/* Balanced 6-column bento: 2 flagship cards on top (col-span-3), 3 cards below (col-span-2) */}
+        <StaggerContainer stagger={0.07} className="grid grid-cols-1 md:grid-cols-6 gap-5 sm:gap-6">
+          {SECTORS.map((sector, idx) => {
             const Icon = sector.icon;
+            const spanClass = idx < 2 ? "md:col-span-3" : "md:col-span-2";
             return (
-              <StaggerItem key={sector.id}>
+              <StaggerItem key={sector.id} className={spanClass}>
                 <XYZCard depth={8}>
                   <Link
                     href="/focus-areas"
@@ -121,30 +120,26 @@ export default function FocusAreas() {
                           loading="lazy"
                           decoding="async"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-transparent" />
 
-                        <div className="absolute top-2.5 left-2.5">
-                          <div className="w-8 h-8 rounded-lg bg-white text-[#0f2c59] flex items-center justify-center shadow-md">
-                            <Icon className="w-4 h-4 text-[#772b38]" />
-                          </div>
+                        <div className="absolute top-3 left-3 w-9 h-9 rounded-xl bg-white text-[#0f2c59] flex items-center justify-center shadow-md">
+                          <Icon className="w-4 h-4 text-[#772b38]" />
                         </div>
 
-                        <div className="absolute top-2.5 right-2.5">
-                          <span className="px-2 py-0.5 rounded-md bg-slate-950/85 text-white text-[10px] font-mono font-bold">
-                            {sector.number}
-                          </span>
+                        <div className="absolute top-3 right-3 px-2.5 py-0.5 rounded-lg bg-slate-950/90 text-white text-[11px] font-semibold tabular-nums">
+                          {sector.number}
                         </div>
                       </div>
 
-                      <div className="p-4 pb-2">
-                        <h3 className="text-base font-bold text-slate-900 font-display group-hover:text-[#0f2c59] transition-colors leading-snug">
+                      <div className="p-5 pb-2.5">
+                        <h3 className="text-base sm:text-lg font-bold text-slate-900 font-display group-hover:text-[#0f2c59] transition-colors leading-snug">
                           {sector.title}
                         </h3>
                       </div>
                     </div>
 
-                    <div className="p-4 pt-0">
-                      <p className="text-[11px] font-medium text-slate-500 pt-2 border-t border-slate-100">
+                    <div className="px-5 pb-5 pt-0">
+                      <p className="text-xs font-medium text-slate-500 pt-2.5 border-t border-slate-100">
                         {sector.tag}
                       </p>
                     </div>

@@ -45,7 +45,7 @@ export default function Navbar() {
           { name: "Mission M1-M5 Roadmap", href: "/about#mission-roadmap" },
         ],
       },
-      { name: "Focus Area", href: "/focus-areas" },
+      { name: "Focus Areas", href: "/focus-areas" },
       {
         name: "Programs",
         href: "/programs",

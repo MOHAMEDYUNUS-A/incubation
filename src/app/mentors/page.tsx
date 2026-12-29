@@ -106,7 +106,7 @@ interface FacultyMentorItem {
   image?: string;
 }
 
-// Complete Official MIF – MAMCET Empaneled Faculty & Academic Mentors (#4 & #7–#28)
+// Official MIF – MAMCET Empaneled Faculty & Academic Mentors (#4 & #7–#28)
 const INSTITUTIONAL_MENTORS: FacultyMentorItem[] = [
   {
     id: "fm_hemalatha_mba",
@@ -455,42 +455,41 @@ function FacultyMarqueeCard({
       type="button"
       onClick={() => onSelect(mentor)}
       className={`group/card text-left ${
-        compact ? "w-full" : "w-[228px] sm:w-[252px] shrink-0"
-      } rounded-2xl bg-[#0c1d3d] border border-slate-700/75 hover:border-sky-300/70 overflow-hidden shadow-lg hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between cursor-pointer`}
+        compact ? "w-full" : "w-[232px] sm:w-[256px] shrink-0"
+      } rounded-2xl bg-[#0c1e3e] border border-white/10 hover:border-sky-300/60 overflow-hidden shadow-lg hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-300`}
     >
-      <div className="relative aspect-[4/4.1] w-full overflow-hidden bg-gradient-to-br from-[#102954] via-[#0c1d3d] to-[#271528]">
+      <div className="relative aspect-[4/4.1] w-full overflow-hidden bg-[#102954]">
         {hasPhoto ? (
           <img
             src={mentor.image}
             alt={mentor.name}
             loading="lazy"
             decoding="async"
-            className="w-full h-full object-cover object-top scale-[1.03] group-hover/card:scale-[1.07] transition-transform duration-500 ease-out"
+            className="w-full h-full object-cover object-top scale-[1.02] group-hover/card:scale-[1.06] transition-transform duration-500 ease-out"
             onError={() => setImgFailed(true)}
           />
         ) : (
-          <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center relative">
-            <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-sky-400/20 via-white/10 to-[#772b38]/35 border border-white/20 flex items-center justify-center shadow-inner mb-2">
+          <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center bg-gradient-to-br from-[#102954] via-[#0c1e3e] to-[#24162b]">
+            <div className="w-20 h-20 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center mb-2">
               <span className="text-2xl font-black tracking-tight text-white font-display">
                 {getInitials(mentor.name)}
               </span>
             </div>
-            <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-sky-200/80">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-sky-200">
               MIF · MAMCET Panel
             </span>
           </div>
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0c1d3d] via-[#0c1d3d]/15 to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#0c1e3e] to-transparent pointer-events-none" />
 
-        {/* Experience Pill */}
-        <div className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-[#071530]/95 border border-white/15 text-[10px] font-bold text-sky-200">
+        <div className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-[#071426]/95 border border-white/15 text-[10px] font-bold text-sky-200 tabular-nums">
           {mentor.experience}
         </div>
       </div>
 
-      <div className="p-3.5 sm:p-4 -mt-2 relative z-10 flex-1 flex flex-col justify-between space-y-2">
+      <div className="p-4 -mt-1 relative z-10 flex-1 flex flex-col justify-between space-y-2.5">
         <div className="space-y-0.5">
-          <div className="text-[10px] font-bold uppercase tracking-[0.11em] text-sky-300 truncate">
+          <div className="text-[10.5px] font-bold uppercase tracking-[0.1em] text-sky-300 truncate">
             {mentor.role}
           </div>
           <h3 className="text-sm sm:text-[15px] font-bold !text-white font-display tracking-tight truncate">
@@ -501,9 +500,9 @@ function FacultyMarqueeCard({
           </p>
         </div>
 
-        <div className="pt-2 border-t border-white/10 flex items-center justify-between text-[10.5px] text-slate-300">
+        <div className="pt-2 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-300 tabular-nums">
           <span className="font-semibold text-emerald-300">
-            {mentor.innovatorsGuided} Innovators Guided
+            {mentor.innovatorsGuided} Guided
           </span>
           <span className="text-slate-400">Since {mentor.dateOfJoining.split(".").pop()}</span>
         </div>
@@ -538,7 +537,6 @@ export default function MentorsPage() {
     ];
   }, [content?.contact]);
 
-  // Verified aggregate metrics across the 28 official MIF – MAMCET Mentors
   const totalGuidedCount = useMemo(() => {
     const executiveGuided = MENTORS_LIST.reduce(
       (sum, m) => sum + (m.innovatorsGuided || 0),
@@ -666,7 +664,7 @@ export default function MentorsPage() {
   const marqueeRow1 = useMemo(() => INSTITUTIONAL_MENTORS.slice(0, 12), []);
   const marqueeRow2 = useMemo(() => INSTITUTIONAL_MENTORS.slice(12), []);
 
-  // Bidirectional GPU-smooth GSAP ScrollTrigger choreography
+  // Bidirectional GPU-smooth GSAP ScrollTrigger choreography (reversing cleanly on scroll up)
   useEffect(() => {
     if (typeof window === "undefined" || !directoryRef.current) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -799,78 +797,62 @@ export default function MentorsPage() {
   }, [filteredMentors, filteredCoreTeam, filteredFacultyMentors]);
 
   return (
-    <div ref={directoryRef} className="pt-24 sm:pt-28 pb-0 min-h-screen bg-slate-50 text-slate-800 overflow-x-hidden">
+    <div ref={directoryRef} className="pt-20 sm:pt-24 pb-0 min-h-screen bg-slate-50 text-slate-900 overflow-x-hidden">
       {/* =========================================================================
-          HERO & MASTHEAD SECTION
+          EXECUTIVE INSTITUTIONAL MASTHEAD
          ========================================================================= */}
-      <section className="relative py-12 sm:py-16 overflow-hidden bg-gradient-to-b from-white via-slate-50/80 to-slate-50 border-b border-slate-200/80">
-        <div className="container max-w-6xl mx-auto px-4 sm:px-6">
-          {/* Breadcrumb */}
-          <div className="flex items-center gap-2 text-xs font-medium text-slate-500 mb-5">
-            <Link href="/" className="hover:text-slate-900 transition-colors">Home</Link>
-            <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-            <Link href="/startups" className="hover:text-slate-900 transition-colors">Startups</Link>
-            <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-            <span className="text-[#772b38] font-semibold">Our Mentors</span>
+      <section className="bg-[#091b34] text-white border-b border-white/10">
+        <div className="h-1 w-full bg-[#772b38]" />
+        <div className="container max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+          <div className="flex items-center gap-2 text-xs font-medium text-slate-300 mb-6">
+            <Link href="/" className="hover:text-white transition-colors">Home</Link>
+            <ChevronRight className="w-3.5 h-3.5 text-slate-500" />
+            <Link href="/startups" className="hover:text-white transition-colors">Startups</Link>
+            <ChevronRight className="w-3.5 h-3.5 text-slate-500" />
+            <span className="text-[#ff8097] font-semibold">Our Mentors</span>
           </div>
 
           <div className="max-w-3xl">
-            <span className="inline-block text-[11px] font-bold uppercase tracking-[0.16em] text-[#772b38] mb-2">
-              Official MIF – MAMCET Mentor Registry
-            </span>
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 font-display tracking-tight leading-tight">
-              Leadership Council &amp;{" "}
-              <span className="text-[#772b38]">Startup Mentors</span>
+            <h1 className="text-3xl sm:text-5xl md:text-6xl font-black !text-white font-display tracking-tight leading-[1.08]">
+              Leadership Council &amp; Startup Mentors
             </h1>
 
-            <p className="text-sm sm:text-base text-slate-600 mt-3.5 leading-relaxed font-normal">
-              28 empaneled institutional patrons, academic directors, professors, and venture coordinators guiding MAMCET student innovators from ideation and prototype fabrication to seed grants.
+            <p className="text-sm sm:text-base text-slate-200 mt-4 leading-relaxed font-normal max-w-[66ch]">
+              28 empaneled institutional patrons, academic directors, professors, and venture coordinators guiding MAMCET innovators from research ideation to prototype fabrication and seed grants.
             </p>
           </div>
 
-          {/* Impact Metrics Row */}
+          {/* Crisp Editorial Metric Bar with 1px architectural dividers */}
           <div
             data-mentor-stagger-group
-            className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-4 mt-8 pt-7 border-t border-slate-200/80"
+            className="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-0 mt-10 pt-8 border-t border-white/15"
           >
-            <div
-              data-mentor-stagger-item
-              className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:-translate-y-0.5 hover:border-[#0f2c59]/30 transition-all"
-            >
-              <div className="text-2xl sm:text-3xl font-black text-slate-900 font-display">28</div>
-              <div className="text-xs font-semibold text-slate-500 mt-0.5">Official MIF Mentors</div>
+            <div data-mentor-stagger-item className="sm:pr-6 sm:border-r sm:border-white/15">
+              <div className="text-3xl sm:text-4xl font-black text-white font-display tabular-nums">28</div>
+              <div className="text-xs font-medium text-slate-300 mt-1">Official MIF Mentors</div>
             </div>
-            <div
-              data-mentor-stagger-item
-              className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:-translate-y-0.5 hover:border-[#772b38]/30 transition-all"
-            >
-              <div className="text-2xl sm:text-3xl font-black text-[#772b38] font-display">
+            <div data-mentor-stagger-item className="sm:px-6 sm:border-r sm:border-white/15">
+              <div className="text-3xl sm:text-4xl font-black text-[#ff8097] font-display tabular-nums">
                 {totalGuidedCount.toLocaleString()}+
               </div>
-              <div className="text-xs font-semibold text-slate-500 mt-0.5">Innovators Guided</div>
+              <div className="text-xs font-medium text-slate-300 mt-1">Innovators Guided</div>
             </div>
-            <div
-              data-mentor-stagger-item
-              className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:-translate-y-0.5 hover:border-[#0f2c59]/30 transition-all"
-            >
-              <div className="text-2xl sm:text-3xl font-black text-slate-900 font-display">500+</div>
-              <div className="text-xs font-semibold text-slate-500 mt-0.5">Years Combined Experience</div>
+            <div data-mentor-stagger-item className="sm:px-6 sm:border-r sm:border-white/15">
+              <div className="text-3xl sm:text-4xl font-black text-sky-300 font-display tabular-nums">500+</div>
+              <div className="text-xs font-medium text-slate-300 mt-1">Years Combined Experience</div>
             </div>
-            <div
-              data-mentor-stagger-item
-              className="p-4 rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:-translate-y-0.5 hover:border-blue-600/30 transition-all"
-            >
-              <div className="text-2xl sm:text-3xl font-black text-blue-700 font-display">₹15L</div>
-              <div className="text-xs font-semibold text-slate-500 mt-0.5">MSME &amp; TANSEED Support</div>
+            <div data-mentor-stagger-item className="sm:pl-6">
+              <div className="text-3xl sm:text-4xl font-black text-emerald-300 font-display tabular-nums">₹15L</div>
+              <div className="text-xs font-medium text-slate-300 mt-1">MSME &amp; TANSEED Support</div>
             </div>
           </div>
         </div>
       </section>
 
       {/* =========================================================================
-          SEARCH & FILTER CONTROLS
+          STICKY SEARCH & FILTER DOCK
          ========================================================================= */}
-      <section className="py-4 sm:py-5 bg-white border-b border-slate-200/80 sticky top-[56px] md:top-[84px] z-30 shadow-xs">
+      <section className="py-4 bg-white border-b border-slate-200 sticky top-[56px] md:top-[84px] z-30 shadow-xs">
         <div className="container max-w-6xl mx-auto px-4 sm:px-6">
           <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3.5">
             <div className="relative flex-1 max-w-md">
@@ -886,7 +868,7 @@ export default function MentorsPage() {
                 <button
                   type="button"
                   onClick={() => setSearchTerm("")}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 hover:text-slate-600 cursor-pointer"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-500 hover:text-slate-900 cursor-pointer font-medium"
                 >
                   Clear
                 </button>
@@ -894,7 +876,7 @@ export default function MentorsPage() {
             </div>
 
             <div className="flex items-center gap-1.5 overflow-x-auto pb-1 md:pb-0 scrollbar-none">
-              <Filter className="w-3.5 h-3.5 text-slate-400 shrink-0 hidden sm:inline" />
+              <Filter className="w-3.5 h-3.5 text-slate-400 shrink-0 hidden sm:inline mr-1" />
               {CATEGORIES.map((category) => {
                 const isSelected = selectedCategory === category;
                 return (
@@ -902,10 +884,10 @@ export default function MentorsPage() {
                     key={category}
                     type="button"
                     onClick={() => setSelectedCategory(category)}
-                    className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
+                    className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                       isSelected
                         ? "bg-[#772b38] text-white shadow-xs"
-                        : "bg-slate-100 text-slate-600 hover:bg-slate-200/80 hover:text-slate-900"
+                        : "bg-slate-100 text-slate-700 hover:bg-slate-200 hover:text-slate-900"
                     }`}
                   >
                     {category}
@@ -918,16 +900,25 @@ export default function MentorsPage() {
       </section>
 
       {/* =========================================================================
-          01. LEADERSHIP COUNCIL SHOWCASE (COMPACT & REFINED ALTERNATING CARDS)
+          EXECUTIVE LEADERSHIP COUNCIL (ALTERNATING WHITE & DEEP NAVY SPREADS)
          ========================================================================= */}
       {(filteredMentors.length > 0 || (filteredFacultyMentors.length === 0 && filteredCoreTeam.length === 0)) && (
-        <section className="relative py-12 sm:py-16 bg-gradient-to-b from-[#071530] via-[#091c40] to-[#0c2450] overflow-hidden">
-          <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6">
+        <section className="py-14 sm:py-18 bg-slate-50">
+          <div className="container max-w-6xl mx-auto px-4 sm:px-6">
+            <div data-mentor-reveal className="max-w-2xl mb-10">
+              <h2 className="text-2xl sm:text-4xl font-black text-slate-900 font-display tracking-tight">
+                Governing Patrons &amp; Executive Council
+              </h2>
+              <p className="text-sm sm:text-base text-slate-600 mt-2 font-normal leading-relaxed">
+                Institutional leadership steering venture governance, seed grant strategy, and academic research integration across MASTeR Group of Institutions.
+              </p>
+            </div>
+
             {filteredMentors.length === 0 ? (
-              <div className="text-center py-14 bg-white/5 rounded-2xl border border-white/15 p-8 text-white">
-                <Users className="w-10 h-10 text-slate-300 mx-auto mb-3" />
-                <h3 className="text-base font-bold text-white">No mentors found</h3>
-                <p className="text-xs sm:text-sm text-slate-300 mt-1 max-w-md mx-auto">
+              <div className="text-center py-14 bg-white rounded-3xl border border-slate-200 p-8 shadow-xs">
+                <Users className="w-10 h-10 text-slate-400 mx-auto mb-3" />
+                <h3 className="text-base font-bold text-slate-900">No mentors found</h3>
+                <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-md mx-auto">
                   No mentor matches your current search or category filter.
                 </p>
                 <Button
@@ -937,41 +928,34 @@ export default function MentorsPage() {
                     setSearchTerm("");
                     setSelectedCategory("All Domains");
                   }}
-                  className="mt-4 rounded-xl text-xs bg-white text-[#0f2c59] border-white hover:bg-slate-100 cursor-pointer"
+                  className="mt-4 rounded-xl text-xs border-slate-300 text-slate-800 hover:bg-slate-50 cursor-pointer"
                 >
                   Reset All Filters
                 </Button>
               </div>
             ) : (
-              <div className="space-y-5 sm:space-y-6">
+              <div className="space-y-6">
                 {filteredMentors.map((mentor, idx) => {
                   const isPhotoLeft = idx % 2 === 0;
+                  const isDarkBand = idx % 2 === 1;
                   const portraitPanelSide = isPhotoLeft ? "left" : "right";
                   const contentPanelSide = isPhotoLeft ? "right" : "left";
-
-                  const cardThemeClass = isPhotoLeft
-                    ? "bg-gradient-to-r from-[#091c3e] via-[#0d2858] to-[#133673] border border-slate-600/35 hover:border-sky-400/40 shadow-lg"
-                    : "bg-gradient-to-r from-[#2c1221] via-[#1b1c40] to-[#0c2046] border border-slate-600/35 hover:border-rose-300/40 shadow-lg";
-
-                  const imageEdgeBlendClass = isPhotoLeft
-                    ? "bg-gradient-to-r from-transparent to-[#0c2653]"
-                    : "bg-gradient-to-l from-transparent to-[#141f43]";
-
-                  const imageBottomBlendClass = isPhotoLeft
-                    ? "bg-gradient-to-t from-[#091c3e]/75 via-transparent to-transparent"
-                    : "bg-gradient-to-t from-[#0c2046]/75 via-transparent to-transparent";
 
                   return (
                     <div
                       key={mentor.id}
                       data-mentor-row
-                      className={`rounded-2xl ${cardThemeClass} overflow-hidden transition-colors duration-300 grid grid-cols-1 md:grid-cols-12 items-stretch group`}
+                      className={`rounded-3xl overflow-hidden grid grid-cols-1 md:grid-cols-12 items-stretch group transition-shadow duration-300 ${
+                        isDarkBand
+                          ? "bg-[#0d2244] text-white border border-[#1d3969] shadow-lg"
+                          : "bg-white text-slate-900 border border-slate-200/90 shadow-sm hover:shadow-lg"
+                      }`}
                     >
                       <div
                         data-mentor-panel={portraitPanelSide}
-                        className={`md:col-span-4 relative aspect-[4/3.8] md:aspect-auto md:min-h-[255px] overflow-hidden ${
-                          isPhotoLeft ? "md:order-1" : "md:order-2"
-                        }`}
+                        className={`md:col-span-4 relative aspect-[4/3.8] md:aspect-auto md:min-h-[260px] overflow-hidden ${
+                          isDarkBand ? "bg-[#091b34]" : "bg-slate-100"
+                        } ${isPhotoLeft ? "md:order-1" : "md:order-2"}`}
                       >
                         <img
                           src={mentor.image}
@@ -983,78 +967,111 @@ export default function MentorsPage() {
                             (e.target as HTMLImageElement).src = "/logos/official-mif-logo.png";
                           }}
                         />
-                        <div
-                          className={`hidden md:block absolute inset-y-0 ${
-                            isPhotoLeft ? "right-0" : "left-0"
-                          } w-20 pointer-events-none ${imageEdgeBlendClass}`}
-                        />
-                        <div className={`absolute inset-0 pointer-events-none ${imageBottomBlendClass}`} />
                       </div>
 
                       <div
                         data-mentor-panel={contentPanelSide}
-                        className={`md:col-span-8 p-5 sm:p-6 lg:p-7 flex flex-col justify-center space-y-3 ${
+                        className={`md:col-span-8 p-6 sm:p-8 lg:p-9 flex flex-col justify-center space-y-3.5 ${
                           isPhotoLeft ? "md:order-2" : "md:order-1"
                         }`}
                       >
-                        <div className="space-y-0.5">
+                        <div className="space-y-1">
                           <div
-                            className={`text-[10.5px] font-bold uppercase tracking-[0.14em] ${
-                              isPhotoLeft ? "text-sky-300" : "text-rose-200"
+                            className={`text-xs font-bold uppercase tracking-[0.12em] ${
+                              isDarkBand ? "text-sky-300" : "text-[#772b38]"
                             }`}
                           >
                             {mentor.organization}
                           </div>
 
-                          <h2 className="text-xl sm:text-2xl font-black !text-white font-display tracking-tight leading-snug">
+                          <h3
+                            className={`text-2xl sm:text-3xl font-black font-display tracking-tight leading-tight ${
+                              isDarkBand ? "!text-white" : "text-slate-900"
+                            }`}
+                          >
                             {mentor.name}
-                          </h2>
+                          </h3>
 
-                          <div className="text-xs sm:text-sm font-bold text-slate-100">
+                          <div
+                            className={`text-sm font-bold ${
+                              isDarkBand ? "text-slate-100" : "text-[#0f2c59]"
+                            }`}
+                          >
                             {mentor.role}
+                            {mentor.qualifications && (
+                              <span
+                                className={`font-medium ml-2 ${
+                                  isDarkBand ? "text-slate-300" : "text-slate-500"
+                                }`}
+                              >
+                                · {mentor.qualifications}
+                              </span>
+                            )}
                           </div>
-
-                          {mentor.qualifications && (
-                            <div className="text-xs font-medium text-slate-300">
-                              {mentor.qualifications}
-                            </div>
-                          )}
                         </div>
 
                         {(mentor.experience || mentor.innovatorsGuided || mentor.dateOfJoining) && (
-                          <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
+                          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold tabular-nums">
                             {mentor.experience && (
-                              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-sky-200">
-                                <Briefcase className="w-3 h-3" />
+                              <span
+                                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border ${
+                                  isDarkBand
+                                    ? "bg-white/10 border-white/15 text-sky-200"
+                                    : "bg-slate-50 border-slate-200 text-slate-700"
+                                }`}
+                              >
+                                <Briefcase className="w-3.5 h-3.5" />
                                 <span>{mentor.experience} Experience</span>
                               </span>
                             )}
                             {typeof mentor.innovatorsGuided === "number" && (
-                              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/25 text-emerald-200">
-                                <Award className="w-3 h-3" />
+                              <span
+                                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border ${
+                                  isDarkBand
+                                    ? "bg-emerald-500/15 border-emerald-400/30 text-emerald-200"
+                                    : "bg-emerald-50 border-emerald-200 text-emerald-800"
+                                }`}
+                              >
+                                <Award className="w-3.5 h-3.5" />
                                 <span>{mentor.innovatorsGuided} Innovators Guided</span>
                               </span>
                             )}
                             {mentor.dateOfJoining && (
-                              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-300">
-                                <Calendar className="w-3 h-3" />
+                              <span
+                                className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg border ${
+                                  isDarkBand
+                                    ? "bg-white/5 border-white/10 text-slate-300"
+                                    : "bg-slate-50 border-slate-200 text-slate-600"
+                                }`}
+                              >
+                                <Calendar className="w-3.5 h-3.5" />
                                 <span>Joined {mentor.dateOfJoining}</span>
                               </span>
                             )}
                           </div>
                         )}
 
-                        <p className="text-xs sm:text-sm leading-relaxed font-normal text-slate-200/90 max-w-2xl">
+                        <p
+                          className={`text-sm leading-relaxed font-normal max-w-[65ch] ${
+                            isDarkBand ? "text-slate-200" : "text-slate-600"
+                          }`}
+                        >
                           {mentor.bio}
                         </p>
 
-                        <div className="pt-1 flex flex-wrap items-center gap-2.5">
+                        <div className="pt-1 flex flex-wrap items-center gap-3">
                           <Link
-                            href={`/contact?subject=${encodeURIComponent(`Request for Mentorship - ${mentor.name}`)}`}
+                            href={`/contact?subject=${encodeURIComponent(
+                              `Request for Mentorship - ${mentor.name}`
+                            )}`}
                           >
                             <Button
                               size="sm"
-                              className="bg-white hover:bg-slate-100 text-[#0f2c59] rounded-xl text-xs font-bold h-9 px-4 transition-colors shadow-xs cursor-pointer gap-1.5 border-0"
+                              className={`rounded-xl text-xs font-bold h-10 px-5 transition-colors shadow-xs cursor-pointer gap-2 ${
+                                isDarkBand
+                                  ? "bg-white hover:bg-slate-100 text-[#0f2c59]"
+                                  : "bg-[#0f2c59] hover:bg-[#091b34] text-white"
+                              }`}
                             >
                               <span>Request for Mentorship</span>
                               <ArrowRight className="w-3.5 h-3.5" />
@@ -1066,7 +1083,11 @@ export default function MentorsPage() {
                               href={mentor.linkedIn}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="h-9 px-3.5 rounded-xl border border-white/20 bg-white/5 inline-flex items-center gap-1.5 text-xs font-semibold !text-slate-100 hover:bg-white/15 hover:border-white/35 transition-colors"
+                              className={`h-10 px-4 rounded-xl border inline-flex items-center gap-2 text-xs font-semibold transition-colors ${
+                                isDarkBand
+                                  ? "border-white/20 bg-white/5 !text-slate-100 hover:bg-white/15"
+                                  : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
+                              }`}
                               title="LinkedIn Profile"
                             >
                               <Linkedin className="w-3.5 h-3.5" />
@@ -1085,295 +1106,241 @@ export default function MentorsPage() {
       )}
 
       {/* =========================================================================
-          02. MIF MENTORSHIP FRAMEWORK (4 STRUCTURED PILLARS)
-         ========================================================================= */}
-      <section className="py-14 sm:py-16 bg-white border-y border-slate-200/80">
-        <div className="container max-w-6xl mx-auto px-4 sm:px-6">
-          <div data-mentor-reveal className="max-w-2xl mx-auto text-center mb-10">
-            <h2 className="text-2xl sm:text-3xl font-black text-slate-900 font-display">
-              How MIF Mentorship Accelerates Ventures
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600 mt-2 font-normal">
-              A structured four-pillar advisory cadence engineered to transition lab proofs-of-concept into commercially viable technology ventures.
-            </p>
-          </div>
-
-          <div
-            data-mentor-stagger-group
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
-          >
-            <div
-              data-mentor-stagger-item
-              className="p-6 rounded-2xl bg-slate-50 border border-slate-200/90 shadow-2xs hover:shadow-md hover:-translate-y-1 transition-all duration-300"
-            >
-              <div className="w-9 h-9 rounded-xl bg-rose-50 text-[#772b38] border border-rose-200/80 flex items-center justify-center font-bold text-xs mb-4">
-                01
-              </div>
-              <h3 className="text-base font-bold text-slate-900 font-display mb-1.5">
-                Bi-Weekly Venture Diagnostics
-              </h3>
-              <p className="text-xs text-slate-600 leading-relaxed font-normal">
-                1-on-1 problem-solution fit analysis, unit economics modeling, customer discovery interviews, and founder milestone tracking.
-              </p>
-            </div>
-
-            <div
-              data-mentor-stagger-item
-              className="p-6 rounded-2xl bg-slate-50 border border-slate-200/90 shadow-2xs hover:shadow-md hover:-translate-y-1 transition-all duration-300"
-            >
-              <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-700 border border-blue-200/80 flex items-center justify-center font-bold text-xs mb-4">
-                02
-              </div>
-              <h3 className="text-base font-bold text-slate-900 font-display mb-1.5">
-                Hardware &amp; Maker Labs Review
-              </h3>
-              <p className="text-xs text-slate-600 leading-relaxed font-normal">
-                Rapid prototyping guidance, multi-layer PCB layout inspection, 3D printing tolerances, and embedded IoT firmware optimization.
-              </p>
-            </div>
-
-            <div
-              data-mentor-stagger-item
-              className="p-6 rounded-2xl bg-slate-50 border border-slate-200/90 shadow-2xs hover:shadow-md hover:-translate-y-1 transition-all duration-300"
-            >
-              <div className="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 border border-amber-200/80 flex items-center justify-center font-bold text-xs mb-4">
-                03
-              </div>
-              <h3 className="text-base font-bold text-slate-900 font-display mb-1.5">
-                Grant Proposal Clinics
-              </h3>
-              <p className="text-xs text-slate-600 leading-relaxed font-normal">
-                Line-by-line review of grant dossiers for StartupTN TANSEED (₹10L-₹15L) and MSME Idea Hackathon (₹15L) seed funding.
-              </p>
-            </div>
-
-            <div
-              data-mentor-stagger-item
-              className="p-6 rounded-2xl bg-slate-50 border border-slate-200/90 shadow-2xs hover:shadow-md hover:-translate-y-1 transition-all duration-300"
-            >
-              <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200/80 flex items-center justify-center font-bold text-xs mb-4">
-                04
-              </div>
-              <h3 className="text-base font-bold text-slate-900 font-display mb-1.5">
-                Investor Term Sheet Arena
-              </h3>
-              <p className="text-xs text-slate-600 leading-relaxed font-normal">
-                Mock pitching rounds, cap-table advisory, valuation structuring, and warm introductions to regional angel investor syndicates.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          03. JOIN AS A MENTOR CTA BANNER
-         ========================================================================= */}
-      <section className="py-12 sm:py-14 bg-slate-50">
-        <div className="container max-w-6xl mx-auto px-4 sm:px-6">
-          <div
-            data-mentor-reveal
-            className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#071530] via-[#171226] to-[#0f2447] text-white p-7 sm:p-10 border border-slate-800 shadow-xl"
-          >
-            <div className="relative z-10 max-w-2xl">
-              <h2 className="text-2xl sm:text-3xl font-black font-display tracking-tight leading-tight !text-white">
-                Are You an Industry Leader or Serial Entrepreneur?
-              </h2>
-
-              <p className="text-sm !text-slate-200 mt-2.5 font-normal leading-relaxed">
-                Join the MASTeR Incubation Foundation advisory council. Share your technical wisdom,
-                review student prototypes, and mentor high-potential ventures across Central Tamil Nadu.
-              </p>
-
-              <div className="flex flex-wrap items-center gap-3.5 mt-6">
-                <Link href="/contact?subject=Mentor+Empanelment+Application">
-                  <Button
-                    size="default"
-                    className="bg-[#772b38] hover:bg-[#5e212b] text-white font-semibold rounded-xl h-10 px-5 text-xs sm:text-sm shadow-md cursor-pointer"
-                  >
-                    <span>Apply to Join as a Mentor</span>
-                    <ArrowRight className="w-4 h-4 ml-2" />
-                  </Button>
-                </Link>
-                <Link href="/startups">
-                  <Button
-                    variant="outline"
-                    size="default"
-                    className="border-white/20 bg-white/5 hover:bg-white/10 text-white rounded-xl h-10 px-5 text-xs sm:text-sm font-semibold cursor-pointer"
-                  >
-                    <span>Browse Incubated Startups</span>
-                  </Button>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* =========================================================================
-          04. OUR CORE TEAM (COMPACT ALTERNATING FULL-WIDTH CARDS)
+          CORE INCUBATION OPERATIONS TEAM (2-COLUMN EXECUTIVE SPOTLIGHT)
          ========================================================================= */}
       {filteredCoreTeam.length > 0 && (
-        <section className="relative py-12 sm:py-16 bg-gradient-to-b from-[#071530] via-[#091c40] to-[#0b2048] border-t border-white/10 overflow-hidden">
-          <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6">
-            <div data-mentor-reveal className="max-w-2xl mx-auto text-center mb-10">
-              <h2 className="text-2xl sm:text-3xl font-black !text-white font-display tracking-tight">
-                Our Core <span className="text-[#ff8097]">Team</span>
+        <section className="py-14 sm:py-18 bg-white border-y border-slate-200">
+          <div className="container max-w-6xl mx-auto px-4 sm:px-6">
+            <div data-mentor-reveal className="max-w-2xl mb-10">
+              <h2 className="text-2xl sm:text-4xl font-black text-slate-900 font-display tracking-tight">
+                Core Incubation Operations Team
               </h2>
-              <p className="text-xs sm:text-sm text-slate-300 mt-2 font-normal leading-relaxed">
+              <p className="text-sm sm:text-base text-slate-600 mt-2 font-normal leading-relaxed">
                 Dedicated incubation management and technical coordination personnel guiding cohorts from intake to grant execution.
               </p>
             </div>
 
-            <div className="space-y-5 sm:space-y-6">
-              {filteredCoreTeam.map((member, idx) => {
-                const isPhotoLeft = idx % 2 === 0;
-                const portraitPanelSide = isPhotoLeft ? "left" : "right";
-                const contentPanelSide = isPhotoLeft ? "right" : "left";
-
-                const cardThemeClass = isPhotoLeft
-                  ? "bg-gradient-to-r from-[#091c3e] via-[#0d2858] to-[#133673] border border-slate-600/35 hover:border-sky-400/40 shadow-lg"
-                  : "bg-gradient-to-r from-[#2c1221] via-[#1b1c40] to-[#0c2046] border border-slate-600/35 hover:border-rose-300/40 shadow-lg";
-
-                const imageEdgeBlendClass = isPhotoLeft
-                  ? "bg-gradient-to-r from-transparent to-[#0c2653]"
-                  : "bg-gradient-to-l from-transparent to-[#141f43]";
-
-                const imageBottomBlendClass = isPhotoLeft
-                  ? "bg-gradient-to-t from-[#091c3e]/75 via-transparent to-transparent"
-                  : "bg-gradient-to-t from-[#0c2046]/75 via-transparent to-transparent";
-
-                return (
-                  <div
-                    key={member.id}
-                    data-mentor-row
-                    className={`rounded-2xl ${cardThemeClass} overflow-hidden transition-colors duration-300 grid grid-cols-1 md:grid-cols-12 items-stretch group`}
-                  >
-                    <div
-                      data-mentor-panel={portraitPanelSide}
-                      className={`md:col-span-4 relative aspect-[4/3.8] md:aspect-auto md:min-h-[255px] overflow-hidden ${
-                        isPhotoLeft ? "md:order-1" : "md:order-2"
-                      }`}
-                    >
-                      <img
-                        src={member.image}
-                        alt={member.name}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700 ease-out"
-                        onError={(e) => {
-                          (e.target as HTMLImageElement).src = "/logos/official-mif-logo.png";
-                        }}
-                      />
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {filteredCoreTeam.map((member, idx) => (
+                <div
+                  key={member.id}
+                  data-mentor-row
+                  className="rounded-3xl bg-slate-50 border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-lg transition-shadow duration-300 flex flex-col justify-between group"
+                >
+                  <div>
+                    <div className="grid grid-cols-1 sm:grid-cols-12 items-stretch">
                       <div
-                        className={`hidden md:block absolute inset-y-0 ${
-                          isPhotoLeft ? "right-0" : "left-0"
-                        } w-20 pointer-events-none ${imageEdgeBlendClass}`}
-                      />
-                      <div className={`absolute inset-0 pointer-events-none ${imageBottomBlendClass}`} />
-                    </div>
+                        data-mentor-panel={idx % 2 === 0 ? "left" : "right"}
+                        className="sm:col-span-5 relative aspect-[4/3.6] sm:aspect-auto sm:min-h-[220px] overflow-hidden bg-slate-200"
+                      >
+                        <img
+                          src={member.image}
+                          alt={member.name}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition-transform duration-700 ease-out"
+                          onError={(e) => {
+                            (e.target as HTMLImageElement).src = "/logos/official-mif-logo.png";
+                          }}
+                        />
+                      </div>
 
-                    <div
-                      data-mentor-panel={contentPanelSide}
-                      className={`md:col-span-8 p-5 sm:p-6 lg:p-7 flex flex-col justify-center space-y-3 ${
-                        isPhotoLeft ? "md:order-2" : "md:order-1"
-                      }`}
-                    >
-                      <div className="space-y-0.5">
-                        <div
-                          className={`text-[10.5px] font-bold uppercase tracking-[0.14em] ${
-                            isPhotoLeft ? "text-sky-300" : "text-rose-200"
-                          }`}
-                        >
+                      <div
+                        data-mentor-panel={idx % 2 === 0 ? "right" : "left"}
+                        className="sm:col-span-7 p-6 flex flex-col justify-center space-y-2.5"
+                      >
+                        <div className="text-[11px] font-bold uppercase tracking-wider text-[#772b38]">
                           {member.affiliation}
                         </div>
-
-                        <h3 className="text-xl sm:text-2xl font-black !text-white font-display tracking-tight leading-snug">
+                        <h3 className="text-xl font-black text-slate-900 font-display leading-snug">
                           {member.name}
                         </h3>
-
-                        <div className="text-xs sm:text-sm font-bold text-slate-100">
-                          {member.role}
+                        <div className="text-xs font-bold text-[#0f2c59]">
+                          {member.role} · <span className="text-slate-600 font-medium">{member.qualifications}</span>
                         </div>
-
-                        <div className="text-xs font-medium text-slate-300">
-                          {member.qualifications}
-                        </div>
+                        <p className="text-xs text-slate-600 leading-relaxed font-normal">
+                          {member.bio}
+                        </p>
                       </div>
+                    </div>
+                  </div>
 
-                      <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/10 border border-white/15 text-sky-200">
-                          <Briefcase className="w-3 h-3" />
-                          <span>{member.experience} Experience</span>
-                        </span>
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/25 text-emerald-200">
-                          <Award className="w-3 h-3" />
-                          <span>{member.innovatorsGuided} Innovators Guided</span>
-                        </span>
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-300">
-                          <Calendar className="w-3 h-3" />
-                          <span>Joined {member.dateOfJoining}</span>
-                        </span>
-                      </div>
+                  <div className="px-6 py-4 bg-white border-t border-slate-200/80 space-y-3">
+                    <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold tabular-nums">
+                      <span className="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">
+                        {member.experience} Experience
+                      </span>
+                      <span className="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200/70">
+                        {member.innovatorsGuided} Innovators Guided
+                      </span>
+                      <span className="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">
+                        Joined {member.dateOfJoining}
+                      </span>
+                    </div>
 
-                      <p className="text-xs sm:text-sm leading-relaxed font-normal text-slate-200/90 max-w-2xl">
-                        {member.bio}
-                      </p>
-
-                      <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 pt-0.5 text-xs font-medium text-slate-200">
+                    <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-medium text-slate-700">
                         <a
                           href={`tel:${member.phone.replace(/\s+/g, "")}`}
-                          className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+                          className="inline-flex items-center gap-1.5 hover:text-[#0f2c59] transition-colors"
                         >
-                          <Phone className={`w-3.5 h-3.5 ${isPhotoLeft ? "text-sky-300" : "text-rose-300"}`} />
+                          <Phone className="w-3.5 h-3.5 text-[#772b38]" />
                           <span>{member.phone}</span>
                         </a>
                         <a
                           href={`mailto:${member.email}`}
-                          className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+                          className="inline-flex items-center gap-1.5 hover:text-[#0f2c59] transition-colors"
                         >
-                          <Mail className={`w-3.5 h-3.5 ${isPhotoLeft ? "text-sky-300" : "text-rose-300"}`} />
+                          <Mail className="w-3.5 h-3.5 text-[#0f2c59]" />
                           <span>{member.email}</span>
                         </a>
                       </div>
 
-                      <div className="pt-1">
-                        <Link
-                          href={`/contact?subject=${encodeURIComponent(`Request for Mentorship - ${member.name}`)}`}
+                      <Link
+                        href={`/contact?subject=${encodeURIComponent(
+                          `Request for Mentorship - ${member.name}`
+                        )}`}
+                      >
+                        <Button
+                          size="sm"
+                          className="bg-[#0f2c59] hover:bg-[#091b34] text-white rounded-xl text-xs font-bold h-9 px-4 cursor-pointer gap-1.5"
                         >
-                          <Button
-                            size="sm"
-                            className="bg-white hover:bg-slate-100 text-[#0f2c59] rounded-xl text-xs font-bold h-9 px-4 transition-colors shadow-xs cursor-pointer gap-1.5 border-0"
-                          >
-                            <span>Request for Mentorship</span>
-                            <ArrowRight className="w-3.5 h-3.5" />
-                          </Button>
-                        </Link>
-                      </div>
+                          <span>Request for Mentorship</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </Button>
+                      </Link>
                     </div>
                   </div>
-                );
-              })}
+                </div>
+              ))}
             </div>
           </div>
         </section>
       )}
 
       {/* =========================================================================
-          05. INSTITUTIONAL MENTOR PANEL (RUNNING MARQUEE DIRECTLY ABOVE FOOTER)
+          HOW MIF MENTORSHIP ACCELERATES VENTURES + BECOME A MENTOR CTA
+         ========================================================================= */}
+      <section className="py-14 sm:py-18 bg-slate-50">
+        <div className="container max-w-6xl mx-auto px-4 sm:px-6 space-y-12">
+          <div>
+            <div data-mentor-reveal className="max-w-2xl mb-8">
+              <h2 className="text-2xl sm:text-3xl font-black text-slate-900 font-display">
+                How MIF Mentorship Accelerates Ventures
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 mt-2 font-normal max-w-[65ch]">
+                A structured four-pillar advisory cadence engineered to move lab proofs-of-concept into commercially viable rural and deep-tech enterprises.
+              </p>
+            </div>
+
+            <div
+              data-mentor-stagger-group
+              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
+            >
+              <div
+                data-mentor-stagger-item
+                className="p-6 rounded-2xl bg-white border border-slate-200 shadow-2xs hover:shadow-md transition-all"
+              >
+                <div className="text-xs font-bold text-[#772b38] tabular-nums mb-3">01</div>
+                <h3 className="text-base font-bold text-slate-900 font-display mb-1.5">
+                  Bi-Weekly Venture Diagnostics
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed font-normal">
+                  1-on-1 problem-solution fit analysis, unit economics modeling, customer discovery interviews, and milestone tracking.
+                </p>
+              </div>
+
+              <div
+                data-mentor-stagger-item
+                className="p-6 rounded-2xl bg-white border border-slate-200 shadow-2xs hover:shadow-md transition-all"
+              >
+                <div className="text-xs font-bold text-[#0f2c59] tabular-nums mb-3">02</div>
+                <h3 className="text-base font-bold text-slate-900 font-display mb-1.5">
+                  Hardware &amp; Maker Labs Review
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed font-normal">
+                  Rapid prototyping guidance, multi-layer PCB inspection, 3D printing tolerances, and embedded IoT optimization.
+                </p>
+              </div>
+
+              <div
+                data-mentor-stagger-item
+                className="p-6 rounded-2xl bg-white border border-slate-200 shadow-2xs hover:shadow-md transition-all"
+              >
+                <div className="text-xs font-bold text-[#772b38] tabular-nums mb-3">03</div>
+                <h3 className="text-base font-bold text-slate-900 font-display mb-1.5">
+                  Grant Proposal Clinics
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed font-normal">
+                  Line-by-line review of grant dossiers for StartupTN TANSEED (₹10L–₹15L) and MSME Idea Hackathon (₹15L) funding.
+                </p>
+              </div>
+
+              <div
+                data-mentor-stagger-item
+                className="p-6 rounded-2xl bg-white border border-slate-200 shadow-2xs hover:shadow-md transition-all"
+              >
+                <div className="text-xs font-bold text-[#0f2c59] tabular-nums mb-3">04</div>
+                <h3 className="text-base font-bold text-slate-900 font-display mb-1.5">
+                  Investor Term Sheet Arena
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed font-normal">
+                  Mock pitching rounds, cap-table advisory, valuation structuring, and warm introductions to angel syndicates.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div
+            data-mentor-reveal
+            className="rounded-3xl bg-[#091b34] text-white p-7 sm:p-10 border border-slate-800 shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-6"
+          >
+            <div className="max-w-2xl">
+              <h2 className="text-2xl sm:text-3xl font-black font-display tracking-tight leading-tight !text-white">
+                Are You an Industry Leader or Serial Entrepreneur?
+              </h2>
+              <p className="text-sm !text-slate-200 mt-2 font-normal leading-relaxed">
+                Join the MASTeR Incubation Foundation advisory council. Share technical wisdom, review prototypes, and mentor ventures across Central Tamil Nadu.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              <Link href="/contact?subject=Mentor+Empanelment+Application">
+                <Button
+                  size="default"
+                  className="bg-[#772b38] hover:bg-[#5e212b] text-white font-semibold rounded-xl h-11 px-6 text-xs sm:text-sm cursor-pointer"
+                >
+                  <span>Apply to Join as a Mentor</span>
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </Button>
+              </Link>
+              <Link href="/startups" prefetch={false}>
+                <Button
+                  variant="outline"
+                  size="default"
+                  className="border-white/25 bg-white/5 hover:bg-white/10 text-white rounded-xl h-11 px-5 text-xs sm:text-sm font-semibold cursor-pointer"
+                >
+                  <span>Browse Startups</span>
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =========================================================================
+          INSTITUTIONAL MENTOR PANEL (RUNNING MARQUEE DIRECTLY ABOVE FOOTER)
          ========================================================================= */}
       <section className="relative py-14 sm:py-18 bg-gradient-to-b from-[#081736] to-[#071426] border-t border-white/10 border-b border-slate-800/80 overflow-hidden">
         <div
           data-mentor-reveal
           className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 text-center mb-9 sm:mb-11"
         >
-          <span className="inline-block text-[11px] font-bold uppercase tracking-[0.16em] text-sky-300 mb-2">
-            MAMCET Academic &amp; Research Mentors ({INSTITUTIONAL_MENTORS.length} Empaneled Faculty)
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-black !text-white font-display tracking-tight">
-            Institutional <span className="text-sky-300">Mentor Panel</span>
+          <h2 className="text-2xl sm:text-4xl font-black !text-white font-display tracking-tight">
+            Institutional Mentor Panel
           </h2>
           <p className="text-xs sm:text-sm text-slate-300 mt-2 max-w-2xl mx-auto font-normal leading-relaxed">
-            Academic principals, founders, professors, and faculty mentors guiding MAMCET innovators. Click any mentor card to inspect full credentials or book a mentorship session.
+            {INSTITUTIONAL_MENTORS.length} academic principals, founders, professors, and department mentors guiding MAMCET innovators. Click any mentor card to view credentials or request mentorship.
           </p>
         </div>
 
@@ -1399,7 +1366,6 @@ export default function MentorsPage() {
             </div>
           ) : (
             <div className="relative w-full space-y-5 sm:space-y-6 overflow-hidden group/marquee">
-              {/* Soft Left & Right Edge Fade Masks */}
               <div className="absolute inset-y-0 left-0 w-10 sm:w-28 bg-gradient-to-r from-[#07152e] via-[#07152e]/85 to-transparent z-20 pointer-events-none" />
               <div className="absolute inset-y-0 right-0 w-10 sm:w-28 bg-gradient-to-l from-[#07152e] via-[#07152e]/85 to-transparent z-20 pointer-events-none" />
 
@@ -1438,10 +1404,10 @@ export default function MentorsPage() {
           onClick={() => setSelectedPanelMentor(null)}
         >
           <div
-            className="w-full max-w-lg rounded-3xl bg-[#0c1d3d] border border-slate-700/80 text-white shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200"
+            className="w-full max-w-lg rounded-3xl bg-[#0c1d3d] border border-white/15 text-white shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="relative flex items-center gap-4 p-5 sm:p-6 border-b border-white/10 bg-gradient-to-r from-[#091c3e] via-[#0f2c59] to-[#271528]">
+            <div className="relative flex items-center gap-4 p-5 sm:p-6 border-b border-white/10 bg-[#091b34]">
               <button
                 type="button"
                 aria-label="Close mentor details"
@@ -1466,21 +1432,21 @@ export default function MentorsPage() {
               </div>
 
               <div className="min-w-0 pr-8">
-                <div className="text-[10.5px] font-bold uppercase tracking-[0.13em] text-sky-300">
+                <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-sky-300">
                   {selectedPanelMentor.role}
                 </div>
                 <h3 className="text-lg sm:text-xl font-black !text-white font-display leading-snug">
                   {selectedPanelMentor.name}
                 </h3>
                 <div className="text-xs text-slate-300 flex items-center gap-1.5 mt-0.5">
-                  <GraduationCap className="w-3.5 h-3.5 text-rose-300 shrink-0" />
+                  <GraduationCap className="w-3.5 h-3.5 text-[#ff8097] shrink-0" />
                   <span>{selectedPanelMentor.qualifications}</span>
                 </div>
               </div>
             </div>
 
             <div className="p-5 sm:p-6 space-y-4">
-              <div className="grid grid-cols-3 gap-2.5">
+              <div className="grid grid-cols-3 gap-2.5 tabular-nums">
                 <div className="p-3 rounded-xl bg-white/5 border border-white/10">
                   <div className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
                     Experience
