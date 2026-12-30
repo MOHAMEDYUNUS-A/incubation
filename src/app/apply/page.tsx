@@ -1049,7 +1049,7 @@ export default function ApplyPage() {
                         </label>
                         <Input
                           {...register("startupName")}
-                          placeholder="e.g. AgroSens Telemetry / NeuroRobotics Kit"
+                          placeholder="e.g. F5coders Technologies Private Limited"
                           className="h-11 rounded-xl text-xs focus:ring-[#772b38]"
                         />
                         {errors.startupName && (

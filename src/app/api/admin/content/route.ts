@@ -15,15 +15,19 @@ function getStoredContent() {
     return inMemoryStore;
   }
 
-  // 1. Check /tmp on serverless environments
+  // 1. Check /tmp on serverless environments only when newer than bundled site-content.json
   try {
     if (fs.existsSync(TMP_FILE_PATH)) {
-      const fileData = fs.readFileSync(TMP_FILE_PATH, "utf-8");
-      inMemoryStore = JSON.parse(fileData);
-      if (fs.existsSync(TMP_TIME_PATH)) {
-        inMemoryTimestamp = parseInt(fs.readFileSync(TMP_TIME_PATH, "utf-8"), 10) || 0;
+      const tmpMtime = fs.statSync(TMP_FILE_PATH).mtimeMs;
+      const bundledMtime = fs.existsSync(CONTENT_FILE_PATH) ? fs.statSync(CONTENT_FILE_PATH).mtimeMs : 0;
+      if (tmpMtime >= bundledMtime) {
+        const fileData = fs.readFileSync(TMP_FILE_PATH, "utf-8");
+        inMemoryStore = JSON.parse(fileData);
+        if (fs.existsSync(TMP_TIME_PATH)) {
+          inMemoryTimestamp = parseInt(fs.readFileSync(TMP_TIME_PATH, "utf-8"), 10) || 0;
+        }
+        return inMemoryStore;
       }
-      return inMemoryStore;
     }
   } catch (e) {
     // ignore

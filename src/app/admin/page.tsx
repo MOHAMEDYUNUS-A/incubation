@@ -2964,7 +2964,7 @@ export default function AdminPage() {
                       required
                       value={startupForm.name}
                       onChange={(e) => setStartupForm({ ...startupForm, name: e.target.value })}
-                      placeholder="e.g. AgroSens Telemetry"
+                      placeholder="e.g. F5coders Technologies Private Limited"
                       className="h-10 text-xs"
                     />
                   </div>
@@ -2977,7 +2977,7 @@ export default function AdminPage() {
                       required
                       value={startupForm.founders}
                       onChange={(e) => setStartupForm({ ...startupForm, founders: e.target.value })}
-                      placeholder="e.g. Arun K. (ECE Dept)"
+                      placeholder="e.g. JASIM FAWAZ U +91 94431 92318"
                       className="h-10 text-xs"
                     />
                   </div>

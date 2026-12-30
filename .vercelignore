@@ -1,0 +1,14 @@
+node_modules
+.next
+.git
+.playwright-mcp
+__pycache__
+tests
+Mentor Photos
+Mentors
+Website Photos
+startup
+Academic Calendar.docx
+Dr. Ramesh.jpeg
+.env
+.env*.local

@@ -63,7 +63,7 @@ export default function EcosystemAdminTabs({ tab, showToast }: Props) {
   const [issuing, setIssuing] = useState(false);
 
   // Milestones state
-  const [milestonesStartupId, setMilestonesStartupId] = useState<string>("s_1795332004112");
+  const [milestonesStartupId, setMilestonesStartupId] = useState<string>("f5coders");
   const [milestones, setMilestones] = useState<JourneyMilestone[]>([]);
   const [milestonesLoading, setMilestonesLoading] = useState(false);
   const [reviewModalOpen, setReviewModalOpen] = useState(false);
@@ -269,7 +269,7 @@ export default function EcosystemAdminTabs({ tab, showToast }: Props) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           startupId: milestonesStartupId,
-          startupName: "AeroDrone AI Labs",
+          startupName: "F5coders Technologies Private Limited",
           mentorId: sessionMentorId,
           mentorName: mentorObj?.name || "Assigned Mentor",
           topic: sessionTopic,
@@ -413,7 +413,7 @@ export default function EcosystemAdminTabs({ tab, showToast }: Props) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           startupId: milestonesStartupId,
-          startupName: "AeroDrone AI Labs",
+          startupName: "F5coders Technologies Private Limited",
           title: storyTitle,
           slug: storySlug.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
           heroImage: storyHeroImage || "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&q=80",
@@ -1216,9 +1216,7 @@ export default function EcosystemAdminTabs({ tab, showToast }: Props) {
                     onChange={(e) => setAiStartupId(e.target.value)}
                     className="w-full px-3 py-2 border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-900"
                   >
-                    <option value="s_1795332004112">AeroDrone AI Labs (MASTER-SP-2026-0001)</option>
-                    <option value="s_1795332004113">AgroSens Telemetry (MASTER-SP-2026-0002)</option>
-                    <option value="s_1795332004114">ThermaGrid Analytics (MASTER-SP-2025-0001)</option>
+                    <option value="f5coders">F5coders Technologies Private Limited</option>
                   </select>
                 </div>
 

@@ -584,16 +584,10 @@ export const FACILITIES_DATA: FacilityItem[] = [
 // Testimonials / Founder Perspectives
 export const TESTIMONIALS_DATA = [
   {
-    quote: "MASTeR Incubation Foundation gave our agricultural IoT project the hardware lab access and patent guidance we desperately needed. From breadboard to field-tested pilot in Trichy, their team walked with us at every stage.",
-    author: "Arun K.",
-    role: "Founder, AgroSens Telemetry",
-    cohort: "Cohort 2026",
-  },
-  {
-    quote: "Being recognized as a StartupTN Pre-Incubation Centre connects MAMCET founders directly into the state funding pipeline. The mentoring sessions with industry practitioners made all the difference.",
-    author: "Kavitha R.",
-    role: "Co-Founder, AquaCycle Bio-Filters",
-    cohort: "Cohort 2026",
+    quote: "MASTeR Incubation Foundation provides our engineering team with dedicated campus workspace, institutional mentorship, and direct StartupTN ecosystem support to scale enterprise software and AI products.",
+    author: "JASIM FAWAZ U & MOHAMED YUNUS A",
+    role: "Founders, F5coders Technologies Private Limited",
+    cohort: "Incubated Venture",
   },
 ];
 

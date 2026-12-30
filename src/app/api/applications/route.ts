@@ -3,35 +3,23 @@ import { startupApplicationSchema } from "@/lib/validations/applicationSchema";
 import prisma from "@/lib/db/prisma";
 import { sendEmail, getApplicationReceiptEmail } from "@/lib/email";
 
+export const dynamic = "force-dynamic";
+
 // In-memory fallback if MySQL is not yet configured on the target host
 let memoryApplications: any[] = [
   {
-    id: "app-101",
-    startupName: "AgroSens Telemetry",
-    founderName: "Arun K.",
-    founderEmail: "arun.ece@mamcet.edu.in",
-    founderPhone: "+91 9876543210",
-    category: "ELECTRONICS_IOT_SMART",
-    stage: "PROTOTYPE_MVP",
-    problemStatement: "Lack of granular soil moisture and NPK telemetry for delta paddy farmers leads to excessive fertilization and crop yield drop.",
-    proposedSolution: "Solar-powered LoRa telemetry nodes providing real-time mobile app alerts and automated irrigation solenoid triggers.",
-    targetMarket: "Delta zone agricultural farmers in Trichy, Thanjavur, and Tiruvarur.",
+    id: "app-f5coders",
+    startupName: "F5coders Technologies Private Limited",
+    founderName: "JASIM FAWAZ U & MOHAMED YUNUS A",
+    founderEmail: "innovate@f5coders.com",
+    founderPhone: "+91 94431 92318",
+    category: "AI_DATA_SCIENCE",
+    stage: "EARLY_TRACTION",
+    problemStatement: "Organizations require unified ERP workflows and applied AI automation to replace fragmented manual software processes.",
+    proposedSolution: "Custom enterprise ERP platforms, applied AI workflow automation, and scalable full-stack web engineering built at MIF.",
+    targetMarket: "Regional SMEs, institutions, and enterprise technology clients across India.",
     status: "INCUBATED",
     createdAt: new Date("2026-10-15").toISOString(),
-  },
-  {
-    id: "app-102",
-    startupName: "ThermaGrid Analytics",
-    founderName: "Sivaram M.",
-    founderEmail: "sivaram@thermagrid.in",
-    founderPhone: "+91 9812345678",
-    category: "RENEWABLE_ENERGY_CLEAN_TECH",
-    stage: "PROOF_OF_CONCEPT",
-    problemStatement: "Solar panel thermal hotspots and dust accumulation reduce commercial photovoltaic plant yield by up to 18%.",
-    proposedSolution: "Autonomous thermal drone imaging with edge computer vision for hotspot identification and predictive cleaning schedules.",
-    targetMarket: "Commercial rooftop and utility-scale solar farm operators in South India.",
-    status: "SHORTLISTED_FOR_PITCH",
-    createdAt: new Date("2026-11-02").toISOString(),
   },
 ];
 
