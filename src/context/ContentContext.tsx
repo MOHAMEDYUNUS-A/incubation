@@ -55,12 +55,15 @@ export function ContentProvider({ children }: { children: React.ReactNode }) {
 
   const fetchContent = useCallback(async (force = false) => {
     const now = Date.now();
-    if (!force && now - lastFetchedAtRef.current < 60000) return;
+    if (!force && now - lastFetchedAtRef.current < 3000) return;
 
     try {
       setLoading(true);
       lastFetchedAtRef.current = now;
-      const res = await fetch("/api/admin/content");
+      const res = await fetch("/api/admin/content", {
+        cache: "no-store",
+        headers: { "Cache-Control": "no-cache" },
+      });
       const json = await res.json();
       if (json.success && json.data) {
         setContent(json.data);

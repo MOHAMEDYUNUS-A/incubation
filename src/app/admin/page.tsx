@@ -82,6 +82,8 @@ export default function AdminPage() {
   const handleResetToDefaults = async () => {
     if (confirm("Reset dynamic catalog to official baseline? This clears custom edits made in this browser.")) {
       try {
+        localStorage.removeItem("mif_site_content_v4");
+        localStorage.removeItem("mif_site_content_updated_at_v4");
         localStorage.removeItem("mif_site_content_v3");
         localStorage.removeItem("mif_site_content_updated_at_v3");
         localStorage.removeItem("mif_site_content_v2");
@@ -458,9 +460,34 @@ export default function AdminPage() {
       ? startupForm.tagsInput.split(",").map((t) => t.trim()).filter(Boolean)
       : [];
 
+    // Recompute founderProfiles if Admin updated the founders text field so main pages reflect edits immediately
+    const existingFounderProfiles = (editingStartup as any)?.founderProfiles;
+    const foundersChanged =
+      !editingStartup ||
+      startupForm.founders.trim() !== (editingStartup.founders || "").trim();
+
+    let nextFounderProfiles = existingFounderProfiles;
+    if (foundersChanged) {
+      const parsed = startupForm.founders
+        .split(",")
+        .map((entry) => entry.trim())
+        .filter(Boolean)
+        .map((entry) => {
+          const phoneMatch = entry.match(/(\+?\d[\d\s-]{7,}\d)/);
+          const phone = phoneMatch ? phoneMatch[1].trim() : startupForm.phone || "";
+          const name = phoneMatch
+            ? entry.replace(phoneMatch[0], "").replace(/[()·-]+\s*$/, "").trim()
+            : entry;
+          return phone ? { name, phone, role: "Co-Founder" } : null;
+        })
+        .filter(Boolean);
+      nextFounderProfiles = parsed.length > 0 ? parsed : undefined;
+    }
+
     const startupRecord = {
       ...startupForm,
       tags,
+      founderProfiles: nextFounderProfiles,
     };
 
     let updated: any[];

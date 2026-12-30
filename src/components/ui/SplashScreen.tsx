@@ -13,11 +13,11 @@ const SPLASH_SESSION_KEY = "mif_splash_viewed";
 
 export default function SplashScreen({ onZoomStart, onComplete }: SplashScreenProps) {
   const prefersReducedMotion = useReducedMotion();
-  // Start in idle until mount check determines if session already viewed the splash
-  const [status, setStatus] = useState<"checking" | "visible" | "exiting" | "done">("checking");
+  // Render visible from SSR/frame-0 on initial landing so Hero never flashes underneath first
+  const [status, setStatus] = useState<"checking" | "visible" | "exiting" | "done">("visible");
   const holdTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const exitTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const statusRef = useRef<"checking" | "visible" | "exiting" | "done">("checking");
+  const statusRef = useRef<"checking" | "visible" | "exiting" | "done">("visible");
 
   const unlockScroll = useCallback(() => {
     if (typeof document !== "undefined") {
@@ -78,7 +78,7 @@ export default function SplashScreen({ onZoomStart, onComplete }: SplashScreenPr
 
     const conn = (navigator as unknown as { connection?: { effectiveType?: string } }).connection;
     const isSlow = conn?.effectiveType === "2g" || conn?.effectiveType === "slow-2g";
-    const holdDuration = prefersReducedMotion ? 180 : isSlow ? 360 : 540;
+    const holdDuration = prefersReducedMotion ? 180 : isSlow ? 360 : 600;
 
     holdTimerRef.current = setTimeout(() => {
       startExit();

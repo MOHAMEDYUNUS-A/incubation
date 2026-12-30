@@ -42,12 +42,16 @@ export function getEcosystemData(): EcosystemStorage {
     return inMemoryStore;
   }
 
-  // 1. Try /tmp in serverless (e.g. Vercel)
+  // 1. Try /tmp in serverless (e.g. Vercel) only when newer than bundled DATA_FILE_PATH
   try {
     if (fs.existsSync(TMP_FILE_PATH)) {
-      const content = fs.readFileSync(TMP_FILE_PATH, "utf-8");
-      inMemoryStore = JSON.parse(content);
-      return inMemoryStore!;
+      const tmpMtime = fs.statSync(TMP_FILE_PATH).mtimeMs;
+      const bundledMtime = fs.existsSync(DATA_FILE_PATH) ? fs.statSync(DATA_FILE_PATH).mtimeMs : 0;
+      if (tmpMtime >= bundledMtime) {
+        const content = fs.readFileSync(TMP_FILE_PATH, "utf-8");
+        inMemoryStore = JSON.parse(content);
+        return inMemoryStore!;
+      }
     }
   } catch (e) {
     // ignore
